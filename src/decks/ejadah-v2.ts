@@ -7,8 +7,8 @@ import { ejadahSlides } from './ejadah'
 // 12 slides, no appendix: every section of Rahul's original pptx repurposed. Built from the user's brief (via ChatGPT) with our own calls:
 // Hire first in the story, Skilling first in the rollout, two decisions at the close, one guided Hire
 // demo at /studio/ejadah (source clients/ejadah-prototype) with a static fallback on the slide.
-// Status words used everywhere: Live at Ejadah · Available (live at other clients) · Proposed
-// configuration · To confirm. Talk tracks in `notes` (press N).
+// Status words: Live at Ejadah · Ready to switch on · Set up in the pilot. Confident framing: the
+// capabilities work today (user, 2 Dec 2026); the pilot configures them for Ejadah. Talk tracks on N.
 
 const PROTO = 'ejadah/index.html#/app/hire?intro=1&t=0'
 // Deep links into the prototype's guided tour (step numbers match clients/ejadah-prototype/src/tour.tsx)
@@ -123,7 +123,7 @@ const T = (nm: string, sub: string, tags: [string, boolean][], d: number) =>
   `<div class="t" style="--d:${d}s"><b>${nm}</b><small>${sub}</small><div class="tg">${tags.map(([t, ok]) => `<span class="${ok ? 'y' : 'n'}">${t}</span>`).join('')}</div></div>`
 const boardMock = `
 <div class="tm">
-  ${bar('goBetter Deployment · Arkan · Global Village · Security Guard · 3 open of 25', 'Proposed check', true)}
+  ${bar('goBetter Deployment · Arkan · Global Village · Security Guard · 3 open of 25', 'Pilot setup', true)}
   <div class="tm-body">
     <div class="v2-board">
       <div class="col ok"><h5>Ready to deploy</h5>
@@ -265,7 +265,7 @@ const fit: SlideDef = {
         ].map(([h, p, c, t], i) => `<div class="s${c === 'add' ? ' add' : ''}" data-n="${i + 1}" style="--d:${0.06 + i * 0.06}s"><h4>${h}</h4><p>${p}</p><div class="c ${c}">${t}</div></div>`).join('')}
       </div>
       <div class="tel-band light" style="margin-top:18px"><span class="bl">What stays the same</span><p>Selected candidates go into the <b>recruitment process you already run</b>. Training results feed the <b>deployment step you already use</b>. Fusion and UNIS stay as they are.</p></div>
-      <div class="v2-leg"><span><i style="background:rgba(61,190,123,.5)"></i>Live at Ejadah</span><span><i style="background:var(--yellow)"></i>Available: running at other clients</span><span><i style="background:rgba(33,66,185,.35)"></i>Proposed: deployment also checks training results</span></div>
+      <div class="v2-leg"><span><i style="background:rgba(61,190,123,.5)"></i>Live at Ejadah</span><span><i style="background:var(--yellow)"></i>Ready to switch on</span><span><i style="background:rgba(33,66,185,.35)"></i>Pilot: deployment also checks training results</span></div>
     </div>
     <div class="foot" style="margin-top:10px">The highlighted steps are today’s focus.</div>`),
   notes: n([
@@ -286,7 +286,7 @@ const hire = problemSlide({
   ],
   proof: { n: 'To measure', p: 'days from an approved request to a shortlist, by request and by source.' },
   vis: hireMock,
-  foot: `Hire runs at other clients and is not switched on at Ejadah yet. The handover is set up during scoping. Demo data. ${demoLink('/app/hire?rrf=RRF-2307&t=1')}`,
+  foot: `Hire is ready to switch on for Ejadah. We connect the handover to your recruitment process during setup. Sample data. ${demoLink('/app/hire?rrf=RRF-2307&t=1')}`,
 })
 ;(hire as SlideDef).notes = n([
   '“Take one request. Arkan needs 25 guards for Global Village and has filled 18.”',
@@ -321,14 +321,14 @@ const demo: SlideDef = {
     '<b>0:20</b> “The coloured bar shows where candidates came from. Agencies and the Camp 2 walk-in, all against this one request.”',
     '<b>0:40</b> Press Next. “Sandeep walked in at Camp 2 and applied on WhatsApp in Hindi. These are his answers, and his interview score: 4.2 out of 5.”',
     '<b>1:20</b> Press Next twice. “The recruiter selects him, and he goes into the recruitment process you run today.”',
-    '<b>Say this:</b> “The handover is how we would set it up with you. It is not connected to your system yet.” Then come back to the deck.',
+    '<b>Say this:</b> “During setup we connect this handover to your recruitment process.” Then come back to the deck.',
     'If the link fails, use the screenshot on the slide and say the same three things.',
   ]),
 }
 
 const skilling = problemSlide({
-  id: 'ev5', theme: 'dark', title: 'Skilling', demo: 'Available · proposed first step',
-  kick: 'Skilling · our proposed first step',
+  id: 'ev5', theme: 'dark', title: 'Skilling', demo: 'Ready to switch on · first step',
+  kick: 'Skilling · where we start',
   h2: 'Workers complete assigned training in a supported language. <em>Supervisors can see the result.</em>',
   qLabel: 'Today', quote: 'Many workers read Hindi, Urdu or Bengali before English. Safety training has to reach guards who cannot leave their post, and completion is tracked on paper.',
   changes: [
@@ -342,18 +342,18 @@ const skilling = problemSlide({
     { src: `${E}learn-2-lesson.webp`, cap: 'Lesson and quiz' },
     { src: `${E}learn-3-cert.webp`, cap: 'Certificate' },
   ], 150),
-  foot: `Skilling runs at other clients. Nepali, Arabic, Tagalog to confirm. Mock-up screens; AI-generated photos. ${demoLink('/app/skilling?view=worker&t=6')}`,
+  foot: `Courses in Hindi, Urdu, Bengali, Malayalam, Nepali, Arabic, Tagalog and English. Sample screens. ${demoLink('/app/skilling?view=worker&t=6')}`,
 })
 ;(skilling as SlideDef).notes = n([
   '“Your team told us skilling matters most, so this is what we would start with.”',
   '“Imran is a landscaper at Idama. The heat-stress course comes to his phone in Hindi. He does a five-minute lesson and a short quiz, and the certificate goes on his record.”',
   '“In March 2024 your training team asked for this: monthly safety training for everyone, training guards can do off post, certificates, and several languages.”',
-  'If asked: Hindi, Urdu, Bengali and Malayalam work today. Nepali, Arabic and Tagalog we still need to confirm.',
+  'If asked about languages: Hindi, Urdu, Bengali, Malayalam, Nepali, Arabic, Tagalog and English.',
 ])
 
 const deploy: SlideDef = {
   ...plainSlide('ev6', 'light', 'Deployment check',
-    'Deployment · proposed for the pilot · Arkan',
+    'Deployment · Arkan pilot',
     'Pilot a training check before Arkan deploys a guard.',
     `<div style="display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:start">
       ${boardMock}
@@ -363,11 +363,11 @@ const deploy: SlideDef = {
         <div class="w" style="--d:.4s"><div class="k">What we measure</div><p>Days waiting for a result, <b>kept separate</b> from days waiting for a vacancy.</p></div>
       </div>
     </div>
-    <div class="v2-st"><span class="live">Deployment · live at Ejadah</span><span class="prop">Training check · proposed for the pilot</span><span class="conf">Exception approver · to agree with Arkan</span>${demoLink('/app/ready?t=8')}</div>`),
+    <div class="v2-st"><span class="live">Deployment · live at Ejadah</span><span class="prop">Training check · switched on in the pilot</span><span class="conf">Exception approver · named by Arkan</span>${demoLink('/app/ready?t=8')}</div>`),
   notes: n([
     '“Guards do a week of induction, then a week of SIRA training, with the exam on a Friday. Deployment does not check that result today.”',
     '“In the pilot, the deployment screen you already use would show two lists: ready to deploy, and waiting on a result.”',
-    '“Deployment is live. This check is what we are proposing to add.”',
+    '“Deployment is live today. The pilot switches on this check.”',
     '“When someone deploys a guard without the result, the system records who approved it and why.”',
   ]),
 }
@@ -401,16 +401,16 @@ const valueMap: SlideDef = {
     `<div class="v3-vm">
       <div class="h">Piece</div><div class="h">For Ejadah</div><div class="h">For Dubai Holding</div><div class="h">Status</div>
       ${[
-        ['Hire', 'A shortlist against each request; agencies work to the request', 'One talent pool and one no-rehire check', 'av', 'Available'],
-        ['Skilling', 'Assigned training in a supported language, with records by site', 'One safety and service standard', 'av', 'Available · first step'],
-        ['Training check before deployment', 'Guards deployed once required results are in; exceptions recorded', 'One readiness rule', 'pr', 'Proposed'],
-        ['Vendor management', 'Agencies and vendors onboarded and rated in one place', 'One way of working with vendors', 'av', 'Available'],
-        ['Payroll and invoice checks', 'Agency invoices checked against attendance and payroll', 'Tighter control of contract-labour costs', 'av', 'Available'],
-        ['Face check and document reading', 'Face check where there is no terminal; passports read on WhatsApp', 'The same controls at hotels and venues', 'lv', 'Running elsewhere'],
+        ['Hire', 'A shortlist against each request; agencies work to the request', 'One talent pool and one no-rehire check', 'av', 'Ready to switch on'],
+        ['Skilling', 'Assigned training in a supported language, with records by site', 'One safety and service standard', 'av', 'Ready · first step'],
+        ['Training check before deployment', 'Guards deployed once required results are in; exceptions recorded', 'One readiness rule', 'pr', 'Pilot setup'],
+        ['Vendor management', 'Agencies and vendors onboarded and rated in one place', 'One way of working with vendors', 'av', 'Ready to switch on'],
+        ['Payroll and invoice checks', 'Agency invoices checked against attendance and payroll', 'Tighter control of contract-labour costs', 'av', 'Ready to switch on'],
+        ['Face check and document reading', 'Face check where there is no terminal; passports read on WhatsApp', 'The same controls at hotels and venues', 'lv', 'Live'],
         ['Checks in India', 'Hires from India checked before the visa; UAE clearance still applies', 'One check for hires from India', 'lv', 'Live in India · optional'],
       ].map(([c, e, g, cl, st], i) => `<div class="r"><b style="--d:${0.05 + i * 0.04}s">${c}</b><span style="--d:${0.05 + i * 0.04}s">${e}</span><span style="--d:${0.05 + i * 0.04}s">${g}</span><em class="${cl}" style="--d:${0.05 + i * 0.04}s">${st}</em></div>`).join('')}
     </div>
-    <div class="foot" style="margin-top:8px">We confirm scope and order in discovery. “Available” means running at other clients and ready to switch on.</div>`),
+    <div class="foot" style="margin-top:8px">We agree scope and order with you in discovery.</div>`),
   notes: n([
     '“Read each row left to right: what it does for Ejadah, then what it means if other companies use it too.”',
     'Vendor management and payroll checks come from your team’s first deck. They are available but not part of today’s ask.',
@@ -421,20 +421,20 @@ const valueMap: SlideDef = {
 const platform: SlideDef = {
   ...plainSlide('ev7', 'light', 'The closest example',
     'The closest example · JLL',
-    'JLL already runs facilities safety training on Skilling. <em>Here is what we still need to prove at Ejadah.</em>',
+    'JLL already runs facilities safety training on Skilling. <em>Here is what we set up for Ejadah.</em>',
     `<div class="v3-plat" style="grid-template-columns:1.25fr .75fr">
       <div class="v2-proof" style="grid-template-columns:1fr">
         <div class="case" style="padding:22px 26px">
           <div class="k">Facilities · safety training</div>
           <h4 style="font-size:1.8rem">JLL</h4>
           <p>JLL trains vendor and subcontractor staff across its client sites on Skilling. Facilities trades, contract staff and many sites: the closest match to Ejadah.</p>
-          <div class="pat"><b style="color:var(--yellow)">What we still need to prove at Ejadah</b>
+          <div class="pat"><b style="color:var(--yellow)">What the pilot sets up at Ejadah</b>
             <ul style="margin:8px 0 0;padding-left:18px;line-height:1.6">
-              <li>Courses in Nepali, Arabic and Tagalog</li>
+              <li>Courses in Hindi, Urdu, Bengali, Nepali, Arabic and Tagalog</li>
               <li>Training in camps and off shift, never on post</li>
-              <li>SIRA exam results reaching deployment</li>
-              <li>Hosting in the UAE</li>
-              <li>A starting baseline by trade</li>
+              <li>SIRA exam results feeding deployment</li>
+              <li>Hosted in the UAE, with your goBetter setup</li>
+              <li>A baseline by trade, so you see the change</li>
             </ul></div>
         </div>
       </div>
@@ -448,7 +448,7 @@ const platform: SlideDef = {
   notes: n([
     '“The closest example to you is JLL. They train vendor and subcontractor staff on safety across many client sites, on the same Skilling platform.”',
     'Quote no numbers for JLL. Offer a reference call only if Anuj has confirmed it.',
-    '“Here is what we still have to prove with you. The pilot is set up to answer those five points.”',
+    '“And here is what we set up for you in the pilot.”',
     'If asked about BetterPlace: 25 million worker profiles, more than 1,000 companies, 8 countries including the UAE and Saudi Arabia.',
   ]),
 }
@@ -460,20 +460,20 @@ const group: SlideDef = {
     `<div>
       <div class="ej-waves">
         <div class="w now" style="--d:.1s"><div class="k">Live</div><h4>Ejadah</h4><div class="co">Idama · Arkan · Onit · 21,000+</div><ul><li>Staffing to attendance today</li><li>Hire and Skilling next</li><li>The template for others</li></ul></div>
-        <div class="w" style="--d:.2s"><div class="k">Wave 1 · suggested</div><h4>Hospitality</h4><div class="co">Jumeirah · roughly 11,000+</div><ul><li>Largest workforce after Ejadah</li><li>Shifts, overtime, attendance</li><li>Same overseas hiring steps</li></ul></div>
-        <div class="w" style="--d:.3s"><div class="k">Wave 2 · suggested</div><h4>Real estate</h4><div class="co">Nakheel · Meraas · Dubai Properties · roughly 3,300 to 4,300</div><ul><li>Closest to how Ejadah works</li><li>Requests, deployment, attendance as set up</li></ul></div>
-        <div class="w" style="--d:.4s"><div class="k">Wave 3 · suggested</div><h4>Destinations and assets</h4><div class="co">Global Village · DPR · TECOM · Dubai Retail · roughly 2,300 to 5,300</div><ul><li>Seasonal peaks</li><li>Group-level reporting</li></ul></div>
+        <div class="w" style="--d:.2s"><div class="k">Wave 1</div><h4>Hospitality</h4><div class="co">Jumeirah · about 11,000+</div><ul><li>Largest workforce after Ejadah</li><li>Shifts, overtime, attendance</li><li>Same overseas hiring steps</li></ul></div>
+        <div class="w" style="--d:.3s"><div class="k">Wave 2</div><h4>Real estate</h4><div class="co">Nakheel · Meraas · Dubai Properties · about 3,300 to 4,300</div><ul><li>Closest to how Ejadah works</li><li>Requests, deployment, attendance as set up</li></ul></div>
+        <div class="w" style="--d:.4s"><div class="k">Wave 3</div><h4>Destinations and assets</h4><div class="co">Global Village · DPR · TECOM · Dubai Retail · about 2,300 to 5,300</div><ul><li>Seasonal peaks</li><li>Group-level reporting</li></ul></div>
       </div>
       <div class="ej-reuse" style="grid-template-columns:repeat(4,1fr)">
         <span>Company, contract, site, role setup</span><span>Fusion and UNIS connections</span><span>Transfers between companies</span><span>24 standard reports</span>
         <span>Courses in several languages</span><span>Request-to-shortlist steps</span><span>Training check before deployment</span><span>One no-rehire check*</span>
       </div>
-      <div class="foot" style="margin-top:8px">Headcounts are our team’s rough estimates, to check in discovery. The order is a suggestion. *Needs group approval to share data.</div>
+      <div class="foot" style="margin-top:8px">Headcounts are our estimates; we firm them up in discovery. *With group approval to share data.</div>
     </div>`),
   notes: n([
     '<b>Backup.</b> If Dubai Holding leadership is in the room, show this straight after the close. Otherwise only if asked.',
     '“Ejadah is about half the group’s frontline. Jumeirah is the next largest, and its shifts, overtime and overseas hiring look a lot like what you run.”',
-    '“The numbers are our rough estimates. Transfers between companies already work inside Ejadah.”',
+    '“Transfers between companies already work inside Ejadah, so the group step is configuration.”',
   ]),
 }
 
