@@ -87,3 +87,11 @@ export const coverRing = (labels: string[], centre: [string, string] = ['one', '
   }).join('')
   return `<div class="tel-ring" data-cycle="1400"><svg viewBox="0 0 400 400"><circle class="orbit" cx="200" cy="200" r="150"/><circle class="orbit2" cx="200" cy="200" r="150"/>${nodes}<text x="200" y="192" text-anchor="middle" class="cn">${centre[0]}</text><text x="200" y="216" text-anchor="middle" class="cn">${centre[1]}</text></svg></div>`
 }
+
+/** Rendered phone screens (PNG from tools/screens/build.py) in a dark bezel, centre phone raised.
+ *  `swap` crossfades a second image (for example the Hindi version) with a language badge. */
+export type PhoneShot = { src: string; cap: string; alt?: string; swap?: string; badge?: string }
+export const phoneShots = (items: PhoneShot[], width = 214) => `
+  <div class="ph-row" style="--phw:${width}px">
+    ${items.map((p, i) => `<div class="ph-img" style="--d:${0.1 + i * 0.15}s"><div class="fr">${p.badge ? `<span class="lang">${p.badge}</span>` : ''}<div class="sc"><img src="${p.src}" alt="${p.alt || p.cap}" loading="lazy"/>${p.swap ? `<img class="alt" src="${p.swap}" alt="" loading="lazy"/>` : ''}</div></div><div class="cap">${p.cap}</div></div>`).join('')}
+  </div>`

@@ -1107,3 +1107,18 @@
 .tel-stakes .st .src { order: 3; margin: 14px 0 0; padding: 10px 22px; background: rgba(255,255,255,.04); border-top: 1px solid rgba(255,255,255,.08); font-size: 10.5px; letter-spacing: .06em; color: rgba(255,255,255,.5); }
 .tel-stakes .st .src::before { content: "Source · "; color: rgba(255,255,255,.35); }
 .tel-stakes .st:hover .n { filter: brightness(1.05); }
+
+/* ---- rendered phone screens (Dec 2026): real PNG screens in a dark bezel ----
+   Screens come from tools/screens/build.py (1170x2532). `.alt` crossfades a second language. */
+.ph-row { display: flex; gap: 22px; justify-content: center; align-items: flex-start; }
+.ph-img { width: var(--phw, 214px); flex: none; animation: telpop .6s var(--ease) both; animation-delay: var(--d, 0s); }
+.ph-img .fr { border-radius: 34px; background: #0b1030; padding: 7px; position: relative; box-shadow: 0 36px 70px -26px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08) inset; }
+.ph-img .sc { border-radius: 27px; overflow: hidden; position: relative; aspect-ratio: 1170 / 2532; background: #fff; }
+.ph-img .sc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph-img .sc img.alt { opacity: 0; animation: phswap 9s ease-in-out 1.5s infinite; }
+@keyframes phswap { 0%, 40% { opacity: 0; } 48%, 90% { opacity: 1; } 98%, 100% { opacity: 0; } }
+.ph-img .lang { position: absolute; top: -10px; right: -10px; z-index: 2; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 4px 9px; box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
+.ph-img .cap { text-align: center; margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .05em; color: var(--muted); line-height: 1.35; }
+.dark .ph-img .cap, .darker .ph-img .cap { color: rgba(255,255,255,.62); }
+.ph-row .ph-img:nth-child(2) { margin-top: -12px; }
+@media (prefers-reduced-motion: reduce) { .ph-img .sc img.alt { animation: none; } }

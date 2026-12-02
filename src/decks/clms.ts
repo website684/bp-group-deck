@@ -1,7 +1,7 @@
 import type { SlideDef } from '../lib/types'
 import { icons } from './html'
-import { svg, makeRail, bar, row, shot, problemSlide, plainSlide, coverRing } from './story-kit'
-import { type PlantCfg, rosterUI, rulesUI, headcountMock, leaveMock, waPhones } from './attend-kit'
+import { svg, makeRail, bar, row, shot, problemSlide, plainSlide, coverRing, phoneShots } from './story-kit'
+import { type PlantCfg, rosterUI, rulesUI, headcountMock, leaveMock } from './attend-kit'
 
 // goBetter CLMS · the general contract-labour deck for a principal employer (plant, refinery,
 // facility). v3, Oct 2026: rebuilt on the shared story grammar after the Tata Electronics
@@ -596,8 +596,12 @@ export const clmsSlides: SlideDef[] = [
           </ul></div>
           <div class="proof"><div class="n">45 min</div><p>average onboarding at <b>Zepto</b> on this flow, documents to certificate.</p></div>
         </div>
-        <div class="tel-vis">${waPhones(PL)}</div>
-        <div class="foot">WhatsApp onboarding, Aadhaar OCR, UAN fetch, the calling agent and induction reels are live. Plant and worker are illustrative.</div>
+        <div class="tel-vis">${phoneShots([
+          { src: 'assets/product/mobile/gb-wa-apply-1-en.webp', swap: 'assets/product/mobile/gb-wa-apply-1-hi.webp', badge: 'EN · हिन्दी', cap: '1 · Scan the QR at the gate, pick the role' },
+          { src: 'assets/product/mobile/gb-wa-apply-2.webp', cap: '2 · Contractor, Aadhaar read by AI' },
+          { src: 'assets/product/mobile/gb-wa-apply-3.webp', cap: '3 · Interview, gate pass, induction' },
+        ], 184)}</div>
+        <div class="foot">WhatsApp onboarding, Aadhaar OCR, UAN fetch, the calling agent and induction reels are live. Authored screens; company, contractor and worker are illustrative; specimen document.</div>
       </div>
     </div>`,
   },
@@ -807,13 +811,13 @@ export const clmsSlides: SlideDef[] = [
     ],
     proof: { n: '88%', p: 'course completion across our clients, against about 25% in the industry. <b>Hindalco</b> tripled shop-floor training coverage on skillBetter.' },
     vis: `<div class="tm-fan">
-      <div class="ph"><img src="assets/product/figma/skilling/mobile-learning-home-new-feed.png" alt="Learning home"/><em>Learning home</em></div>
-      <div class="ph"><img src="assets/product/figma/skilling/skillbetter-mobile-course-overview-chapter-states.png" alt="Factory operations course"/><em>Mandatory course</em></div>
-      <div class="ph"><img src="assets/product/figma/skilling/skillbetter-mobile-offline-downloads-sheet.png" alt="Offline downloads"/><em>Works offline</em></div>
+      <div class="ph"><img src="assets/product/mobile/gb-learn-1-home.webp" alt="Learner home, mandatory courses first"/><em>Mandatory first, in Hindi</em></div>
+      <div class="ph"><img src="assets/product/mobile/gb-learn-2-lesson.webp" alt="Safety lesson with picture quiz"/><em>Lesson and picture quiz</em></div>
+      <div class="ph"><img src="assets/product/mobile/gb-learn-3-cert.webp" alt="Certificate saved to the worker record"/><em>Certificate on the record</em></div>
       <div class="chipf" style="left:0;top:16%;animation-delay:0s,.8s"><b>212</b>refreshers due this month</div>
       <div class="chipf" style="right:0;top:40%;animation-delay:1.5s,1s"><b>9 / 10</b>safety test passed</div>
     </div>`,
-    foot: 'skillBetter LMS is live (production app screens). Linking course status to gate passes and permits is configured per client.',
+    foot: 'skillBetter LMS is live. Authored screens in the product design, names illustrative, lesson photos AI-generated. Linking course status to gate passes and permits is configured per client.',
   }),
 
   problemSlide({

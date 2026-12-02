@@ -1,6 +1,6 @@
 import type { SlideDef } from '../lib/types'
 import { icons } from './html'
-import { svg, makeRail, bar, row, problemSlide, plainSlide, coverRing } from './story-kit'
+import { svg, makeRail, bar, row, problemSlide, plainSlide, coverRing, phoneShots } from './story-kit'
 import { ihCss } from './itc-hotels'
 
 // EJADAH · cross-sell deck (Dec 2026). Built on Rahul Roshan's "Ejadah × goBetter · scaling across
@@ -164,52 +164,11 @@ const hireMock = `
   </div>
 </div>`
 
-const waApply = `
-<div class="wa-row">
-  <div class="wa" style="--d:.1s" data-cycle="4200">
-    <div class="scr">
-      <div class="top"><i>E</i><div>Ejadah Careers<small>Walk-in · Camp 2, Al Quoz</small></div></div>
-      <div class="lang"><span class="cyc">EN</span><span class="cyc">हिन्दी</span></div>
-      <div class="chat">
-        <div class="cycpane">
-          <div class="m">Welcome to Ejadah careers. Which role are you here for today?<div class="btns"><span>Security Guard · Arkan</span><span>Cleaner · Idama</span><span>Multi-technician</span></div></div>
-          <div class="m me">Security Guard · Arkan</div>
-          <div class="m">Have you held a SIRA licence before?<div class="btns"><span>Yes, with a previous employer</span><span>No, security experience only</span></div></div>
-        </div>
-        <div class="cycpane">
-          <div class="m">एजादा करियर में आपका स्वागत है। आज आप किस पद के लिए आए हैं?<div class="btns"><span>सिक्योरिटी गार्ड · Arkan</span><span>क्लीनर · Idama</span><span>मल्टी-टेक्नीशियन</span></div></div>
-          <div class="m me">सिक्योरिटी गार्ड · Arkan</div>
-          <div class="m">क्या आपके पास पहले SIRA लाइसेंस था?<div class="btns"><span>हाँ, पिछली कंपनी में</span><span>नहीं, सिर्फ़ सिक्योरिटी अनुभव</span></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="wa-cap">1 · Scan the QR, pick the role</div>
-  </div>
-  <div class="wa" style="--d:.3s">
-    <div class="scr">
-      <div class="top"><i>E</i><div>Ejadah Careers<small>Screening · 6 questions</small></div></div>
-      <div class="chat">
-        <div class="m" style="--d:.5s">Your UAE visa today?<div class="btns"><span>Visit</span><span>Cancelled, in the UAE</span><span>Employed (NOC needed)</span></div></div>
-        <div class="m me" style="--d:.8s">Cancelled, in the UAE</div>
-        <div class="m" style="--d:1s">Upload your passport photo page.</div>
-        <div class="m me" style="--d:1.2s"><div class="img">Passport · ****4471</div></div>
-        <div class="m sys" style="--d:1.5s">Read by AI · name, number and expiry filled in · 14 months valid</div>
-      </div>
-    </div>
-    <div class="wa-cap">2 · Screening and documents</div>
-  </div>
-  <div class="wa" style="--d:.5s">
-    <div class="scr">
-      <div class="top"><i>E</i><div>Ejadah Careers<small>Interview booked</small></div></div>
-      <div class="chat">
-        <div class="m" style="--d:.7s">You are shortlisted for <b>Security Guard, Arkan.</b> Interview today, 14:30, room 3.<div class="btns"><span>I’ll be there</span></div></div>
-        <div class="m sys" style="--d:1.1s">Interview scorecard · posture, English, scenario test · 4.2 of 5</div>
-        <div class="m" style="--d:1.5s">Selected. HR will send your offer and visa steps on this number.<div class="doc">Next_steps_Arkan.pdf</div></div>
-      </div>
-    </div>
-    <div class="wa-cap">3 · Interview, score, next steps</div>
-  </div>
-</div>`
+const waApply = phoneShots([
+  { src: 'assets/product/ejadah/final/ej-wa-apply-1-en.webp', swap: 'assets/product/ejadah/final/ej-wa-apply-1-hi.webp', badge: 'EN · हिन्दी', cap: '1 · Scan the QR, pick the role' },
+  { src: 'assets/product/ejadah/final/ej-wa-apply-2.webp', cap: '2 · Visa status, passport read by AI' },
+  { src: 'assets/product/ejadah/final/ej-wa-apply-3.webp', cap: '3 · Interview, score, next steps' },
+], 184)
 
 const bgvMock = `
 <div class="tm">
@@ -252,43 +211,11 @@ const matrixMock = `
   </div>
 </div>`
 
-const learnerPhones = `
-<div class="ej-row">
-  <div style="--d:.1s">
-    <div class="ej-ph" style="--d:.1s"><div class="scr">
-      <div class="hd"><small>goBetter · Learn</small><b>Namaste, Imran</b><div class="lg"><span>EN</span><span class="on">हिन्दी</span><span>اردو</span><span>বাংলা</span></div></div>
-      <div class="bd">
-        <div class="cd must" style="--d:.3s"><b>गर्मी में सुरक्षित काम</b><small>Heat stress · mandatory · due 31 May</small><div class="bar"><i style="--w:40%"></i></div></div>
-        <div class="cd must" style="--d:.45s"><b>केमिकल का सुरक्षित इस्तेमाल</b><small>Chemical handling · mandatory</small><div class="bar"><i style="--w:0%"></i></div></div>
-        <div class="cd ok" style="--d:.6s"><b>Ejadah induction</b><small>Completed · certificate issued</small></div>
-        <div class="cd" style="--d:.75s"><b>🏅 220 points · Silver</b><small>3rd at Palm Jumeirah this month</small></div>
-      </div>
-    </div></div>
-    <div class="ej-cap">1 · Mandatory first, in his language</div>
-  </div>
-  <div>
-    <div class="ej-ph" style="--d:.3s"><div class="scr">
-      <div class="hd"><small>Heat stress · chapter 2 of 3</small><b>Before 12:30, in summer</b></div>
-      <div class="bd">
-        <div class="vid">5-minute lesson · Hindi</div>
-        <div class="cd" style="--d:.5s"><b>In July, which worker must stop now?</b></div>
-        <div class="opt"><span class="y">In the sun at 13:10</span><span>Raking in shade at 11:00</span><span>Indoors in an AC lobby</span><span>Starting at 15:30, after the break</span></div>
-      </div>
-    </div></div>
-    <div class="ej-cap">2 · Short video, picture questions</div>
-  </div>
-  <div>
-    <div class="ej-ph" style="--d:.5s"><div class="scr">
-      <div class="hd"><small>Result</small><b>Passed · 9 of 10</b></div>
-      <div class="bd">
-        <div class="cert" style="--d:.6s"><div class="s">★</div><b>Heat stress at work</b><small>Imran K. · Landscaping · Idama · valid 12 months</small></div>
-        <div class="cd ok" style="--d:.8s"><b>Saved to his worker record</b><small>Visible to the supervisor and in deployment</small></div>
-        <div class="cd" style="--d:1s"><b>Next: Chemical handling</b><small>Opens on WhatsApp today, 18:30, after the shift</small></div>
-      </div>
-    </div></div>
-    <div class="ej-cap">3 · Certificate on the record</div>
-  </div>
-</div>`
+const learnerPhones = phoneShots([
+  { src: 'assets/product/ejadah/final/ej-learn-1-home.webp', cap: '1 · Mandatory first, in his language' },
+  { src: 'assets/product/ejadah/final/ej-learn-2-lesson.webp', cap: '2 · Short lesson, picture questions' },
+  { src: 'assets/product/ejadah/final/ej-learn-3-cert.webp', cap: '3 · Certificate on the record' },
+], 190)
 
 const deployMock = `
 <div class="tm">
@@ -610,7 +537,7 @@ export const ejadahSlides: SlideDef[] = [
         </div>
         <div>${learnerPhones}</div>
       </div>
-      <div class="foot" style="margin-top:10px;color:rgba(255,255,255,.6)">Skilling app, WhatsApp delivery, certificates and escalation are live at clients and available for Ejadah. Screens are an authored view with Ejadah wording; names illustrative.</div>`, { glow: true }),
+      <div class="foot" style="margin-top:10px;color:rgba(255,255,255,.6)">Live at clients, available for Ejadah. Authored screens; names illustrative; lesson photos AI-generated.</div>`, { glow: true }),
     notes: n([
       '<b>Skilling is the focus.</b> Slow down here.',
       'Walk the three phones: the mandatory course first in Hindi, a picture question about the midday break, then the certificate saved to his record.',

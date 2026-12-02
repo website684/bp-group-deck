@@ -146,24 +146,24 @@ export const skillbetterSlides: SlideDef[] = [
     id: 'sk3c', theme: 'dark', title: 'The learner experience',
     html: `
     <div class="slidebody">
-      <span class="eyebrow rise">The learner experience · latest product design</span>
-      <h2 class="rise" style="animation-delay:.08s;color:#fff;max-width:28ch;">A feed they scroll, chapters they finish, quizzes that answer back.</h2>
+      <span class="eyebrow rise">The learner experience · on the worker’s phone</span>
+      <h2 class="rise" style="animation-delay:.08s;color:#fff;max-width:34ch;">Mandatory first. Quizzes that teach. Certificates that count.</h2>
       <div class="mediasplit" style="align-items:center;">
         <div>
           <div class="featlist" style="margin-top:10px;">
-            ${fi(icons.play, 'New Feed — reel-style learning', 'Short-form portrait video cards on the learner home: training that looks like the apps they already scroll.', 0.24)}
-            ${fi(icons.book, 'Chaptered courses with resume', 'Mandatory markers, language selector, chapter states and a Resume CTA — progress never gets lost.', 0.32)}
-            ${fi(icons.check, 'Quizzes that teach', 'Image MCQs with hints and instant feedback on wrong answers — assessment as a learning moment.', 0.40)}
-            ${fi(icons.doc, 'Offline downloads', 'Chapters download for low-network field days — learning survives the warehouse basement.', 0.48)}
+            ${fi(icons.book, 'Mandatory first, in their language', 'The home screen puts due courses on top with progress rings; the worker switches to Hindi, Marathi or Tamil in one tap.', 0.24)}
+            ${fi(icons.play, 'Five-minute lessons', 'Short video chapters with a resume point, downloadable for low-network sites.', 0.32)}
+            ${fi(icons.check, 'Quizzes that teach', 'Picture questions with instant feedback that explains the right answer, so the test is a learning moment.', 0.40)}
+            ${fi(icons.trophy, 'Certificates on the record', 'Pass, and the certificate with its expiry lands on the worker’s profile, with points and a site leaderboard.', 0.48)}
           </div>
         </div>
         <div class="rise" style="animation-delay:.3s">
           <div class="phones" style="min-height:clamp(280px,30vw,390px);">
-            <div class="phone p1"><img src="assets/product/figma/skilling/skillbetter-mobile-course-overview-chapter-states.png" alt="Course overview with chapter states"/></div>
-            <div class="phone p2"><img src="assets/product/figma/skilling/mobile-learning-home-new-feed.png" alt="Learner home with New Feed"/></div>
-            <div class="phone p3"><img src="assets/product/figma/skilling/skillbetter-mobile-image-mcq-feedback.png" alt="Image MCQ with instant feedback"/></div>
+            <div class="phone p1"><img src="assets/product/mobile/gb-learn-1-home.webp" alt="Learner home, mandatory courses first"/></div>
+            <div class="phone p2"><img src="assets/product/mobile/gb-learn-2-lesson.webp" alt="Safety lesson with picture quiz"/></div>
+            <div class="phone p3"><img src="assets/product/mobile/gb-learn-3-cert.webp" alt="Certificate on the worker record"/></div>
           </div>
-          <div class="phonecap" style="margin-top:12px;">Course overview · New Feed home · image MCQ — current product design</div>
+          <div class="phonecap" style="margin-top:12px;">Home · lesson and quiz · certificate — authored screens in the product design; lesson photos AI-generated</div>
         </div>
       </div>
     </div>`,
