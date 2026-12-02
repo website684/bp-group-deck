@@ -29,12 +29,18 @@ import { hyundaiSlides, hyundaiBriefSlides } from './hyundai'
 import { bpclAiSlides } from './bpcl-ai'
 import { skhSlides } from './skh'
 import { itcHotelsSlides } from './itc-hotels'
+import { ejadahSlides } from './ejadah'
 import { syrmaSlides } from './syrma'
 import { dtssLmsSlides } from './dtss-story'
 import { smcLmsSlides } from './smc-story'
 import { rilIncentiveOsSlides } from './ril-incentive-os'
 
 export const decks: DeckDef[] = [
+  {
+    id: 'ejadah', title: 'Ejadah · Hire and Skilling on goBetter', group: 'story',
+    tagline: 'Cross-sell for Ejadah (Dubai Holding), live on goBetter for contracts to attendance: Hire before selection (agencies, walk-ins, scorecards), India pre-departure checks, Skilling as the focus (their 2024 brief met, mandatory by trade, no training no deployment, SOPs in their languages), AI, group waves. Presenter cues on N. Link-only.',
+    slides: ejadahSlides,
+  },
   {
     id: 'itc-hotels', title: 'ITC Hotels · goBetter for one property', group: 'story',
     tagline: 'One hotel, the full associate journey: hire, verify, onboard, learn (grooming, food and fire safety), rosters with break shifts, attendance, leave, payroll, exit; GM dashboard, AI, Royal Orchid proof, one-property pilot. Presenter cues on N. Link-only.',
