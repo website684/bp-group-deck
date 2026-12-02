@@ -572,7 +572,7 @@ export const ejadahSlides: SlideDef[] = [
     ...problemSlide({
       id: 'ej12', theme: 'light', title: 'No training, no deployment', rail, step: 8, demo: 'Configured · deployment gate',
       kick: 'step 8 · deploy',
-      h2: 'No training, no deployment. <em>The deployment screen Arkan uses today checks the SIRA exam too.</em>',
+      h2: 'No training, no deployment. <em>Pilot a training and exam check in Arkan’s existing deployment workflow.</em>',
       qLabel: Q, quote: 'Guards do a 7-day induction and a week of SIRA training, with the exam on Friday, and are sometimes deployed before the result is in. “Under Training” is a deployment status, but nothing fills it from the training record.',
       changes: [
         { ic: icons.lock, b: 'Readiness before deployment.', t: 'Deployment already checks role availability. It also checks the mandatory courses and exam results for that role and site.' },

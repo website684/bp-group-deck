@@ -30,12 +30,18 @@ import { bpclAiSlides } from './bpcl-ai'
 import { skhSlides } from './skh'
 import { itcHotelsSlides } from './itc-hotels'
 import { ejadahSlides } from './ejadah'
+import { ejadahV2Slides } from './ejadah-v2'
 import { syrmaSlides } from './syrma'
 import { dtssLmsSlides } from './dtss-story'
 import { smcLmsSlides } from './smc-story'
 import { rilIncentiveOsSlides } from './ril-incentive-os'
 
 export const decks: DeckDef[] = [
+  {
+    id: 'ejadah-v2', title: 'Ejadah · Hire and Skilling (founder cut)', group: 'story',
+    tagline: 'Nine-slide cut for the founder in Dubai: what is live, Hire on one Arkan request, a two-minute prototype demo, Skilling through one worker, a proposed deployment check, JLL proof, how we start, two decisions; optional Dubai Holding slide; V1 detail as appendix. Presenter cues on N. Link-only.',
+    slides: ejadahV2Slides,
+  },
   {
     id: 'ejadah', title: 'Ejadah · Hire and Skilling on goBetter', group: 'story',
     tagline: 'Cross-sell for Ejadah (Dubai Holding), live on goBetter for contracts to attendance: Hire before selection (agencies, walk-ins, scorecards), India pre-departure checks, Skilling as the focus (their 2024 brief met, mandatory by trade, no training no deployment, SOPs in their languages), AI, group waves. Presenter cues on N. Link-only.',
