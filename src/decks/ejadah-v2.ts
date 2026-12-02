@@ -180,6 +180,7 @@ const css2 = `<style>
 .v3-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .v3-nums div { background: var(--navy); border-radius: 12px; padding: 12px 14px; color: #fff; }
 .v3-nums b { display: block; font-family: var(--disp); font-size: 1.7rem; line-height: 1; } .v3-nums b em { font-style: normal; color: var(--yellow); }
+.v3-small b { font-size: 1.15rem !important; } .v3-small div { padding: 9px 11px !important; }
 .v3-nums small { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); }
 .v3-close { display: grid; grid-template-columns: .9fr 1.1fr; gap: 18px; align-items: start; }
 .v3-steps { display: grid; gap: 7px; }
@@ -240,6 +241,7 @@ const liveToday: SlideDef = {
     </div>
     <div class="foot" style="margin-top:6px">Headcounts from ejadah.com, December 2026.</div>`),
   notes: n([
+    '<b>Keep this to about 30 seconds.</b> It is here because your team wanted leadership to see the live rollout.',
     '“This is what you run today. Idama, Arkan and Onit, set up company by company, contract by contract, site by site.”',
     '“Each step has the approvals your delegation of authority asks for, and there are 24 standard reports on top.”',
     '“Adding a company later is a setup change. That matters for the group conversation at the end.”',
@@ -371,8 +373,8 @@ const deploy: SlideDef = {
 }
 
 const ai: SlideDef = {
-  ...plainSlide('ev8a', 'light', 'AI',
-    'AI · already on the platform',
+  ...plainSlide('ev8a', 'light', 'Backup · AI',
+    'Backup · AI already on the platform',
     'AI reads documents, translates courses and checks faces. <em>Your people make the decisions.</em>',
     `<div>
       <div class="v3-ai">
@@ -393,8 +395,8 @@ const ai: SlideDef = {
 }
 
 const valueMap: SlideDef = {
-  ...plainSlide('ev9a', 'light', 'What each piece adds',
-    'What each piece adds · Ejadah first, then the group',
+  ...plainSlide('ev9a', 'light', 'Backup · What each piece adds',
+    'Backup · what each piece adds · Ejadah first, then the group',
     'What we set up for Ejadah <em>can be reused by other Dubai Holding companies.</em>',
     `<div class="v3-vm">
       <div class="h">Piece</div><div class="h">For Ejadah</div><div class="h">For Dubai Holding</div><div class="h">Status</div>
@@ -417,35 +419,43 @@ const valueMap: SlideDef = {
 }
 
 const platform: SlideDef = {
-  ...plainSlide('ev7', 'light', 'About BetterPlace',
-    'About BetterPlace · and the closest example',
-    'BetterPlace runs frontline staff for more than 1,000 companies. <em>JLL is the closest example to Ejadah.</em>',
-    `<div class="v3-plat">
-      <div>
-        <div class="v3-nums"><div><b>25M<em>+</em></b><small>Worker profiles</small></div><div><b>1,000<em>+</em></b><small>Companies</small></div><div><b>8</b><small>Countries, incl. UAE, KSA</small></div></div>
-        <div class="v3-prods">
-          ${[['goBetter', 'Staffing requests, onboarding, deployment, attendance', 'lv', 'Live at Ejadah'], ['Hire', 'High-volume frontline hiring', 'av', 'Ready to add'], ['Skilling', 'Training in the worker’s language', 'av', 'Ready to add'], ['AI Labs', 'Face check, translation, document reading', 'av', 'Ready to add'], ['verifyBetter', 'Background checks for hires from India', 'av', 'Ready to add']].map(([b, t, c, st], i) => `<div class="p" style="--d:${0.15 + i * 0.05}s"><span><b>${b}</b>${t}</span><em class="${c}">${st}</em></div>`).join('')}
+  ...plainSlide('ev7', 'light', 'The closest example',
+    'The closest example · JLL',
+    'JLL already runs facilities safety training on Skilling. <em>Here is what we still need to prove at Ejadah.</em>',
+    `<div class="v3-plat" style="grid-template-columns:1.25fr .75fr">
+      <div class="v2-proof" style="grid-template-columns:1fr">
+        <div class="case" style="padding:22px 26px">
+          <div class="k">Facilities · safety training</div>
+          <h4 style="font-size:1.8rem">JLL</h4>
+          <p>JLL trains vendor and subcontractor staff across its client sites on Skilling. Facilities trades, contract staff and many sites: the closest match to Ejadah.</p>
+          <div class="pat"><b style="color:var(--yellow)">What we still need to prove at Ejadah</b>
+            <ul style="margin:8px 0 0;padding-left:18px;line-height:1.6">
+              <li>Courses in Nepali, Arabic and Tagalog</li>
+              <li>Training in camps and off shift, never on post</li>
+              <li>SIRA exam results reaching deployment</li>
+              <li>Hosting in the UAE</li>
+              <li>A starting baseline by trade</li>
+            </ul></div>
         </div>
       </div>
-      <div class="v2-proof" style="grid-template-columns:1fr">
-        <div class="case">
-          <div class="k">Closest example · facilities safety training</div>
-          <h4>JLL</h4>
-          <p>JLL trains vendor and subcontractor staff across its client sites on Skilling. Facilities trades, contract staff, many sites: close to Ejadah.</p>
-          <div class="pat"><b style="color:var(--yellow)">What we still need to prove at Ejadah:</b> Nepali, Arabic and Tagalog; training in camps, off shift; SIRA results reaching deployment; UAE hosting; a starting baseline by trade.</div>
+      <div>
+        <div class="v3-nums v3-small"><div><b>25M<em>+</em></b><small>Worker profiles</small></div><div><b>1,000<em>+</em></b><small>Companies</small></div><div><b>8</b><small>Countries</small></div></div>
+        <div class="v3-prods">
+          ${[['goBetter', 'Live at Ejadah', 'lv'], ['Hire', 'Ready to add', 'av'], ['Skilling', 'Ready to add', 'av'], ['AI Labs', 'Ready to add', 'av'], ['verifyBetter', 'Ready to add', 'av']].map(([b, st, c], i) => `<div class="p" style="--d:${0.15 + i * 0.05}s"><span><b>${b}</b></span><em class="${c}">${st}</em></div>`).join('')}
         </div>
       </div>
     </div>`),
   notes: n([
-    '“You use part of what we do. Across 8 countries, including the UAE and Saudi Arabia, we hold 25 million worker profiles for more than 1,000 companies.”',
-    '“The closest example to you is JLL: safety training for facilities vendor staff on many sites.” Quote no numbers for JLL.',
-    '“And here is what we still have to prove with you. The pilot is set up to answer those five points.”',
+    '“The closest example to you is JLL. They train vendor and subcontractor staff on safety across many client sites, on the same Skilling platform.”',
+    'Quote no numbers for JLL. Offer a reference call only if Anuj has confirmed it.',
+    '“Here is what we still have to prove with you. The pilot is set up to answer those five points.”',
+    'If asked about BetterPlace: 25 million worker profiles, more than 1,000 companies, 8 countries including the UAE and Saudi Arabia.',
   ]),
 }
 
 const group: SlideDef = {
-  ...plainSlide('ev10', 'light', 'Across Dubai Holding',
-    'Across Dubai Holding',
+  ...plainSlide('ev10', 'light', 'Backup · Across Dubai Holding',
+    'Backup · across Dubai Holding · show if group leadership attends',
     'Ejadah can be the template <em>for other Dubai Holding companies that want it.</em>',
     `<div>
       <div class="ej-waves">
@@ -461,7 +471,7 @@ const group: SlideDef = {
       <div class="foot" style="margin-top:8px">Headcounts are our team’s rough estimates, to check in discovery. The order is a suggestion. *Needs group approval to share data.</div>
     </div>`),
   notes: n([
-    'Use this if Dubai Holding leadership is in the room. Otherwise keep it short.',
+    '<b>Backup.</b> If Dubai Holding leadership is in the room, show this straight after the close. Otherwise only if asked.',
     '“Ejadah is about half the group’s frontline. Jumeirah is the next largest, and its shifts, overtime and overseas hiring look a lot like what you run.”',
     '“The numbers are our rough estimates. Transfers between companies already work inside Ejadah.”',
   ]),
@@ -490,4 +500,5 @@ const close: SlideDef = {
   ]),
 }
 
-export const ejadahV2Slides: SlideDef[] = [opening, liveToday, fit, hire, demo, skilling, deploy, ai, valueMap, platform, group, close]
+// Presented: 1–9. Backup behind the close: group first (show it if Dubai Holding leadership attends), then value map, then AI.
+export const ejadahV2Slides: SlideDef[] = [opening, liveToday, fit, hire, demo, skilling, deploy, platform, close, group, valueMap, ai]
