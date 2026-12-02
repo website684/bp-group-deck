@@ -5,7 +5,7 @@
 export interface ClientDeck { id: string; client: string; colour: string; topic: string; when: string; note: string }
 
 export const clientDecks: ClientDeck[] = [
-  { id: 'ejadah-v2', client: 'Ejadah (Dubai Holding)', colour: 'B7BE4E', topic: 'Hire + LMS · founder cut', when: 'Dec 2026', note: 'Nine live slides for the founder in Dubai, two decisions at the close, guided Hire demo at /studio/ejadah with a static fallback; V1 slides as appendix. Press N for talk tracks.' },
+  { id: 'ejadah-v2', client: 'Ejadah (Dubai Holding)', colour: 'B7BE4E', topic: 'Hire + LMS · founder cut', when: 'Dec 2026', note: 'Twelve slides for the founder in Dubai: the original exec deck repurposed plus Hire, Skilling, the deployment check and a guided demo at /studio/ejadah. Two decisions at the close. Press N for talk tracks.' },
   { id: 'ejadah', client: 'Ejadah (Dubai Holding)', colour: 'B7BE4E', topic: 'Hire + LMS cross-sell', when: 'Dec 2026', note: 'Existing goBetter TnA client (Idama, Arkan, Onit). Built on Rahul’s exec deck and its comments: Hire before selection, India BGV, Skilling focus with their March 2024 brief met, deployment gate, AI, Dubai Holding waves. Press N for presenter cues.' },
   { id: 'itc-hotels', client: 'ITC Hotels', colour: 'D2AC67', topic: 'HRMS', when: 'Nov 2026', note: 'One-property demo (25 Nov): full associate journey for hotel staff, break-shift rosters, food-safety training, payroll, GM dashboard, Royal Orchid proof; clickable prototype at /studio/itchotels. Press N for presenter cues.' },
   { id: 'syrma', client: 'Syrma SGS', colour: '0B3D91', topic: 'CLMS', when: 'Nov 2026', note: 'EMS, 14 plants, ~8,250 contract workers, 48% women: scale-up for new plants, women on shift, customer audits.' },

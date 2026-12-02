@@ -1,10 +1,10 @@
 import type { SlideDef } from '../lib/types'
 import { icons } from './html'
-import { svg, bar, row, problemSlide, plainSlide, phoneShots, shot } from './story-kit'
+import { bar, row, problemSlide, plainSlide, phoneShots, shot } from './story-kit'
 import { ejadahSlides } from './ejadah'
 
 // EJADAH V2 · founder-presented cut (Dec 2026). Nine live slides + one optional Dubai Holding slide,
-// the V1 detail kept as an appendix. Built from the user's brief (via ChatGPT) with our own calls:
+// 12 slides, no appendix: every section of Rahul's original pptx repurposed. Built from the user's brief (via ChatGPT) with our own calls:
 // Hire first in the story, Skilling first in the rollout, two decisions at the close, one guided Hire
 // demo at /studio/ejadah (source clients/ejadah-prototype) with a static fallback on the slide.
 // Status words used everywhere: Live at Ejadah · Available (live at other clients) · Proposed
@@ -14,15 +14,9 @@ const PROTO = 'ejadah/index.html#/app/hire?rrf=RRF-2307'
 const n = (lines: string[]) => `<ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`
 const E = 'assets/product/ejadah/final/ej-'
 
-// V1's shared CSS lives in its cover slide; carry it over so appendix slides render the same.
+// V1's shared CSS lives in its cover slide; carry it over (story classes used here).
 const v1 = new Map(ejadahSlides.map((s) => [s.id, s]))
 const cssBlocks = (v1.get('ej1')!.html.match(/<style>[\s\S]*?<\/style>/g) || []).join('')
-const keep = (id: string, title?: string): SlideDef => {
-  const s = v1.get(id)
-  if (!s) throw new Error(`ejadah-v2: missing ${id}`)
-  return { ...s, id: `x-${id}`, title: title || s.title }
-}
-
 const css = `${cssBlocks}<style>
 .v2-dec { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
 .v2-dec .d { border-radius: 16px; padding: 16px 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); animation: telpop .5s var(--ease) both; animation-delay: var(--d); }
@@ -183,11 +177,11 @@ const live: SlideDef[] = [
         <div class="tel-band light" style="margin-top:18px"><span class="bl">What does not change</span><p>Hire hands selected candidates into the <b>recruitment journey you run today</b>. Skilling feeds the <b>deployment step you use today</b>. The Oracle Fusion and UNIS integrations stay as they are.</p></div>
         <div class="v2-leg"><span><i style="background:rgba(61,190,123,.5)"></i>Live at Ejadah</span><span><i style="background:var(--yellow)"></i>Available: live at other clients, ready to switch on</span><span><i style="background:rgba(33,66,185,.35)"></i>Proposed configuration: deployment also reads training and exam results</span></div>
       </div>
-      <div class="foot" style="margin-top:10px">Entities, integrations (Oracle Fusion, UNIS) and the six live modules are in the appendix.</div>`),
+      <div class="foot" style="margin-top:10px">Yellow steps are where this meeting is about. Hire comes first in the workflow; Skilling is the first rollout.</div>`),
     notes: n([
       '“This is the workflow you run today. Green is live at Ejadah. Yellow is what we add: Hire before the offer, Skilling before deployment.”',
       'Say plainly: “Nothing you already run is replaced. Hire hands over into your recruitment journey; Skilling feeds your deployment step.”',
-      'If asked about integrations: Oracle Fusion and UNIS are live; details are in the appendix.',
+      'Integrations and the six modules were on the previous slide.',
     ]),
   },
 
@@ -240,27 +234,6 @@ const live: SlideDef[] = [
   },
 
   {
-    ...plainSlide('ev5', 'darker', 'Skilling · one worker',
-      'Skilling · available · one worker, Imran K. · authored screens, photos AI-generated',
-      'Assigned on WhatsApp, a five-minute lesson in Hindi, a passed quiz, <em>and a certificate on his record.</em>',
-      `<div>
-        ${phoneShots([
-          { src: `${E}learn-1-home.webp`, cap: '1 · Mandatory course on top, in Hindi' },
-          { src: `${E}learn-2-lesson.webp`, cap: '2 · Short lesson, picture quiz' },
-          { src: `${E}learn-3-cert.webp`, cap: '3 · Passed · certificate on his record' },
-        ], 178)}
-      </div>
-`, { glow: true }),
-    notes: n([
-      '“One landscaper. The heat-stress course arrives on WhatsApp, in Hindi, on top of his app.”',
-      '“A five-minute lesson and a picture quiz: which worker must stop now? He gets it right.”',
-      '“The certificate lands on his worker record, with an expiry, where the supervisor and deployment can see it.”',
-      'Key line: “The point is not the course. It is a usable record that the right person finished the right training.”',
-      'If asked about languages: Hindi, Urdu, Bengali, Malayalam are live; Nepali, Arabic, Tagalog to confirm with product.',
-    ]),
-  },
-
-  {
     ...plainSlide('ev6', 'light', 'Deployment readiness',
       'Deployment · proposed configuration · Arkan',
       'Pilot a training and exam check in Arkan’s deployment workflow, <em>so supervisors see who is ready and why others wait.</em>',
@@ -281,121 +254,242 @@ const live: SlideDef[] = [
     ]),
   },
 
-  {
-    ...plainSlide('ev7', 'light', 'The closest proof',
-      'Proof · the closest case to Ejadah, and what we still need to prove',
-      'Facilities safety training already runs on our platform. <em>Here is what we still need to validate at Ejadah.</em>',
-      `<div class="v2-proof">
-        <div class="case">
-          <div class="k">Facilities · safety training</div>
-          <h4>JLL</h4>
-          <p>Safety training for vendor and sub-vendor staff across client sites, on the same Skilling platform.</p>
-          <p>The closest match to Ejadah: facilities trades, contractor staff, many sites, mandatory safety courses.</p>
-          <div class="pat"><b style="color:var(--yellow)">The same pattern elsewhere:</b> at Zepto, riders go on shift only after their training is complete.</div>
-        </div>
-        <div class="val">
-          <div class="k">To validate in Ejadah’s environment</div>
-          <div class="it"><i>01</i><span><b>Languages.</b> Hindi, Urdu, Bengali, Malayalam are live; Nepali, Arabic and Tagalog to confirm.</span></div>
-          <div class="it"><i>02</i><span><b>Learning off post.</b> In camps and on staff buses, offline, never on post.</span></div>
-          <div class="it"><i>03</i><span><b>Exam results.</b> Recorded by the Arkan training officer and read by deployment.</span></div>
-          <div class="it"><i>04</i><span><b>Hosting.</b> New modules move with Ejadah’s goBetter tenant to UAE hosting.</span></div>
-          <div class="it"><i>05</i><span><b>Baseline.</b> Completion by trade and days waiting for a result, measured before the pilot.</span></div>
-        </div>
-      </div>
-      <div class="foot" style="margin-top:10px">Wider client results and company figures are in the appendix. We quote no outcome numbers for JLL.</div>`),
-    notes: n([
-      '“The closest case to you is JLL: safety training for facilities vendor staff across many client sites.”',
-      'Do not quote outcome numbers for JLL; we have none approved. Offer a reference conversation only if Anuj confirms it.',
-      'Then turn to the right column: “Here is what we still need to prove in your environment. The pilot is designed to answer exactly these five.”',
-    ]),
-  },
-
-  {
-    ...plainSlide('ev8', 'darker', 'How we start',
-      'How we start · alongside the live project',
-      'Skilling with one cohort first, Hire scoped in parallel, <em>while the live attendance work stays the priority.</em>',
-      `<div>
-        <div class="tel-band ghost" style="margin:0 0 14px"><span class="bl">Live project first</span><p>Open attendance change requests and the UAE hosting work remain the priority. Pilot staffing and timing are agreed separately with you.</p></div>
-        <div class="tel-phase4">
-          <div class="ph4" style="--d:.15s"><div class="w">Step 1</div><h4>Agree scope and baseline</h4><p>Pilot entity or cohort, mandatory courses, languages, the measures and today’s baseline.</p><div class="who">Joint</div></div>
-          <div class="ph4" style="--d:.3s"><div class="w">Step 2</div><h4>Launch Skilling with one cohort</h4><p>Ejadah SOPs as short courses, reviewed by your HSE team; WhatsApp delivery; certificates on the record.</p><div class="who">BetterPlace</div></div>
-          <div class="ph4" style="--d:.45s"><div class="w">Step 3</div><h4>Test the deployment check</h4><p>Deployment reads training and exam results; exceptions logged with a named approver.</p><div class="who">Measured</div></div>
-          <div class="ph4" style="--d:.6s"><div class="w">In parallel</div><h4>Scope Hire on one request</h4><p>One upcoming request or walk-in drive, its sources, scorecard and handoff into your recruitment journey.</p><div class="who">Scoped</div></div>
-        </div>
-        <div class="foot" style="margin-top:12px;color:rgba(255,255,255,.6)">Dates are agreed at kick-off. Detailed timeline, security pack and hosting dependencies are in the appendix.</div>
-      </div>`, { glow: true }),
-    notes: n([
-      '<b>Lead with the strip:</b> “Your attendance change requests and the UAE hosting move stay first. This runs with its own team.” (Confirm team names with Rahul before the meeting.)',
-      'Walk the four steps. Do not give dates; say they are agreed at kick-off.',
-      '“Hire is scoped in parallel on one real request, so nothing waits.”',
-    ]),
-  },
-
-  {
-    ...plainSlide('ev9', 'darker', 'Two decisions',
-      'Two decisions for today',
-      'One Skilling pilot and one Hire request. <em>That is all we need to start.</em>',
-      `<div class="v2-asks">
-        <div class="a" style="--d:.15s"><div class="k">Decision 1 · Skilling pilot</div><h4>One entity or cohort, one owner, agreed measures</h4>
-          <ul><li><b>Pilot entity or cohort</b>, for example Arkan guards or Idama soft services.</li><li><b>A named owner</b> from training or HSE.</li><li><b>Baseline measures</b> agreed before launch.</li></ul>
-          <div class="m"><b>If Arkan:</b> days waiting for a required training or exam result, with overrides tracked separately from waiting for a site vacancy. <b>If Idama:</b> course completion and evidence by site.</div></div>
-        <div class="a" style="--d:.3s"><div class="k">Decision 2 · Hire scoping</div><h4>One upcoming request or walk-in drive, one HR owner</h4>
-          <ul><li><b>One request or drive</b> due in the coming weeks.</li><li><b>A named HR owner</b> to map sources, scorecard and handoff.</li><li><b>Measure:</b> time from approved request to a qualified shortlist.</li></ul>
-          <div class="m"><b>Contact:</b> Anuj Saxena, Director, Product · anuj.saxena@betterplace.co.in. Commercials follow in a separate proposal once scope is agreed.</div></div>
-      </div>`, { glow: true }),
-    notes: n([
-      'Close the loop on the cover: “Two decisions.” Ask each one directly and write down the answers.',
-      'If Arkan is chosen, say the measure out loud: days waiting for a result, overrides separate from vacancies.',
-      'If asked about price: “Per active worker per month; a proposal once scope is agreed.” No numbers.',
-    ]),
-  },
-
-  {
-    ...plainSlide('ev10', 'light', 'Optional · Dubai Holding',
-      'Optional · if Dubai Holding leadership is in the room',
-      'What a successful Ejadah rollout makes reusable across the group, <em>set up once and offered to each company that chooses it.</em>',
-      `<div>
-        <div class="v2-reuse">
-          <div class="r" style="--d:.1s"><span class="ic">${svg(icons.book)}</span><h4>Course library in many languages</h4><p>Safety and service courses, reviewed once, reused by any company.</p></div>
-          <div class="r" style="--d:.18s"><span class="ic">${svg(icons.search)}</span><h4>Request-to-shortlist workflow</h4><p>Agency accounts, walk-in drives and one scorecard standard.</p></div>
-          <div class="r" style="--d:.26s"><span class="ic">${svg(icons.lock)}</span><h4>Deployment readiness rule</h4><p>Training and exam results read before deployment, with logged exceptions.</p></div>
-          <div class="r" style="--d:.34s"><span class="ic">${svg(icons.users)}</span><h4>One no-rehire check</h4><p>The group policy checked once, subject to data-sharing approval.</p></div>
-          <div class="r" style="--d:.42s"><span class="ic">${svg(icons.chart)}</span><h4>Reporting by entity and site</h4><p>The same hierarchy Ejadah uses, rolled up only where the group chooses.</p></div>
-        </div>
-        <div class="tel-band light" style="margin-top:16px"><span class="bl">What stays with each company</span><p>Its own entities, contracts, data access and decisions. A shared standard only where the group agrees to one, and a <b>data-sharing approval before any cross-company check</b>.</p></div>
-        <div class="foot" style="margin-top:10px">Expansion sequencing and company-level assumptions are in the appendix. Nothing here assumes another company’s decision.</div>
-      </div>`),
-    notes: n([
-      '<b>Only show if Dubai Holding leadership attends.</b> Otherwise skip to the appendix or end.',
-      '“Everything we set up with Ejadah becomes a template. Other companies can use it if and when they choose.”',
-      'Do not name sequencing or headcounts for other companies unless asked; they are in the appendix.',
-    ]),
-  },
 ]
 
-const divider: SlideDef = {
-  ...plainSlide('evA', 'darker', 'Appendix',
-    'Appendix · for questions',
-    'Detail behind the meeting: <em>entities, modules, India checks, AI, data and hosting, the full status table.</em>',
-    `<div class="tel-band ghost"><span class="bl">In this appendix</span><p>Live entities and integrations · six live modules · what is at stake · scale and proof · walk-in on WhatsApp · India pre-departure checks · the training team’s 2024 list · mandatory courses by trade · SOP course studio · AI capabilities · operations view · data, hosting and identity · the full status table · Dubai Holding sequencing.</p></div>`, { glow: true }),
-  notes: n(['Use only to answer questions. Jump with the slide menu.']),
+
+/* ---------- slides that carry the original deck's content ---------- */
+const css2 = `<style>
+.v3-ent { display: grid; grid-template-columns: repeat(3, 1fr) 1.25fr; gap: 10px; }
+.v3-ent .e { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.v3-ent .e .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.v3-ent .e h4 { margin: 2px 0 2px; font-family: var(--disp); font-size: 1.1rem; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+.v3-ent .e h4 span { font-family: var(--mono); font-size: 10px; background: rgba(61,190,123,.18); color: #1a8f52; padding: 2px 7px; border-radius: 999px; }
+.v3-ent .e p { margin: 0; font-size: .8rem; color: var(--text); line-height: 1.4; }
+.v3-ent .e.h { background: var(--surface); }
+.v3-ent .e.h .lv { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; margin-top: 6px; font-size: .82rem; font-weight: 700; color: var(--navy); }
+.v3-ent .e.h .lv i { font-style: normal; color: var(--muted); }
+.v3-mod { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+.v3-mod .m { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 4px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.v3-mod .m h5 { margin: 0; font-family: var(--disp); font-size: .9rem; color: var(--ink); line-height: 1.2; }
+.v3-mod .m p { margin: 0; font-size: .74rem; color: var(--text); line-height: 1.38; flex: 1; }
+.v3-mod .m .ap { font-family: var(--mono); font-size: 10px; color: var(--navy); background: var(--surface); border-radius: 6px; padding: 4px 6px; line-height: 1.3; }
+.v3-ai { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.v3-ai .x { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 15px; display: flex; flex-direction: column; gap: 6px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.v3-ai .x h4 { margin: 0; font-family: var(--disp); font-size: 1rem; color: var(--ink); display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.v3-ai .x h4 span { font-family: var(--mono); font-size: 10px; padding: 2px 7px; border-radius: 999px; background: rgba(61,190,123,.18); color: #1a8f52; white-space: nowrap; }
+.v3-ai .x > p { margin: 0; font-size: .8rem; color: var(--text); line-height: 1.4; }
+.v3-ai .x .f { border-radius: 9px; padding: 7px 9px; font-size: .76rem; line-height: 1.38; }
+.v3-ai .x .f b { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+.v3-ai .x .f.e { background: #f4f5e4; color: #3d4115; } .v3-ai .x .f.e b { color: #5f6420; }
+.v3-ai .x .f.g { background: var(--surface); color: var(--text); } .v3-ai .x .f.g b { color: var(--navy); }
+.v3-vm { display: grid; grid-template-columns: 1.05fr 1.6fr 1.4fr .95fr; gap: 0 12px; align-items: center; }
+.v3-vm .h { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+.v3-vm .r { display: contents; }
+.v3-vm .r > * { padding: 7px 0; border-bottom: 1px solid var(--border); font-size: .8rem; line-height: 1.38; color: var(--text); animation: telpop .4s var(--ease) both; animation-delay: var(--d); }
+.v3-vm .r b { font-family: var(--disp); font-size: .9rem; color: var(--ink); }
+.v3-vm .r em { font-style: normal; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px; border-radius: 7px; justify-self: start; line-height: 1.3; }
+.v3-vm em.av { background: rgba(255,196,1,.3); color: #7a5f00; } .v3-vm em.pr { background: rgba(33,66,185,.1); color: var(--navy); } .v3-vm em.lv { background: rgba(61,190,123,.18); color: #1a8f52; }
+.v3-plat { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.v3-prods { display: grid; gap: 7px; margin-top: 12px; }
+.v3-prods .p { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 9px 12px; font-size: .82rem; color: var(--text); animation: telpop .4s var(--ease) both; animation-delay: var(--d); }
+.v3-prods .p b { color: var(--ink); font-family: var(--disp); margin-right: 6px; }
+.v3-prods .p em { font-style: normal; font-family: var(--mono); font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.v3-prods .p em.lv { background: rgba(61,190,123,.18); color: #1a8f52; } .v3-prods .p em.av { background: rgba(255,196,1,.3); color: #7a5f00; }
+.v3-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.v3-nums div { background: var(--navy); border-radius: 12px; padding: 12px 14px; color: #fff; }
+.v3-nums b { display: block; font-family: var(--disp); font-size: 1.7rem; line-height: 1; } .v3-nums b em { font-style: normal; color: var(--yellow); }
+.v3-nums small { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.v3-close { display: grid; grid-template-columns: .9fr 1.1fr; gap: 18px; align-items: start; }
+.v3-steps { display: grid; gap: 7px; }
+.v3-steps .s { display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: start; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 9px 12px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.v3-steps .s i { font-style: normal; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); padding-top: 2px; }
+.v3-steps .s b { display: block; color: #fff; font-size: .9rem; } .v3-steps .s span { color: rgba(255,255,255,.72); font-size: .78rem; line-height: 1.4; }
+.v3-dec { display: grid; gap: 10px; }
+.v3-dec .d { border-radius: 14px; padding: 13px 15px; background: rgba(255,196,1,.08); border: 1px solid rgba(255,196,1,.4); animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.v3-dec .d .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--yellow); }
+.v3-dec .d h4 { margin: 4px 0 4px; color: #fff; font-family: var(--disp); font-size: 1.05rem; }
+.v3-dec .d p { margin: 0; font-size: .8rem; line-height: 1.45; color: rgba(255,255,255,.8); } .v3-dec .d p b { color: #fff; }
+</style>`
+
+const liveToday: SlideDef = {
+  ...plainSlide('ev2a', 'light', 'Live today',
+    'Where we are today · live at Ejadah',
+    'Ejadah runs its frontline on goBetter today, <em>from contract to attendance, with every approval in the system.</em>',
+    `${css2}<div>
+      <div class="v3-ent">
+        <div class="e" style="--d:.08s"><div class="k">Integrated FM</div><h4>Idama <span>LIVE</span></h4><p>10K+ people: MEP, civil, cleaning, landscaping.</p></div>
+        <div class="e" style="--d:.14s"><div class="k">Security</div><h4>Arkan <span>LIVE</span></h4><p>5,500+ SIRA-licensed guards, lifeguards, events.</p></div>
+        <div class="e" style="--d:.2s"><div class="k">Maintenance</div><h4>Onit <span>LIVE</span></h4><p>Home and office maintenance, annual contracts.</p></div>
+        <div class="e h" style="--d:.26s"><div class="k">One operating model</div><div class="lv">Entity <i>›</i> Contract <i>›</i> Site <i>›</i> Role</div><p style="margin-top:5px">A new contract or company is configuration, not a new system.</p></div>
+      </div>
+      <div class="v3-mod">
+        ${[
+          ['Contract &amp; site', 'Multi-site, multi-role contracts; 30- and 15-day expiry alerts.', 'BU Head approval'],
+          ['Resource requests', 'Raised per site and role; live required and fulfilled counts.', 'Up to 3 levels (DoA)'],
+          ['Onboarding', 'Local and overseas journeys; offer, clearance, visa, camp.', 'Employee ID from Fusion'],
+          ['Deployment', 'Initial, re-deploy, transfer; role availability.', 'Inter-entity: both heads'],
+          ['Attendance &amp; roster', 'UNIS every 10 minutes and mobile; regularisation.', 'OT: HR, then line manager'],
+          ['Reports &amp; access', '24 standard reports, live dashboards.', 'Scoped by entity and site'],
+        ].map(([h, p, a], i) => `<div class="m" style="--d:${0.3 + i * 0.05}s"><h5>${h}</h5><p>${p}</p><div class="ap">${a}</div></div>`).join('')}
+      </div>
+      <div class="tel-band light" style="margin-top:12px"><span class="bl">Connected</span><p><b>Oracle Fusion</b> for entities, profit centres and employees, and the monthly attendance feed to payroll. <b>UNIS biometrics</b> synced every 10 minutes with offline catch-up. Month lock by the BU Head before payroll.</p></div>
+    </div>
+    <div class="foot" style="margin-top:6px">Workforce figures from ejadah.com, December 2026. All six modules are live for Ejadah.</div>`),
+  notes: n([
+    '“This is what you run today: three companies on one platform, in one hierarchy, synced with Oracle Fusion and UNIS.”',
+    '“Every step has an approval that follows your delegation of authority, and 24 standard reports cover it.”',
+    'Key line for the group: “A new contract or a new company is configuration, not a new system.”',
+  ]),
 }
 
+const skilling = problemSlide({
+  id: 'ev5', theme: 'dark', title: 'Skilling', demo: 'Available · Skilling · first rollout',
+  kick: 'Skilling · the focus area · one worker',
+  h2: 'Mandatory training every worker can finish in his own language, <em>with a record the supervisor can trust.</em>',
+  qLabel: 'The problem', quote: 'About 80% of the workforce is not English-first. Monthly HSE training is required for everyone, guards cannot leave their post, and completion is tracked on sheets.',
+  changes: [
+    { ic: icons.lang, b: 'Their language, their phone.', t: 'Assigned by trade on WhatsApp or the goBetter app, in Hindi, Urdu, Bengali or Malayalam, learnt off post.' },
+    { ic: icons.play, b: 'Five minutes, then a quiz.', t: 'Short lessons from your own SOPs, picture questions, retakes and a pass mark.' },
+    { ic: icons.check, b: 'A certificate on the record.', t: 'With an expiry, visible to the supervisor and to deployment.' },
+  ],
+  proof: { n: '88%', p: 'average course completion across our Skilling clients (client-reported).' },
+  vis: phoneShots([
+    { src: `${E}learn-1-home.webp`, cap: 'Assigned, in Hindi' },
+    { src: `${E}learn-2-lesson.webp`, cap: 'Lesson and quiz' },
+    { src: `${E}learn-3-cert.webp`, cap: 'Certificate' },
+  ], 150),
+  foot: 'Skilling is available (live at other clients). Nepali, Arabic, Tagalog to confirm. Authored screens; lesson photos AI-generated.',
+})
+;(skilling as SlideDef).notes = n([
+  '“Skilling is the focus your team flagged, and our proposed first rollout.”',
+  '“Imran is a landscaper at Idama. The heat-stress course arrives in Hindi, he does a five-minute lesson and a picture quiz, and the certificate lands on his record.”',
+  '“Your training team asked us for exactly this in March 2024: monthly HSE for everyone, learning off post, certificates, many languages.”',
+  'Languages: Hindi, Urdu, Bengali, Malayalam are live; Nepali, Arabic, Tagalog to confirm.',
+])
+
+const ai: SlideDef = {
+  ...plainSlide('ev8a', 'light', 'AI capabilities',
+    'AI capabilities · on the platform today, for Ejadah and for the group',
+    'AI already does the reading, translating and checking. <em>Your people still make the decisions.</em>',
+    `<div>
+      <div class="v3-ai">
+        ${[
+          ['Face-match attendance', 'Punch on a phone with face match and spoof detection.', 'Events and sites without a UNIS terminal; no proxy punches.', 'The same control for hotels, events and pop-up venues.'],
+          ['Training in their language', 'One course becomes many language versions, with voice.', 'Overseas hires trained in Hindi, Urdu or Bengali at camp.', 'One service and safety standard across brands.'],
+          ['Document reading', 'Passport, visa and ID pages read and filled in, paperless.', 'Walk-in and overseas applicants on WhatsApp; no re-typing.', 'One document standard for every group hire.'],
+          ['SOP to course', 'AI drafts a course and quiz from your SOP; you approve.', 'Heat stress, chemical handling, post orders in days.', 'A shared course library any company can reuse.'],
+        ].map(([h, p, e, g], i) => `<div class="x" style="--d:${0.08 + i * 0.07}s"><h4>${h}<span>LIVE</span></h4><p>${p}</p><div class="f e"><b>For Ejadah</b>${e}</div><div class="f g"><b>For the group</b>${g}</div></div>`).join('')}
+      </div>
+      <div class="tel-band light" style="margin-top:12px"><span class="bl">Next on the roadmap</span><p>AI screening in Hire (<b>pilot</b> at other clients), a worker assistant that answers pay and leave questions, and AI trainers. AI reads, drafts and reminds; it never rejects a candidate or approves a deployment.</p></div>
+    </div>`),
+  notes: n([
+    '“Four AI capabilities are live on the platform today. Each maps to a step Ejadah already runs.”',
+    'Point at the green “For Ejadah” boxes, then the grey “For the group” boxes.',
+    'Be exact on the roadmap: AI screening is a pilot elsewhere; the assistant and AI trainers are next. Their IT team has said the business imagines AI will do everything: keep it modest.',
+  ]),
+}
+
+const valueMap: SlideDef = {
+  ...plainSlide('ev9a', 'light', 'Value map',
+    'Value map · what each capability adds, for Ejadah first, then for the group',
+    'Each capability set up once for Ejadah <em>becomes reusable for every Dubai Holding company.</em>',
+    `<div class="v3-vm">
+      <div class="h">Capability</div><div class="h">For Ejadah</div><div class="h">For Dubai Holding</div><div class="h">Status</div>
+      ${[
+        ['Hire', 'A qualified shortlist against each request; agencies held to the request', 'A shared frontline talent pool and one no-rehire check', 'av', 'Available'],
+        ['Skilling', 'Mandatory training in the worker’s language, evidence by site', 'Shared safety and service standards', 'av', 'Available · first rollout'],
+        ['Deployment check', 'Deploy with every required result; exceptions logged', 'One readiness rule across companies', 'pr', 'Proposed configuration'],
+        ['Vendor management', 'Agencies and vendors in one place: onboarding and performance', 'A common vendor framework', 'av', 'Available'],
+        ['Payroll and invoice reconciliation', 'Agency invoices matched to attendance and payroll', 'Group-wide control of contracted-labour cost', 'av', 'Available'],
+        ['AI attendance and document reading', 'Face match where no terminal; passports read on WhatsApp', 'Same controls for hotels, events and venues', 'lv', 'Live elsewhere'],
+        ['India pre-departure checks', 'India-sourced hires screened before the visa; never replaces UAE clearance', 'One verification standard for India hires', 'lv', 'Live in India · option'],
+      ].map(([c, e, g, cl, st], i) => `<div class="r"><b style="--d:${0.05 + i * 0.04}s">${c}</b><span style="--d:${0.05 + i * 0.04}s">${e}</span><span style="--d:${0.05 + i * 0.04}s">${g}</span><em class="${cl}" style="--d:${0.05 + i * 0.04}s">${st}</em></div>`).join('')}
+    </div>
+    <div class="foot" style="margin-top:8px">Scope and sequencing of each capability are confirmed in discovery. “Available” means live at other clients and ready to switch on.</div>`),
+  notes: n([
+    '“Read across each row: what it adds for Ejadah first, then once several group companies share it.”',
+    'Vendor management and payroll reconciliation are from the team’s original value map; they are available, not in today’s ask.',
+    'India checks: an option for India-sourced hires only; they never replace UAE security clearance.',
+  ]),
+}
+
+const platform: SlideDef = {
+  ...plainSlide('ev7', 'light', 'Platform and proof',
+    'BetterPlace as a platform · and the closest proof to Ejadah',
+    'One frontline platform, proven at scale, <em>with facilities safety training already running on it.</em>',
+    `<div class="v3-plat">
+      <div>
+        <div class="v3-nums"><div><b>25M<em>+</em></b><small>Worker profiles</small></div><div><b>1,000<em>+</em></b><small>Enterprises</small></div><div><b>8</b><small>Markets, incl. UAE, KSA</small></div></div>
+        <div class="v3-prods">
+          ${[['goBetter', 'Requests, onboarding, deployment, attendance', 'lv', 'Live at Ejadah'], ['Hire', 'High-volume frontline hiring', 'av', 'Ready to add'], ['Skilling', 'Training in the worker’s language', 'av', 'Ready to add'], ['AI Labs', 'Face match, translation, document reading', 'av', 'Ready to add'], ['verifyBetter', 'Background checks for India-sourced hires', 'av', 'Ready to add']].map(([b, t, c, st], i) => `<div class="p" style="--d:${0.15 + i * 0.05}s"><span><b>${b}</b>${t}</span><em class="${c}">${st}</em></div>`).join('')}
+        </div>
+      </div>
+      <div class="v2-proof" style="grid-template-columns:1fr">
+        <div class="case">
+          <div class="k">Closest case · facilities safety training</div>
+          <h4>JLL</h4>
+          <p>Safety training for vendor and sub-vendor staff across client sites, on the same Skilling platform: facilities trades, contractor staff, many sites.</p>
+          <div class="pat"><b style="color:var(--yellow)">Still to prove at Ejadah:</b> Nepali, Arabic and Tagalog; learning off post in camps; SIRA results read by deployment; UAE hosting; a completion baseline by trade.</div>
+        </div>
+      </div>
+    </div>`),
+  notes: n([
+    '“Ejadah uses part of what the platform does. We run 25 million worker profiles for over 1,000 enterprises in 8 markets, including the UAE and KSA.”',
+    '“The closest case to you is JLL: safety training for facilities vendor staff across many sites.” No outcome numbers for JLL; offer a reference call only if Anuj confirms.',
+    'Name the gaps before they do: the pilot is designed to prove the five items in yellow.',
+  ]),
+}
+
+const group: SlideDef = {
+  ...plainSlide('ev10', 'light', 'Across Dubai Holding',
+    'Growing together · one platform for a connected Dubai Holding workforce',
+    'Ejadah is the template. <em>Other Dubai Holding companies can join the same platform, if and when they choose.</em>',
+    `<div>
+      <div class="ej-waves">
+        <div class="w now" style="--d:.1s"><div class="k">Live</div><h4>Ejadah</h4><div class="co">Idama · Arkan · Onit · 21K+</div><ul><li>Contract to attendance today</li><li>Hire and Skilling next</li><li>The template for the group</li></ul></div>
+        <div class="w" style="--d:.2s"><div class="k">Wave 1 · proposed</div><h4>Hospitality</h4><div class="co">Jumeirah · est. 11K+</div><ul><li>Largest workforce outside Ejadah</li><li>Rosters, overtime, attendance at scale</li><li>Overseas hiring journey reused</li></ul></div>
+        <div class="w" style="--d:.3s"><div class="k">Wave 2 · proposed</div><h4>Real estate</h4><div class="co">Nakheel · Meraas · Dubai Properties · est. 3.3–4.3K</div><ul><li>Closest fit to Ejadah’s model</li><li>Requests, deployment, attendance as configured</li></ul></div>
+        <div class="w" style="--d:.4s"><div class="k">Wave 3 · proposed</div><h4>Destinations &amp; assets</h4><div class="co">Global Village · DPR · TECOM · Dubai Retail · est. 2.3–5.3K</div><ul><li>Seasonal peaks through request ramp-up</li><li>Group-level reporting</li></ul></div>
+      </div>
+      <div class="ej-reuse" style="grid-template-columns:repeat(4,1fr)">
+        <span>4-level hierarchy and approval templates</span><span>Oracle Fusion and UNIS links</span><span>Inter-entity transfers</span><span>24-report pack</span>
+        <span>Course library in many languages</span><span>Request-to-shortlist workflow</span><span>Deployment readiness rule</span><span>One no-rehire check*</span>
+      </div>
+      <div class="foot" style="margin-top:8px">Workforce sizes are the team’s indicative estimates, to firm up in discovery; sequencing is a proposal. *Subject to group data-sharing approval.</div>
+    </div>`),
+  notes: n([
+    'Show this when Dubai Holding leadership is in the room; otherwise keep it short.',
+    '“Ejadah is roughly half the group’s frontline. Jumeirah is the largest workforce outside Ejadah, and its shift, overtime and overseas-hiring needs map onto what is already live.”',
+    'Say the estimates are indicative; discovery firms them up. Inter-entity transfers are already live inside Ejadah: the foundation for moving people across companies.',
+  ]),
+}
+
+const close: SlideDef = {
+  ...plainSlide('ev9', 'darker', 'How we start · decisions',
+    'How we start · and the decisions for today',
+    'Skilling first with one cohort, Hire scoped in parallel, <em>while the live attendance work stays the priority.</em>',
+    `<div class="v3-close">
+      <div class="v3-steps">
+        ${[['Step 1', 'Agree scope and baseline', 'Cohort, courses, languages, measures, today’s numbers.'], ['Step 2', 'Launch Skilling with one cohort', 'Your SOPs as short courses, reviewed by your HSE team.'], ['Step 3', 'Test the deployment check', 'Results read by deployment; exceptions logged.'], ['Parallel', 'Scope Hire on one request', 'Its sources, scorecard and handoff to your journey.']].map(([k, b, t], i) => `<div class="s" style="--d:${0.1 + i * 0.07}s"><i>${k}</i><div><b>${b}</b><span>${t}</span></div></div>`).join('')}
+        <div class="s" style="--d:.4s;background:rgba(255,196,1,.06)"><i>First</i><div><b>Live project first</b><span>Open attendance change requests and the UAE hosting work stay the priority; pilot staffing and dates agreed separately.</span></div></div>
+      </div>
+      <div class="v3-dec">
+        <div class="d" style="--d:.2s"><div class="k">Decision 1 · Skilling pilot</div><h4>One entity or cohort, a named owner, agreed measures</h4><p><b>Arkan:</b> days waiting for a training or exam result, overrides tracked apart from vacancy waits. <b>Idama:</b> completion and evidence by site.</p></div>
+        <div class="d" style="--d:.3s"><div class="k">Decision 2 · Hire scoping</div><h4>One upcoming request or walk-in drive, an HR owner</h4><p>Measured by time from an approved request to a qualified shortlist.</p></div>
+        <div class="d" style="--d:.4s;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)"><div class="k" style="color:rgba(255,255,255,.65)">For Dubai Holding leadership</div><p>An executive sponsor, discovery workshops with HR, Operations and Finance, and a group steering forum. <b>BetterPlace commits</b> a fit-gap report per company, starting from Ejadah’s configuration. · anuj.saxena@betterplace.co.in</p></div>
+      </div>
+    </div>`, { glow: true }),
+  notes: n([
+    '<b>Lead with “Live project first”.</b> Confirm team names with Rahul before the meeting.',
+    'Ask the two Ejadah decisions directly and write down the answers.',
+    'If Dubai Holding leadership is present, ask for the sponsor, workshops and steering forum, and state what BetterPlace commits.',
+    'Price: per active worker per month; a proposal once scope is agreed. No numbers.',
+  ]),
+}
+
+const byId = new Map(live.map((s) => [s.id, s]))
+const pick = (id: string) => { const s = byId.get(id); if (!s) throw new Error(`ejadah-v2: missing ${id}`); return s }
+
 export const ejadahV2Slides: SlideDef[] = [
-  ...live,
-  divider,
-  keep('ej2', 'A · Live entities and integrations'),
-  keep('ej3', 'A · Six live modules'),
-  keep('ej5', 'A · What is at stake'),
-  keep('ej6', 'A · Scale and proof'),
-  keep('ej8', 'A · Walk-in on WhatsApp'),
-  keep('ej9', 'A · India pre-departure checks'),
-  keep('ej10a', 'A · Training team’s 2024 list'),
-  keep('ej11', 'A · Mandatory courses by trade'),
-  keep('ej13', 'A · SOP course studio'),
-  keep('ej14', 'A · AI capabilities'),
-  keep('ej15', 'A · Operations view'),
-  keep('ej16d', 'A · Data, hosting and identity'),
-  keep('ej16', 'A · Full status table'),
-  keep('ej17', 'A · Dubai Holding sequencing'),
+  pick('ev1'), liveToday, pick('ev2'), pick('ev3'), pick('ev4'), skilling, pick('ev6'), ai, valueMap, platform, group, close,
 ]

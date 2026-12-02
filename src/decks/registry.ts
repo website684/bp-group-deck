@@ -39,7 +39,7 @@ import { rilIncentiveOsSlides } from './ril-incentive-os'
 export const decks: DeckDef[] = [
   {
     id: 'ejadah-v2', title: 'Ejadah · Hire and Skilling (founder cut)', group: 'story',
-    tagline: 'Nine-slide cut for the founder in Dubai: what is live, Hire on one Arkan request, a two-minute prototype demo, Skilling through one worker, a proposed deployment check, JLL proof, how we start, two decisions; optional Dubai Holding slide; V1 detail as appendix. Presenter cues on N. Link-only.',
+    tagline: 'Twelve slides for the founder in Dubai: live today, where Hire and Skilling fit, Hire on one Arkan request, a two-minute demo, Skilling, the proposed deployment check, AI, value map, platform and JLL proof, Dubai Holding waves, how we start and the decisions. Every section of the original exec deck repurposed. Talk tracks on N. Link-only.',
     slides: ejadahV2Slides,
   },
   {
