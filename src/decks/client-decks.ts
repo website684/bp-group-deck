@@ -24,5 +24,6 @@ export const clientDecks: ClientDeck[] = [
   { id: 'sael', client: 'SAEL', colour: '1F7A3A', topic: 'CLMS', when: '2026', note: 'Work orders, licensed strength, PF/ESI reconciliation, gate passes, attendance and overtime.' },
 ]
 
+// Short form: ?for=<deck id without hyphens>, expanded on load by lib/shortlinks.ts.
 export const clientDeckUrl = (d: ClientDeck) =>
-  `${window.location.origin}${window.location.pathname}?for=${encodeURIComponent(d.client)}&c=${d.colour}#/deck/${d.id}`
+  `${window.location.origin}${window.location.pathname}?for=${d.id.toLowerCase().replace(/[^a-z0-9]/g, '')}`
