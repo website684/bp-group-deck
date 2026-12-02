@@ -10,7 +10,9 @@ import { ejadahSlides } from './ejadah'
 // Status words used everywhere: Live at Ejadah · Available (live at other clients) · Proposed
 // configuration · To confirm. Talk tracks in `notes` (press N).
 
-const PROTO = 'ejadah/index.html#/app/hire?rrf=RRF-2307'
+const PROTO = 'ejadah/index.html#/app/hire?intro=1&t=0'
+// Deep links into the prototype's guided tour (step numbers match clients/ejadah-prototype/src/tour.tsx)
+const demoLink = (hash: string, label = 'Show in the demo') => `<a class="v2-dl" href="ejadah/index.html#${hash}" target="_blank" rel="noopener">▶ ${label}</a>`
 const n = (lines: string[]) => `<ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`
 const E = 'assets/product/ejadah/final/ej-'
 
@@ -90,6 +92,7 @@ const css = `${cssBlocks}<style>
 .v2-reuse .r .ic svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .v2-reuse .r h4 { margin: 0; font-family: var(--disp); font-size: .98rem; color: var(--ink); line-height: 1.25; } .v2-reuse .r p { margin: 0; font-size: .8rem; line-height: 1.42; color: var(--text); }
 #ev5 .ph-row { gap: 34px; }
+.v2-dl { display: inline-block; margin-left: 10px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink); background: var(--yellow); border-radius: 999px; padding: 4px 10px; text-decoration: none; white-space: nowrap; vertical-align: 1px; }
 </style>`
 
 /* ---------- mocks (demo data) ---------- */
@@ -281,7 +284,7 @@ const hire = problemSlide({
   ],
   proof: { n: 'To measure', p: 'days from an approved request to a shortlist, by request and by source.' },
   vis: hireMock,
-  foot: 'Hire runs at other clients and is not switched on at Ejadah yet. The handover to your recruitment process is set up during scoping. Demo data.',
+  foot: `Hire runs at other clients and is not switched on at Ejadah yet. The handover is set up during scoping. Demo data. ${demoLink('/app/hire?rrf=RRF-2307&t=1')}`,
 })
 ;(hire as SlideDef).notes = n([
   '“Take one request. Arkan needs 25 guards for Global Village and has filled 18.”',
@@ -296,7 +299,7 @@ const demo: SlideDef = {
     'One Arkan request and one walk-in candidate, <em>from application to handover.</em>',
     `<div class="v2-demo">
       <div>
-        <div class="go"><div><div class="fb">Demo link</div><div class="u">betterplace.co.in/studio/ejadah</div></div><a href="${PROTO}" target="_blank" rel="noopener">Open the demo →</a></div>
+        <div class="go"><div><div class="fb">Demo link</div><div class="u">betterplace.co.in/studio/ejadah</div></div><a href="${PROTO}" target="_blank" rel="noopener">Start the guided demo →</a></div>
         <ol>
           <li style="--d:.1s"><span><b>The request.</b> RRF-2307, security guards for Global Village. 25 needed, 18 filled.</span></li>
           <li style="--d:.18s"><span><b>One candidate.</b> Sandeep applied on WhatsApp at the Camp 2 walk-in. His interview score is 4.2 out of 5.</span></li>
@@ -311,7 +314,7 @@ const demo: SlideDef = {
     </div>
     <div class="foot" style="margin-top:8px;color:rgba(255,255,255,.6)">Prototype with demo data.</div>`, { glow: true }),
   notes: n([
-    '<b>Before the meeting:</b> open betterplace.co.in/studio/ejadah in a second tab and press “Start the guided tour”. The Next button does every click.',
+    '<b>Before the meeting:</b> click “Start the guided demo” on this slide (or open betterplace.co.in/studio/ejadah and press “Start the guided tour”). It opens in a new tab; the Next button does every click.',
     '<b>0:00</b> Switch tabs, press Next. “This is one Arkan request: 25 guards for Global Village, 18 filled.”',
     '<b>0:20</b> “The coloured bar shows where candidates came from. Agencies and the Camp 2 walk-in, all against this one request.”',
     '<b>0:40</b> Press Next. “Sandeep walked in at Camp 2 and applied on WhatsApp in Hindi. These are his answers, and his interview score: 4.2 out of 5.”',
@@ -337,7 +340,7 @@ const skilling = problemSlide({
     { src: `${E}learn-2-lesson.webp`, cap: 'Lesson and quiz' },
     { src: `${E}learn-3-cert.webp`, cap: 'Certificate' },
   ], 150),
-  foot: 'Skilling runs at other clients. Nepali, Arabic and Tagalog are still to confirm. Screens are mock-ups; lesson photos are AI-generated.',
+  foot: `Skilling runs at other clients. Nepali, Arabic, Tagalog to confirm. Mock-up screens; AI-generated photos. ${demoLink('/app/skilling?view=worker&t=6')}`,
 })
 ;(skilling as SlideDef).notes = n([
   '“Your team told us skilling matters most, so this is what we would start with.”',
@@ -358,7 +361,7 @@ const deploy: SlideDef = {
         <div class="w" style="--d:.4s"><div class="k">What we measure</div><p>Days waiting for a result, <b>kept separate</b> from days waiting for a vacancy.</p></div>
       </div>
     </div>
-    <div class="v2-st"><span class="live">Deployment · live at Ejadah</span><span class="prop">Training check · proposed for the pilot</span><span class="conf">Exception approver · to agree with Arkan</span></div>`),
+    <div class="v2-st"><span class="live">Deployment · live at Ejadah</span><span class="prop">Training check · proposed for the pilot</span><span class="conf">Exception approver · to agree with Arkan</span>${demoLink('/app/ready?t=8')}</div>`),
   notes: n([
     '“Guards do a week of induction, then a week of SIRA training, with the exam on a Friday. Deployment does not check that result today.”',
     '“In the pilot, the deployment screen you already use would show two lists: ready to deploy, and waiting on a result.”',
