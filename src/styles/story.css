@@ -1093,3 +1093,17 @@
 .fr-side .fpane .pr span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; background: var(--yellow); color: var(--ink); padding: 4px 9px; border-radius: 999px; }
 .fr-thread { font-size: .98rem; line-height: 1.6; color: rgba(255,255,255,.72); border-top: 1px dashed rgba(255,255,255,.18); padding-top: 14px; }
 .fr-thread b { color: var(--yellow); }
+
+/* ---- stakes cards v2 (Dec 2026): number panel + readable point line ----
+   The old cards (yellow number, 11px mono caps label, grey body, empty middle) read as noise:
+   the eye found no point. Now: a bold yellow number panel, the point as a white headline,
+   supporting text below a rule, the source as a quiet footer. Same HTML in every deck. */
+.tel-stakes { gap: 16px; }
+.tel-stakes .st { min-height: 0; padding: 0; overflow: hidden; border-radius: 18px; background: #131c4a; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 48px -28px rgba(0,0,0,.6); }
+.tel-stakes .st .n { order: 0; margin: 0; padding: 22px 22px 20px; background: linear-gradient(135deg, #FFD43B, var(--yellow) 55%, #FFB21A); color: #0b1437; font-size: 46px; line-height: 1; letter-spacing: -.035em; white-space: nowrap; position: relative; }
+.tel-stakes .st .l { order: 1; margin: 0; padding: 18px 22px 0; font-family: var(--disp); font-weight: 700; font-size: 19px; line-height: 1.28; letter-spacing: -.01em; text-transform: none; color: #fff; }
+.tel-stakes .st .l::first-letter { text-transform: uppercase; }
+.tel-stakes .st p { order: 2; margin: 12px 22px 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.72); flex: 1; }
+.tel-stakes .st .src { order: 3; margin: 14px 0 0; padding: 10px 22px; background: rgba(255,255,255,.04); border-top: 1px solid rgba(255,255,255,.08); font-size: 10.5px; letter-spacing: .06em; color: rgba(255,255,255,.5); }
+.tel-stakes .st .src::before { content: "Source · "; color: rgba(255,255,255,.35); }
+.tel-stakes .st:hover .n { filter: brightness(1.05); }
