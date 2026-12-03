@@ -4,16 +4,16 @@ import { svg, makeRail, bar, row, problemSlide, plainSlide, coverRing, phoneShot
 import { ihCss } from './itc-hotels'
 
 // EJADAH · cross-sell deck (Dec 2026). Built on Rahul Roshan's "Ejadah × goBetter · scaling across
-// Dubai Holding" exec deck (V2) and its review comments: Idama added, Shabaka replaced by Onit,
-// Informatica removed (it only carries data to Oracle Fusion), BGV for India-sourced hires added,
+// Dubai Holding" exec deck (V2) and its review comments: Idama added, shown as Shabaka (Onit),
+// Informatica removed (it only carries data to Oracle Fusion), India checks, face match, OCR and payroll checks removed (Ejadah feedback 3 Dec),
 // AI and Hire (ATS) slides added, skilling is the focus area.
 // What is live at Ejadah comes from that deck (reviewed by the account team). Public facts from
 // ejadah.com (Our Scale, Services, About, checked 2 Dec 2026). Product mocks use Ejadah's trades and
 // sites with illustrative names and numbers; every slide footer says what is live and what is not.
 // Presenter cues on every slide (press N).
 
-const STEPS = ['Request', 'Source', 'Screen', 'Verify', 'Offer &amp; visa', 'Onboard', 'Train', 'Deploy', 'Attend']
-const rail = makeRail(STEPS, [4, 7, 8])
+const STEPS = ['Request', 'Source', 'Screen', 'Offer &amp; visa', 'Onboard', 'Train', 'Deploy', 'Attend']
+const rail = makeRail(STEPS, [4, 6, 7])
 const Q = 'The problem'
 const n = (lines: string[]) => `<ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`
 const OL = '#B7BE4E'
@@ -166,23 +166,9 @@ const hireMock = `
 
 const waApply = phoneShots([
   { src: 'assets/product/ejadah/final/ej-wa-apply-1-en.webp', swap: 'assets/product/ejadah/final/ej-wa-apply-1-hi.webp', badge: 'EN · हिन्दी', cap: '1 · Scan the QR, pick the role' },
-  { src: 'assets/product/ejadah/final/ej-wa-apply-2.webp', cap: '2 · Visa status, passport read by AI' },
+  { src: 'assets/product/ejadah/final/ej-wa-apply-2.webp', cap: '2 · Visa status and passport upload' },
   { src: 'assets/product/ejadah/final/ej-wa-apply-3.webp', cap: '3 · Interview, score, next steps' },
 ], 184)
-
-const bgvMock = `
-<div class="tm">
-  ${bar('goBetter Verify · India-sourced selections · before the visa is filed', 'Live in India')}
-  <div class="tm-body">
-    <div class="tm-rows">
-      ${row('Ramesh K. · Multi-technician · from Kerala', 'Identity ✓ · permanent address ✓ · court records ✓ · education ✓ · previous employer: reply pending', 'Day 5', 'y')}
-      ${row('Sandeep Y. · Security Guard · from Uttar Pradesh', 'Identity ✓ · address ✓ · court records ✓ · previous employment ✓', 'Clear', 'g')}
-      ${row('Mohammed A. · Cleaner · from Bihar', 'Identity ✓ · address ✓ · court records ✓ · short pack set for this role', 'Clear', 'g')}
-      ${row('Discrepancy · education certificate', 'Board record does not match the certificate · evidence attached · your HR decides', 'Review', 'r', 'hot')}
-    </div>
-    <div class="note"><b>Before the visa</b> HR sees each check and its evidence on the candidate record, and decides whether the visa waits for it.</div>
-  </div>
-</div>`
 
 const C = (v: string, d = 0) => {
   if (v === '–') return `<div class="c na" style="--d:${d}s">n/a</div>`
@@ -271,7 +257,7 @@ const dashMock = `
           <div class="u"><span>Idama · hard</span><span class="b"><i style="--w:84%;--d:.5s"></i></span><span class="v">84%</span></div>
           <div class="u"><span>Arkan · guarding</span><span class="b"><i style="--w:91%;--d:.6s"></i></span><span class="v">91%</span></div>
           <div class="u"><span>Arkan · events</span><span class="b"><i style="--w:72%;--d:.7s;--bc:#FF9518"></i></span><span class="v">72%</span></div>
-          <div class="u"><span>Onit</span><span class="b"><i style="--w:86%;--d:.8s"></i></span><span class="v">86%</span></div>
+          <div class="u"><span>Shabaka (Onit)</span><span class="b"><i style="--w:86%;--d:.8s"></i></span><span class="v">86%</span></div>
         </div>
       </div>
       <div>
@@ -279,7 +265,6 @@ const dashMock = `
         <div class="tm-rows">
           ${row('Arkan events · Global Village weekend', '25 guards required · 18 rostered · 7 licensed guards free at nearby Arkan sites to redeploy', 'Short 7', 'r', 'hot')}
           ${row('Under Training · 23 guards', 'Average 11 days · 9 waiting on Friday’s SIRA result', 'Watch', 'y', 'warn')}
-          ${row('India checks · 12 pending', 'Six are multi-technicians for Abu Dhabi · visas wait on these checks', 'Pending', 'b')}
           ${row('RRF-2291 · Cleaners · 18 to go', '31 shortlisted from 3 agencies and Saturday’s walk-in', 'In hiring', 'b')}
           ${row('November attendance lock', '14 regularisations open · BU Head lock due 3 Dec', 'On track', 'g')}
         </div>
@@ -294,7 +279,7 @@ export const ejadahSlides: SlideDef[] = [
   {
     id: 'ej1', theme: 'darker', title: 'Cover',
     notes: n([
-      '<b>Open (40 s):</b> “goBetter already runs contracts, resource requests, onboarding, deployment and attendance for Idama, Arkan and Onit. Today: the two steps that still sit outside it, finding people and making them site-ready.”',
+      '<b>Open (40 s):</b> “goBetter already runs contracts, resource requests, onboarding, deployment and attendance for Idama, Arkan and Shabaka (Onit). Today: the two steps that still sit outside it, finding people and making them site-ready.”',
       'Point at the ring: nine steps in a worker’s life at Ejadah. Seven of them are on the record already or ready to switch on.',
       'Scope: Hire and Skilling for Ejadah first; the group conversation comes at the end.',
     ]),
@@ -303,7 +288,7 @@ export const ejadahSlides: SlideDef[] = [
     <div class="tel center" style="padding-top:0">
       <div class="tel-coverwrap">
         <div class="tel-covertext">
-          <span class="kick">goBetter × Ejadah · Idama · Arkan · Onit · December 2026</span>
+          <span class="kick">goBetter × Ejadah · Idama · Arkan · Shabaka (Onit) · December 2026</span>
           <h1>Live at Ejadah today. <em>Next: fill every RRF faster, and send every worker to site trained and certified.</em></h1>
           <p>goBetter runs contracts, resource requests, onboarding, deployment and attendance across Ejadah, synced with Oracle Fusion and UNIS. Hire and Skilling add the two steps still outside the record: sourcing the right people, and proving they are ready for the site.</p>
           <div class="tel-nums" style="margin-top:24px">
@@ -312,7 +297,7 @@ export const ejadahSlides: SlideDef[] = [
             <div><div class="n">2</div><div class="l">to add now: Hire and Skilling</div></div>
           </div>
         </div>
-        ${coverRing(['Request', 'Source', 'Screen', 'Verify', 'Visa', 'Onboard', 'Train', 'Deploy', 'Attend'], ['one', 'worker record'], false)}
+        ${coverRing(['Request', 'Source', 'Screen', 'Visa', 'Onboard', 'Train', 'Deploy', 'Attend'], ['one', 'worker record'], false)}
       </div>
     </div>`,
   },
@@ -320,15 +305,15 @@ export const ejadahSlides: SlideDef[] = [
   {
     ...plainSlide('ej2', 'light', 'Live today',
       'Where we are today · one system of record for Ejadah’s frontline',
-      'Idama, Arkan and Onit run their frontline on goBetter, <em>in one hierarchy, synced with Oracle Fusion.</em>',
+      'Idama, Arkan and Shabaka (Onit) run their frontline on goBetter, <em>in one hierarchy, synced with Oracle Fusion.</em>',
       `<div>
         <div class="ej-ent">
           <div class="e" style="--d:.1s"><span class="st">Live</span><h4>Idama</h4><div class="k">Integrated facilities management</div><div class="n">10K+</div><p>Hard and soft services: MEP, civil, cleaning, housekeeping, landscaping, across 1.2K+ managed environments.</p></div>
           <div class="e" style="--d:.2s"><span class="st">Live</span><h4>Arkan</h4><div class="k">Security and guarding</div><div class="n">5,500+</div><p>SIRA-licensed guards, control room, events, lifeguards and maritime security.</p></div>
-          <div class="e" style="--d:.3s"><span class="st">Live</span><h4>Onit</h4><div class="k">Residential and commercial maintenance</div><div class="n" style="font-size:1.2rem;padding-top:8px">Home &amp; office</div><p>Maintenance, annual contracts and high-volume service requests, around the clock.</p></div>
+          <div class="e" style="--d:.3s"><span class="st">Live</span><h4>Shabaka (Onit)</h4><div class="k">Residential and commercial maintenance</div><div class="n" style="font-size:1.2rem;padding-top:8px">Home &amp; office</div><p>Maintenance, annual contracts and high-volume service requests, around the clock.</p></div>
         </div>
         <div class="ej-lv">
-          <div class="l" style="--d:.35s"><i>LEVEL 1</i><h5>Entity</h5><p>Synced from Oracle Fusion: Idama, Arkan, Onit.</p></div>
+          <div class="l" style="--d:.35s"><i>LEVEL 1</i><h5>Entity</h5><p>Synced from Oracle Fusion: Idama, Arkan, Shabaka (Onit).</p></div>
           <div class="l" style="--d:.42s"><i>LEVEL 2</i><h5>Contract</h5><p>Entity and profit centre, BU Head approval, 30- and 15-day expiry alerts.</p></div>
           <div class="l" style="--d:.49s"><i>LEVEL 3</i><h5>Site</h5><p>Where the service runs, with site-specific shift timings.</p></div>
           <div class="l" style="--d:.56s"><i>LEVEL 4</i><h5>Role</h5><p>Created per site, with required, fulfilled and available counts.</p></div>
@@ -342,13 +327,13 @@ export const ejadahSlides: SlideDef[] = [
     notes: n([
       'The point: every worker sits in one hierarchy, entity, contract, site, role, so headcount, cost and attendance roll up cleanly.',
       'A new company or a new contract is configuration, not a new system. That matters for the group slide later.',
-      'If asked about Shabaka: its maintenance business now runs as Onit on goBetter. <b>Confirm the wording with the account team before the meeting.</b>',
+      'Say “Shabaka (Onit)”: the team knows the business as Shabaka.',
     ]),
   },
 
   {
     ...plainSlide('ej4', 'light', 'The worker’s journey',
-      'The worker’s journey at Ejadah · nine steps, one record',
+      'The worker’s journey at Ejadah · eight steps, one record',
       'Five steps already run on goBetter. <em>Sourcing, screening and site-ready training still run outside it.</em>',
       `<div>
         <div class="ej-jr">
@@ -356,7 +341,6 @@ export const ejadahSlides: SlideDef[] = [
             ['Day −70', 'Request', 'RRF raised per site and role, approved by DoA.', 'live', 'Live'],
             ['Day −65', 'Source', 'Agencies, camp walk-ins, referrals, overseas drives.', 'add', 'Add · Hire'],
             ['Day −60', 'Screen', 'Interviews, trade tests, scored shortlists.', 'add', 'Add · Hire'],
-            ['Day −55', 'Verify', 'India-sourced hires only, inside the clearance wait.', 'add', 'Option · BGV'],
             ['Day −55 to 0', 'Offer, clearance &amp; visa', 'Conditional offer, UAE security clearance, visa, ticket.', 'live', 'Live'],
             ['Day 0', 'Onboard', 'Camp, documents, Employee ID from Fusion.', 'live', 'Live'],
             ['Weeks 1–2', 'Train', 'Induction and HSE; guards add the SIRA week and exam.', 'add', 'Add · Skilling'],
@@ -368,7 +352,7 @@ export const ejadahSlides: SlideDef[] = [
       </div>`),
     notes: n([
       'The map for the rest of the deck. Green is running today; yellow is what we add.',
-      'Days are an example of an overseas hire. A local hire skips verify and visa.',
+      'Days are an example of an overseas hire. A local hire skips the visa.',
       'Line: “You already know who you need, by site and role. What you can’t see on the record is where they come from and whether they’re ready.”',
     ]),
   },
@@ -449,7 +433,7 @@ export const ejadahSlides: SlideDef[] = [
     notes: n([
       'Let the phones animate. Then: “A guard walks into Camp 2, scans a QR, answers six questions in Hindi, uploads his passport, and is interviewed the same afternoon.”',
       'The language switch shows Hindi; other languages are set per drive. Confirm Nepali, Tagalog or Arabic with product before offering them.',
-      'AI reads the passport page (OCR). Screening questions are fixed by you; nobody is rejected by AI.',
+      'Screening questions are fixed by you; nobody is rejected by AI.',
     ]),
     html: `
     <div class="tel">
@@ -460,7 +444,7 @@ export const ejadahSlides: SlideDef[] = [
           <div class="blk"><div class="lbl">${Q}</div><div class="tq">A camp walk-in brings 300–500 people. One recruiter cannot type them all in, so only the selected few are entered, and good candidates who don’t hear back join someone else.</div></div>
           <div class="blk"><div class="lbl">What changes</div><ul>
             <li><span class="ic">${svg(icons.lang)}</span><span><b>Apply on WhatsApp.</b> No app, no CV needed. Role, visa status, SIRA history and passport in six questions.</span></li>
-            <li><span class="ic">${svg(icons.eye)}</span><span><b>Passport read by AI.</b> Name, number and expiry filled in; HR checks, never re-types.</span></li>
+            <li><span class="ic">${svg(icons.eye)}</span><span><b>Documents in one place.</b> The passport upload sits on the candidate record for HR to check.</span></li>
             <li><span class="ic">${svg(icons.users)}</span><span><b>Same flow abroad.</b> Agency drives in India, Pakistan, Bangladesh or Nepal use the same form and scorecards.</span></li>
           </ul></div>
         </div>
@@ -468,29 +452,6 @@ export const ejadahSlides: SlideDef[] = [
         <div class="foot">WhatsApp apply and document capture are live at clients and available for Ejadah. WhatsApp (Meta) carries messages and uploads; processors and storage are listed in the security pack. Names illustrative.</div>
       </div>
     </div>`,
-  },
-
-  {
-    ...problemSlide({
-      id: 'ej9', theme: 'light', title: 'Verify in India', rail, step: 4, demo: 'Live in India · verifyBetter',
-      kick: 'step 4 · verify',
-      h2: 'Hires sourced from India are checked in India, <em>before the visa is filed and the ticket is booked.</em>',
-      qLabel: Q, quote: 'UAE security clearance takes 30–40 days after selection. A candidate whose history or documents don’t hold up is found late, after the agency cycle, the slot and weeks on the RRF are spent.',
-      changes: [
-        { ic: icons.shield, b: 'Checks by role.', t: 'Identity, address, court records, education and previous employment for technicians; a shorter pack for cleaners. You set both.' },
-        { ic: icons.clock, b: 'Inside the clearance wait.', t: 'Checks take days; UAE clearance takes 30–40. Run side by side, they add no time to the journey.' },
-        { ic: icons.repeat, b: 'Fewer late surprises.', t: 'Problems surface before the visa and ticket. It never replaces UAE security clearance.' },
-      ],
-      proof: { n: '2015', p: 'is when BetterPlace began, as a verification business in India. Checks run through our own verification arm.' },
-      vis: bgvMock, flip: true,
-      foot: 'Live in India; other source countries are not covered. An option, on request. Checks run in India; results are shared to Ejadah’s record under a data-processing agreement Ejadah approves first. Names illustrative.',
-    }),
-    notes: n([
-      'Ejadah has not asked for BGV. Position it as an India pre-departure screen that reduces clearance rejections, <b>never as a substitute</b> for UAE security clearance.',
-      'Scope: India only. Pakistan, Bangladesh, Nepal and African source countries are not covered today.',
-      'Data residency: Ejadah has said India hosting is not acceptable. Do not promise where check data sits; say it is agreed in the security review.',
-      'The red row: the system flags; Ejadah HR decides.',
-    ]),
   },
 
   {
@@ -548,7 +509,7 @@ export const ejadahSlides: SlideDef[] = [
 
   {
     ...problemSlide({
-      id: 'ej11', theme: 'light', title: 'Skilling · mandatory by trade', rail, step: 7, demo: 'Available · Skilling',
+      id: 'ej11', theme: 'light', title: 'Skilling · mandatory by trade', rail, step: 6, demo: 'Available · Skilling',
       kick: 'step 7 · train',
       h2: 'Every trade has its mandatory courses and licences. <em>Supervisors see who is due, by name and site, before summer.</em>',
       qLabel: Q, quote: 'Training is recorded in sign-in sheets and spreadsheets by each site. Before a client audit or the summer break, someone counts who is due, and refreshers lapse unseen.',
@@ -570,7 +531,7 @@ export const ejadahSlides: SlideDef[] = [
 
   {
     ...problemSlide({
-      id: 'ej12', theme: 'light', title: 'No training, no deployment', rail, step: 8, demo: 'Configured · deployment gate',
+      id: 'ej12', theme: 'light', title: 'No training, no deployment', rail, step: 7, demo: 'Configured · deployment gate',
       kick: 'step 8 · deploy',
       h2: 'No training, no deployment. <em>Pilot a training and exam check in Arkan’s existing deployment workflow.</em>',
       qLabel: Q, quote: 'Guards do a 7-day induction and a week of SIRA training, with the exam on Friday, and are sometimes deployed before the result is in. “Under Training” is a deployment status, but nothing fills it from the training record.',
@@ -622,20 +583,17 @@ export const ejadahSlides: SlideDef[] = [
       'AI takes the typing and chasing out of hiring, training and attendance. <em>Your people still decide.</em>',
       `<div>
         <div class="ej-ai">
-          <div class="x" style="--d:.1s"><h4>Face-match attendance <span class="st live">Live</span></h4><p>Punch on a phone with face match and spoof detection, as the back-up to UNIS.</p><div class="f">Events, pop-up posts and sites without a terminal</div></div>
-          <div class="x" style="--d:.17s"><h4>Document reading (OCR) <span class="st live">Live</span></h4><p>Passport, visa and ID pages read and filled in, paperless.</p><div class="f">Walk-in drives and overseas onboarding</div></div>
           <div class="x" style="--d:.24s"><h4>Course translation <span class="st live">Live</span></h4><p>One course, many languages, with voice and editable text.</p><div class="f">HSE and service SOPs for every trade</div></div>
           <div class="x" style="--d:.31s"><h4>AI course studio <span class="st live">Live</span></h4><p>SOP to draft course and quiz; your reviewer approves.</p><div class="f">Heat stress, chemical handling, customer care</div></div>
           <div class="x" style="--d:.38s"><h4>AI screening in Hire <span class="st pilot">Pilot</span></h4><p>WhatsApp and voice screening that books interviews.</p><div class="f">High-volume drives for cleaners and guards</div></div>
           <div class="x" style="--d:.45s"><h4>Worker assistant <span class="st next">Next</span></h4><p>Answers pay, leave and attendance questions from the worker’s own record.</p><div class="f">Camp and site teams, in their language</div></div>
         </div>
-        <div class="tel-band light"><span class="bl">What AI does not do</span><p>It does not reject candidates, approve overtime or decide deployment. It <b>reads, drafts and reminds</b>; Ejadah HR, HSE and line managers approve, and every AI action is logged.</p></div>
+        <div class="tel-band light"><span class="bl">What AI does not do</span><p>It does not reject candidates, approve overtime or decide deployment. It <b>translates, drafts and reminds</b>; Ejadah HR, HSE and line managers approve, and every AI action is logged.</p></div>
         <div class="foot" style="margin-top:10px">Status as of December 2026.</div>
       </div>`),
     notes: n([
       'Say “live”, “pilot” and “next” exactly as on the slide.',
-      'Face-match is the back-up to UNIS, as agreed in the Idama BRD. Don’t pitch it as a replacement; site coordinates are not yet accurate enough for strict geofencing.',
-      'Their IT lead has said the business imagines “AI will do everything”. Keep AI modest: it reads, drafts and reminds.',
+      'Their IT lead has said the business imagines “AI will do everything”. Keep AI modest: it translates, drafts and reminds.',
       'Don’t promise anything that “monitors” workers automatically.',
     ]),
   },
@@ -643,17 +601,17 @@ export const ejadahSlides: SlideDef[] = [
   {
     ...problemSlide({
       id: 'ej15', theme: 'dark', title: 'One view', demo: 'Live + Available',
-      kick: 'all nine steps, on one screen',
+      kick: 'all eight steps, on one screen',
       h2: 'One morning view: which RRFs are short, who is in hiring, <em>and who waits on training.</em>',
       qLabel: Q, quote: 'Fulfilment, hiring and training are reported by different teams in different files.',
       changes: [
         { ic: icons.chart, b: 'RRF to deployment.', t: 'Required, fulfilled, in hiring and not yet sourced, by entity, contract and site.' },
-        { ic: icons.warn, b: 'Exceptions first.', t: 'Short events, overdue training, pending India checks and people waiting to deploy rise to the top.' },
+        { ic: icons.warn, b: 'Exceptions first.', t: 'Short events, overdue training, and people waiting to deploy rise to the top.' },
         { ic: icons.layers, b: 'By entity and site.', t: 'The same hierarchy as your attendance reports, with access scoped the same way.' },
       ],
       proof: { n: '1 click', p: 'from any number on the view to the named worker behind it.' },
       vis: dashMock, wide: true,
-      foot: 'Demo data. RRF and attendance tiles are live; hiring, training and check tiles appear once switched on.',
+      foot: 'Demo data. RRF and attendance tiles are live; hiring and training tiles appear once switched on.',
     }),
     notes: n([
       'The climax: every earlier slide shows up here.',
@@ -673,17 +631,15 @@ export const ejadahSlides: SlideDef[] = [
           ['Staff sign-in', 'Azure AD single sign-on for HR, trainers and managers, as goBetter uses today', 'live', 'Live'],
           ['Worker sign-in', 'Mobile number and OTP in the goBetter app; no email needed', 'live', 'Live'],
           ['Agency accounts', 'External users created and removed by Ejadah HR, limited to their own RRFs', 'cfg', 'Configured for you'],
-          ['WhatsApp and passports', 'WhatsApp (Meta) carries messages and uploads; storage and the OCR processor named in the security pack', 'pilot', 'Security pack'],
-          ['Face match', 'Back-up to UNIS; consent captured in the worker’s language at registration; retention set by Ejadah', 'live', 'Live · consent configured'],
+          ['WhatsApp', 'WhatsApp (Meta) carries messages and uploads; storage named in the security pack', 'pilot', 'Security pack'],
           ['AI models', 'Which models run where, and whether content is kept, stated in writing before any SOP is uploaded', 'pilot', 'Security pack'],
-          ['India checks', 'Run in India; results shared under a data-processing agreement Ejadah approves first', 'cfg', 'Option'],
           ['Privacy due diligence', 'We answer the OneTrust questionnaire for the new modules before go-live', 'cfg', 'Before go-live'],
         ].map(([b, sp, c, t], i) => `<div class="r" style="--d:${0.04 + i * 0.04}s"><i>${String(i + 1).padStart(2, '0')}</i><b>${b}</b><span>${sp}</span><em class="${c}">${t}</em></div>`).join('')}
       </div>
       <div class="foot" style="margin-top:8px">Certifications and the full sub-processor list are in the security pack shared with Ejadah IT. Nothing here changes the live Oracle Fusion and UNIS integrations.</div>`),
     notes: n([
       'IT has said India hosting is not acceptable and Frankfurt is temporary. Lead with row 1, and <b>get the UAE hosting date from engineering before the meeting</b>.',
-      'Do not claim where passport images or AI calls are processed until engineering confirms it in writing. “Security pack” rows are open items.',
+      'Do not claim where uploads or AI calls are processed until engineering confirms it in writing. “Security pack” rows are open items.',
       'One app: workers stay in the goBetter app; Skilling does not add a second app.',
     ]),
   },
@@ -694,14 +650,12 @@ export const ejadahSlides: SlideDef[] = [
       'What runs at Ejadah today, what is ready to switch on, <em>and what is still in pilot or to confirm.</em>',
       `<div class="tel-status tight">
         <div class="h"></div><div class="h">Capability</div><div class="h">For Ejadah</div><div class="h">Status</div>
-        <div class="r" style="--d:.05s"><i>·</i><b>Contracts, RRF, onboarding, deployment, attendance</b><span>Idama, Arkan, Onit; Oracle Fusion and UNIS integrated.</span><em class="live">Live at Ejadah</em></div>
+        <div class="r" style="--d:.05s"><i>·</i><b>Contracts, RRF, onboarding, deployment, attendance</b><span>Idama, Arkan, Shabaka (Onit); Oracle Fusion and UNIS integrated.</span><em class="live">Live at Ejadah</em></div>
         <div class="r" style="--d:.1s"><i>·</i><b>Hire: openings, agencies, walk-ins, scorecards</b><span>Openings from approved RRFs; hand-off to your recruitment journey.</span><em class="mix">Available</em></div>
-        <div class="r" style="--d:.15s"><i>·</i><b>WhatsApp apply and passport OCR</b><span>Walk-in and agency drives; language list per drive.</span><em class="mix">Available</em></div>
-        <div class="r" style="--d:.2s"><i>·</i><b>Background verification (option)</b><span>India pre-departure screen; UAE clearance unchanged.</span><em class="live">Live in India</em></div>
+        <div class="r" style="--d:.15s"><i>·</i><b>WhatsApp apply</b><span>Walk-in and agency drives; language list per drive.</span><em class="mix">Available</em></div>
         <div class="r" style="--d:.25s"><i>·</i><b>Skilling: courses, tests, certificates, expiry</b><span>Mandatory by trade, WhatsApp delivery, escalation.</span><em class="mix">Available</em></div>
         <div class="r" style="--d:.3s"><i>·</i><b>Training check inside deployment</b><span>Uses the deployment module you run today.</span><em class="cfg">Configured for you</em></div>
         <div class="r" style="--d:.35s"><i>·</i><b>AI course studio and translation</b><span>Hindi, Urdu, Bengali, Malayalam; Nepali, Arabic, Tagalog to confirm.</span><em class="live">Live · more to confirm</em></div>
-        <div class="r" style="--d:.4s"><i>·</i><b>Face-match attendance</b><span>Back-up to UNIS, for events and posts without a terminal.</span><em class="live">Live</em></div>
         <div class="r" style="--d:.45s"><i>·</i><b>AI screening in Hire</b><span>WhatsApp and voice screening for high-volume drives.</span><em class="pilot">Pilot</em></div>
         <div class="r" style="--d:.5s"><i>·</i><b>Hosting in the UAE</b><span>New modules run in Ejadah’s goBetter tenant and move with it.</span><em class="pilot">Date to confirm</em></div>
       </div>`),
@@ -717,7 +671,7 @@ export const ejadahSlides: SlideDef[] = [
       'What Ejadah sets up once can be reused across Dubai Holding, <em>if and when the group chooses.</em>',
       `<div>
         <div class="ej-waves">
-          <div class="w now" style="--d:.1s"><div class="k">Live</div><h4>Ejadah</h4><div class="co">Idama · Arkan · Onit · 21K+</div><ul><li>Contract to attendance today</li><li>Hire and Skilling next</li><li>The template for the group</li></ul></div>
+          <div class="w now" style="--d:.1s"><div class="k">Live</div><h4>Ejadah</h4><div class="co">Idama · Arkan · Shabaka (Onit) · 21K+</div><ul><li>Contract to attendance today</li><li>Hire and Skilling next</li><li>The template for the group</li></ul></div>
           <div class="w" style="--d:.2s"><div class="k">Could follow · 1</div><h4>Hospitality</h4><div class="co">Jumeirah</div><ul><li>Rosters, overtime and attendance at scale</li><li>The overseas hiring journey built for Ejadah, reused</li><li>Service-standard training in many languages</li></ul></div>
           <div class="w" style="--d:.3s"><div class="k">Could follow · 2</div><h4>Real estate</h4><div class="co">Nakheel · Meraas · Dubai Properties</div><ul><li>Closest fit to Ejadah’s contract, site and role model</li><li>Same Dubai Holding Real Estate family</li><li>RRF, deployment and attendance as configured</li></ul></div>
           <div class="w" style="--d:.4s"><div class="k">Could follow · 3</div><h4>Destinations &amp; assets</h4><div class="co">Global Village · TECOM · Dubai Retail</div><ul><li>Seasonal peaks through RRF ramp-up</li><li>Redeployment across sites and companies</li><li>Group-level reporting</li></ul></div>
@@ -752,7 +706,7 @@ export const ejadahSlides: SlideDef[] = [
           <div class="ph4" style="--d:.15s"><div class="w">Weeks 1 to 2</div><h4>Design</h4><p>Pilot entity, courses by trade, languages, the deployment rule, the baseline.</p><div class="who">Joint</div></div>
           <div class="ph4" style="--d:.3s"><div class="w">Weeks 3 to 6</div><h4>Skilling live</h4><p>Five SOP courses translated and approved; in the goBetter app and on WhatsApp.</p><div class="who">BetterPlace</div></div>
           <div class="ph4" style="--d:.45s"><div class="w">Weeks 7 to 10</div><h4>Deployment check on</h4><p>Results read by deployment; Under Training days tracked by entity.</p><div class="who">Measured</div></div>
-          <div class="ph4" style="--d:.6s"><div class="w">Then</div><h4>Hire, on request BGV</h4><p>Hire on the next RRF cycle after Skilling sign-off; India checks if you want them.</p><div class="who">Staged</div></div>
+          <div class="ph4" style="--d:.6s"><div class="w">Then</div><h4>Hire</h4><p>Hire on the next RRF cycle after Skilling sign-off.</p><div class="who">Staged</div></div>
         </div>
         <div class="tel-close" style="margin-top:10px;gap:24px;grid-template-columns:1.25fr .75fr">
           <div class="asks">
@@ -765,7 +719,7 @@ export const ejadahSlides: SlideDef[] = [
       </div>`, { glow: true }),
     notes: n([
       '<b>Open this slide with the top strip.</b> Finance has said new work must not interrupt the main project. Say who is on the separate team (confirm names before the meeting).',
-      'The pilot is deliberately small: one entity, Skilling plus the deployment check. Hire follows; BGV only on request.',
+      'The pilot is deliberately small: one entity, Skilling plus the deployment check. Hire follows.',
       'Three measures, all theirs: heat-stress completion, Under Training days, overrides at the gate. Time to fill comes when Hire starts. Ask for the baseline data in ask 3.',
       'Cost: “Priced per active worker per month; proposal once the pilot scope is agreed.” No numbers.',
     ]),

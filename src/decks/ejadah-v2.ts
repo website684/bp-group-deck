@@ -155,7 +155,7 @@ const css2 = `<style>
 .v3-mod .m h5 { margin: 0; font-family: var(--disp); font-size: .9rem; color: var(--ink); line-height: 1.2; }
 .v3-mod .m p { margin: 0; font-size: .74rem; color: var(--text); line-height: 1.38; flex: 1; }
 .v3-mod .m .ap { font-family: var(--mono); font-size: 10px; color: var(--navy); background: var(--surface); border-radius: 6px; padding: 4px 6px; line-height: 1.3; }
-.v3-ai { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.v3-ai { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .v3-ai .x { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 15px; display: flex; flex-direction: column; gap: 6px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
 .v3-ai .x h4 { margin: 0; font-family: var(--disp); font-size: 1rem; color: var(--ink); display: flex; justify-content: space-between; gap: 6px; align-items: center; }
 .v3-ai .x h4 span { font-family: var(--mono); font-size: 10px; padding: 2px 7px; border-radius: 999px; background: rgba(61,190,123,.18); color: #1a8f52; white-space: nowrap; }
@@ -201,7 +201,7 @@ const opening: SlideDef = {
   notes: n([
     '“goBetter already runs your staffing requests, onboarding, deployment and attendance.”',
     '“Today is about the two ends of that process. Getting good candidates in front of your recruiters sooner, and knowing a worker has finished his training before he goes to a site.”',
-    '“At the end I will ask for two things.” Point at the two boxes.',
+    '“At the end I will come back to these two.” Point at the two boxes.',
   ]),
   html: `${css}<div class="glow"></div>
   <div class="tel center" style="padding-top:0"><div class="tel-covertext" style="max-width:1000px">
@@ -209,8 +209,8 @@ const opening: SlideDef = {
     <h1>From approved staffing requests <em>to site-ready teams.</em></h1>
     <p>Hire helps your team build a shortlist against each request. Skilling gives supervisors evidence of training before deployment.</p>
     <div class="v2-dec">
-      <div class="d" style="--d:.2s"><div class="k">Ask 1 · Skilling</div><h4>Pick one team for a Skilling pilot</h4><p>And name someone to own it. Skilling is the first thing we would switch on.</p></div>
-      <div class="d" style="--d:.35s"><div class="k">Ask 2 · Hire</div><h4>Pick one upcoming request or walk-in drive</h4><p>And an HR lead, so we can scope Hire at the same time.</p></div>
+      <div class="d" style="--d:.2s"><div class="k">Capability 1 · Skilling</div><h4>Pick one team for a Skilling pilot</h4><p>And name someone to own it. Skilling is the first thing we would switch on.</p></div>
+      <div class="d" style="--d:.35s"><div class="k">Capability 2 · Hire</div><h4>Pick one upcoming request or walk-in drive</h4><p>And an HR lead, so we can scope Hire at the same time.</p></div>
     </div>
     <div class="v2-live">Already on goBetter at Ejadah <span>Staffing requests</span><span>Onboarding</span><span>Deployment</span><span>Attendance</span></div>
   </div></div>`,
@@ -224,7 +224,7 @@ const liveToday: SlideDef = {
       <div class="v3-ent">
         <div class="e" style="--d:.08s"><div class="k">Facilities management</div><h4>Idama <span>LIVE</span></h4><p>10,000+ people in MEP, civil works, cleaning and landscaping.</p></div>
         <div class="e" style="--d:.14s"><div class="k">Security</div><h4>Arkan <span>LIVE</span></h4><p>5,500+ SIRA-licensed guards, plus lifeguards and event teams.</p></div>
-        <div class="e" style="--d:.2s"><div class="k">Maintenance</div><h4>Onit <span>LIVE</span></h4><p>Home and office maintenance and annual contracts.</p></div>
+        <div class="e" style="--d:.2s"><div class="k">Maintenance</div><h4>Shabaka (Onit) <span>LIVE</span></h4><p>Home and office maintenance and annual contracts.</p></div>
         <div class="e h" style="--d:.26s"><div class="k">How it is organised</div><div class="lv">Company <i>›</i> Contract <i>›</i> Site <i>›</i> Role</div><p style="margin-top:5px">Adding a contract or a company is a setup change, not a new system.</p></div>
       </div>
       <div class="v3-mod">
@@ -242,7 +242,7 @@ const liveToday: SlideDef = {
     <div class="foot" style="margin-top:6px">Headcounts from ejadah.com, December 2026.</div>`),
   notes: n([
     '<b>Keep this to about 30 seconds.</b> It is here because your team wanted leadership to see the live rollout.',
-    '“This is what you run today. Idama, Arkan and Onit, set up company by company, contract by contract, site by site.”',
+    '“This is what you run today. Idama, Arkan and Shabaka (Onit), set up company by company, contract by contract, site by site.”',
     '“Each step has the approvals your delegation of authority asks for, and there are 24 standard reports on top.”',
     '“Adding a company later is a setup change. That matters for the group conversation at the end.”',
   ]),
@@ -375,22 +375,20 @@ const deploy: SlideDef = {
 const ai: SlideDef = {
   ...plainSlide('ev8a', 'light', 'Backup · AI',
     'Backup · AI already on the platform',
-    'AI reads documents, translates courses and checks faces. <em>Your people make the decisions.</em>',
+    'AI translates courses and drafts them from your procedures. <em>Your people make the decisions.</em>',
     `<div>
       <div class="v3-ai">
         ${[
-          ['Face-check attendance', 'Workers punch in on a phone. The app checks it is really them.', 'Events and sites without a UNIS terminal.', 'Hotels, events and pop-up venues.'],
           ['Translated courses', 'One course in several languages, with voice-over.', 'Overseas joiners trained in Hindi, Urdu or Bengali at camp.', 'One safety and service standard across companies.'],
-          ['Document reading', 'Reads passport, visa and ID pages and fills in the details.', 'Walk-in and overseas applicants on WhatsApp, with no retyping.', 'The same document check for every hire.'],
           ['Courses from your procedures', 'Drafts a course and quiz from a procedure. Your HSE team approves it.', 'Heat stress, chemical handling, post orders.', 'A course library other companies can reuse.'],
         ].map(([h, p, e, g], i) => `<div class="x" style="--d:${0.08 + i * 0.07}s"><h4>${h}<span>LIVE</span></h4><p>${p}</p><div class="f e"><b>For Ejadah</b>${e}</div><div class="f g"><b>For the group</b>${g}</div></div>`).join('')}
       </div>
       <div class="tel-band light" style="margin-top:12px"><span class="bl">Coming next</span><p>AI screening for Hire is being piloted with other clients. A worker assistant for pay and leave questions comes after that. AI never rejects a candidate or approves a deployment.</p></div>
     </div>`),
   notes: n([
-    '“These four run on the platform today. Each one helps with something your teams already do.”',
+    '“These two run on the platform today. Each one helps with something your teams already do.”',
     '“The green boxes are for Ejadah. The grey ones are what the group would get.”',
-    'Keep AI modest: it reads, translates and drafts. People decide.',
+    'Keep AI modest: it translates and drafts. People decide.',
   ]),
 }
 
@@ -405,16 +403,12 @@ const valueMap: SlideDef = {
         ['Skilling', 'Assigned training in a supported language, with records by site', 'One safety and service standard', 'av', 'Ready · first step'],
         ['Training check before deployment', 'Guards deployed once required results are in; exceptions recorded', 'One readiness rule', 'pr', 'Pilot setup'],
         ['Vendor management', 'Agencies and vendors onboarded and rated in one place', 'One way of working with vendors', 'av', 'Ready to switch on'],
-        ['Payroll and invoice checks', 'Agency invoices checked against attendance and payroll', 'Tighter control of contract-labour costs', 'av', 'Ready to switch on'],
-        ['Face check and document reading', 'Face check where there is no terminal; passports read on WhatsApp', 'The same controls at hotels and venues', 'lv', 'Live'],
-        ['Checks in India', 'Hires from India checked before the visa; UAE clearance still applies', 'One check for hires from India', 'lv', 'Live in India · optional'],
       ].map(([c, e, g, cl, st], i) => `<div class="r"><b style="--d:${0.05 + i * 0.04}s">${c}</b><span style="--d:${0.05 + i * 0.04}s">${e}</span><span style="--d:${0.05 + i * 0.04}s">${g}</span><em class="${cl}" style="--d:${0.05 + i * 0.04}s">${st}</em></div>`).join('')}
     </div>
     <div class="foot" style="margin-top:8px">We agree scope and order with you in discovery.</div>`),
   notes: n([
     '“Read each row left to right: what it does for Ejadah, then what it means if other companies use it too.”',
-    'Vendor management and payroll checks come from your team’s first deck. They are available but not part of today’s ask.',
-    'India checks are optional, for hires from India only. They never replace UAE security clearance.',
+    'Vendor management comes from your team’s first deck. It is available but not part of today’s conversation.',
   ]),
 }
 
@@ -459,7 +453,7 @@ const group: SlideDef = {
     'Ejadah can be the template <em>for other Dubai Holding companies that want it.</em>',
     `<div>
       <div class="ej-waves">
-        <div class="w now" style="--d:.1s"><div class="k">Live</div><h4>Ejadah</h4><div class="co">Idama · Arkan · Onit · 21,000+</div><ul><li>Staffing to attendance today</li><li>Hire and Skilling next</li><li>The template for others</li></ul></div>
+        <div class="w now" style="--d:.1s"><div class="k">Live</div><h4>Ejadah</h4><div class="co">Idama · Arkan · Shabaka (Onit) · 21,000+</div><ul><li>Staffing to attendance today</li><li>Hire and Skilling next</li><li>The template for others</li></ul></div>
         <div class="w" style="--d:.2s"><div class="k">Wave 1</div><h4>Hospitality</h4><div class="co">Jumeirah · about 11,000+</div><ul><li>Largest workforce after Ejadah</li><li>Shifts, overtime, attendance</li><li>Same overseas hiring steps</li></ul></div>
         <div class="w" style="--d:.3s"><div class="k">Wave 2</div><h4>Real estate</h4><div class="co">Nakheel · Meraas · Dubai Properties · about 3,300 to 4,300</div><ul><li>Closest to how Ejadah works</li><li>Requests, deployment, attendance as set up</li></ul></div>
         <div class="w" style="--d:.4s"><div class="k">Wave 3</div><h4>Destinations and assets</h4><div class="co">Global Village · DPR · TECOM · Dubai Retail · about 2,300 to 5,300</div><ul><li>Seasonal peaks</li><li>Group-level reporting</li></ul></div>
@@ -486,8 +480,8 @@ const close: SlideDef = {
         ${[['Step 1', 'Agree scope and a baseline', 'Which team, which courses, which languages, and today’s numbers.'], ['Step 2', 'Start Skilling with that team', 'Your procedures as short courses, checked by your HSE team.'], ['Step 3', 'Try the training check in deployment', 'Results read before deployment; exceptions recorded.'], ['Alongside', 'Scope Hire on one request', 'Its sources, the scorecard and the handover to your process.']].map(([k, b, t], i) => `<div class="s" style="--d:${0.1 + i * 0.07}s"><i>${k}</i><div><b>${b}</b><span>${t}</span></div></div>`).join('')}
       </div>
       <div class="v3-dec">
-        <div class="d" style="--d:.2s"><div class="k">Ask 1 · Skilling</div><h4>Choose one team for the Skilling pilot and name its owner.</h4><p>For Arkan we would measure days waiting for a training or exam result, kept apart from days waiting for a vacancy. For Idama, completion and certificates by site.</p></div>
-        <div class="d" style="--d:.3s"><div class="k">Ask 2 · Hire</div><h4>Nominate one upcoming staffing request or walk-in drive, and an HR lead to scope Hire.</h4><p>We would measure days from approved request to shortlist.</p></div>
+        <div class="d" style="--d:.2s"><div class="k">Capability 1 · Skilling</div><h4>Choose one team for the Skilling pilot and name its owner.</h4><p>For Arkan we would measure days waiting for a training or exam result, kept apart from days waiting for a vacancy. For Idama, completion and certificates by site.</p></div>
+        <div class="d" style="--d:.3s"><div class="k">Capability 2 · Hire</div><h4>Nominate one upcoming staffing request or walk-in drive, and an HR lead to scope Hire.</h4><p>We would measure days from approved request to shortlist.</p></div>
         <p style="margin:2px 2px 0;font-size:.8rem;line-height:1.45;color:rgba(255,255,255,.72)">Your open attendance change requests and the move to UAE hosting stay the priority. We agree pilot staffing and dates separately. · anuj.saxena@betterplace.co.in</p>
         <div class="d" style="--d:.4s;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)"><div class="k" style="color:rgba(255,255,255,.65)">If Dubai Holding is in the room</div><p>We would ask for an executive sponsor, workshops with HR, Operations and Finance, and a group steering group. In return we deliver a fit-gap report for each company, starting from Ejadah’s setup.</p></div>
       </div>
