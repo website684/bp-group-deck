@@ -12,6 +12,8 @@ import { bar, row, problemSlide, plainSlide, svg } from './story-kit'
 
 const n = (lines: string[]) => `<ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>`
 const A = 'assets/product/edelweiss/'
+const P = A + 'app/'
+const ph = (src: string, cp: string, d = 0.1, w = 190, bd = '') => `<div class="el-ph" style="--d:${d}s;--w:${w}px"><div class="fr">${bd ? `<span class="bd">${bd}</span>` : ''}<img src="${P}${src}.jpg" alt="${cp}" loading="lazy"/></div><div class="cp">${cp}</div></div>`
 const LOGO = `<img class="el-logo" src="${A}logo.webp" alt="Edelweiss Life"/>`
 
 const css = `<style>
@@ -131,6 +133,32 @@ const css = `<style>
 .el-agents .ag .k { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #0C4EA2; display: flex; justify-content: space-between; }
 .el-agents .ag h4 { margin: 4px 0 4px; font-family: var(--disp); font-size: .98rem; color: var(--ink); } .el-agents .ag p { margin: 0; font-size: .8rem; line-height: 1.42; color: var(--text); }
 .el-agents .ag .k em { font-style: normal; color: #1a8f52; } .el-agents .ag .k em.pi { color: #9a5b00; }
+.el-ph { display: flex; flex-direction: column; align-items: center; gap: 8px; animation: telpop .5s var(--ease) both; animation-delay: var(--d); }
+.el-ph .fr { width: var(--w, 190px); border-radius: 26px; border: 7px solid #0b1030; background: #0b1030; overflow: hidden; box-shadow: 0 26px 50px -22px rgba(11,20,55,.55); position: relative; }
+.el-ph .fr img { display: block; width: 100%; aspect-ratio: 644 / 1394; object-fit: cover; object-position: top; }
+.el-ph .fr .bd { position: absolute; top: 8px; right: 8px; background: #F79321; color: #fff; font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 999px; }
+.el-ph .cp { font-size: .78rem; line-height: 1.35; color: var(--text); text-align: center; max-width: var(--w, 190px); }
+.dark .el-ph .cp, .darker .el-ph .cp { color: rgba(255,255,255,.75); }
+.el-row { display: flex; gap: 22px; justify-content: center; align-items: flex-start; }
+.el-two { display: grid; grid-template-columns: .85fr 1.15fr; gap: 30px; align-items: start; }
+.el-pts { display: grid; gap: 9px; }
+.el-pts .p { display: grid; grid-template-columns: 26px 1fr; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 13px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.el-pts .p i { font-style: normal; font-family: var(--disp); font-weight: 800; color: #F79321; font-size: 1.05rem; }
+.el-pts .p b { display: block; font-size: .9rem; color: var(--ink); } .el-pts .p span { font-size: .8rem; line-height: 1.4; color: var(--text); }
+.dark .el-pts .p, .darker .el-pts .p { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }
+.dark .el-pts .p b, .darker .el-pts .p b { color: #fff; } .dark .el-pts .p span, .darker .el-pts .p span { color: rgba(255,255,255,.75); }
+.el-ctx { display: grid; grid-template-columns: 1.3fr .7fr; gap: 26px; align-items: start; }
+.el-prob { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.el-prob .c { background: #fff; border: 1px solid var(--border); border-left: 4px solid #F79321; border-radius: 12px; padding: 11px 14px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.el-prob .c .k { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #0C4EA2; }
+.el-prob .c h4 { margin: 3px 0 3px; font-family: var(--disp); font-size: .98rem; color: var(--ink); line-height: 1.25; } .el-prob .c p { margin: 0; font-size: .78rem; line-height: 1.4; color: var(--text); }
+.el-mini { border-radius: 16px; background: #0b1437; color: #fff; padding: 14px 16px; }
+.el-mini .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #ffc98a; margin-bottom: 6px; }
+.el-mini .r { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: .78rem; line-height: 1.35; color: rgba(255,255,255,.82); }
+.el-mini .r:first-of-type { border-top: 0; } .el-mini .r b { font-family: var(--mono); font-size: 10.5px; color: #9cc0ff; font-weight: 700; }
+.el-mini .r.now b { color: #F79321; }
+.el-admin { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 18px 40px -24px rgba(11,20,55,.5); background: #fff; }
+.el-admin img { display: block; width: 100%; }
 </style>`
 
 /* ---------- 1 · Cover ---------- */
@@ -149,7 +177,7 @@ const cover: SlideDef = {
       <h1>Train your sales team and advisors <em>in their own language, on their phone.</em></h1>
       <p class="lead">Courses, reels, live classes and an AI coach that plays the customer, in one app with your name on it. Your training team sees who is ready to sell, by zone and branch.</p>
       <div class="el-agenda">
-        ${[['01', 'Who learns, and what they must get right'], ['02', 'One course, many languages'], ['03', 'Reels and a feed they open'], ['04', 'AI-drafted courses'], ['05', 'Live classes, as you asked'], ['06', 'AI coach and agents'], ['07', 'Your weekly view'], ['08', 'Your February list'], ['09', 'A 30-day start']].map(([k, t], i) => `<span style="--d:${0.15 + i * 0.05}s"><b>${k}</b>${t}</span>`).join('')}
+        ${[['01', 'What your team asked for'], ['02', 'Your app, already branded'], ['03', 'Languages'], ['04', 'Courses and assessments'], ['05', 'Reels and feed'], ['06', 'Edi, the AI sales coach'], ['07', 'AI courses and live classes'], ['08', 'Your weekly view'], ['09', 'A 30-day start']].map(([k, t], i) => `<span style="--d:${0.15 + i * 0.05}s"><b>${k}</b>${t}</span>`).join('')}
       </div>
     </div>
     <div>
@@ -159,28 +187,38 @@ const cover: SlideDef = {
   </div></div>`,
 }
 
-/* ---------- 2 · Where we left off ---------- */
+/* ---------- 2 · Context for a new reader ---------- */
 const story: SlideDef = {
-  ...plainSlide('el2', 'light', 'Where we left off',
-    'What we have built with your team since July 2025',
-    'You have tested this in parts for a year. <em>Today we put it together.</em>',
-    `<div>
-      <div class="el-tl">
+  ...plainSlide('el2', 'light', 'What we heard',
+    'Where we are with Edelweiss · in one slide',
+    'Your training team has told us six things. <em>This deck answers each one.</em>',
+    `<div class="el-ctx">
+      <div class="el-prob">
         ${[
-          ['Jul 2025', 'Test logins', 'Your training team on the app with sample courses.'],
-          ['Sep 2025', 'Customer-delight module', 'Six short videos on trust, de-escalation and need-based selling, written with you.'],
-          ['Sep 2025', 'Three courses translated', 'Guaranteed Income STAR in English, Hindi, Marathi and Kannada, with a proctored test.'],
-          ['Dec 2025', 'Your LMS checklist', 'Languages, reports, bulk attendance, certificates, answered item by item.'],
-          ['Feb 2026', 'Your feature list', 'Calendar, bulk events, back-dated edits, proctoring, WhatsApp, data masking.'],
-          ['Jun 2026', 'AI Sales Coach', 'Role-play on your products in 12 Indian languages, scored after each session.'],
-          ['Dec 2026', 'Hindi reels', 'Six scripts on grievance prevention; the first reel is on the cover.'],
-        ].map(([d, h, p], i) => `<div class="s${i === 6 ? ' now' : ''}" style="--d:${0.1 + i * 0.07}s"><div class="d">${d}</div><h4>${h}</h4><p>${p}</p></div>`).join('')}
+          ['Grievances', 'Stop mis-selling before it becomes a complaint', 'The main goal your team set in September 2025: trust, need-based selling, de-escalation.'],
+          ['Reach', 'About 6,000 advisors who are not employees', 'No company email, phone numbers that must stay masked, learning on their own phone.'],
+          ['Languages', 'Content in the language they sell in', 'Hindi, Marathi, Kannada and more, including the videos, without rebuilding each course.'],
+          ['Content cost', 'Short videos made faster and cheaper', 'A 10-minute module at the old price is hard to justify for every product launch.'],
+          ['Governance', 'Live classes your auditors accept', 'Calendar, bulk creation, attendance, back-dated entries with a log, approvals, feedback.'],
+          ['Compliance', 'DPDP, masking and proof of training', 'Certificates, proctored tests and history kept, on a platform your IT team signs off.'],
+        ].map(([k, h, p], i) => `<div class="c" style="--d:${0.1 + i * 0.06}s"><div class="k">${k}</div><h4>${h}</h4><p>${p}</p></div>`).join('')}
       </div>
-      <div class="foot" style="margin-top:14px">Every item on your December and February lists has a status on slide 10.</div>
+      <div class="el-mini">
+        <div class="k">Eighteen months together</div>
+        ${[
+          ['Jul 2025', 'Training team on test logins'],
+          ['Sep 2025', 'Customer-delight module; Guaranteed Income STAR in 4 languages'],
+          ['Dec 2025', 'Your LMS checklist, answered item by item'],
+          ['Feb 2026', 'Your feature list: calendar, back-dating, WhatsApp, masking'],
+          ['Jun 2026', 'AI Sales Coach shown on your products'],
+          ['Today', 'Your branded app, Edi the coach, Hindi reels, a 30-day start'],
+        ].map(([d, t], i) => `<div class="r${i === 5 ? ' now' : ''}"><b>${d}</b><span>${t}</span></div>`).join('')}
+      </div>
     </div>`),
   notes: n([
-    '“You have seen most of this already. The difference today is that it is one plan, not separate demos.”',
-    'If Manpreet asks what changed since June: the reels, AI course creation and the coach on your own products.',
+    '<b>For the new HOD.</b> “Your team has been evaluating us since mid-2025. Before showing anything, here is what they told us they need.”',
+    'Read the six headings aloud, one line each. Then: “Everything after this is one of these six, shown in your own app.”',
+    'Who we are, if asked: BetterPlace runs frontline workforce software for 1,000+ enterprises in 8 markets, 25M+ worker profiles.',
   ]),
 }
 
@@ -220,39 +258,119 @@ const who: SlideDef = {
   ]),
 }
 
-/* ---------- 4 · Languages ---------- */
-const LANGS: [string, string, string, 'g' | 'b' | 'y'][] = [
-  ['English', 'Source', 'Published', 'g'], ['हिन्दी Hindi', 'AI · female · friendly', 'Published', 'g'], ['मराठी Marathi', 'AI · female · friendly', 'Published', 'g'],
-  ['ગુજરાતી Gujarati', 'AI · male · formal', 'In review', 'b'], ['தமிழ் Tamil', 'AI · female · friendly', 'In review', 'b'], ['বাংলা Bengali', 'AI · male · friendly', 'AI draft', 'y'], ['ಕನ್ನಡ Kannada', 'Manual · your trainer', 'AI draft', 'y'],
-]
-const langs = problemSlide({
-  id: 'el4', theme: 'dark', title: 'Languages', demo: 'Live · AI translation',
-  kick: 'One course, many languages',
-  h2: 'Write a course once. <em>Each advisor opens it in their own language.</em>',
-  qLabel: 'You asked for',
-  quote: 'Content in the languages your advisors speak, including the videos, without making every course again for each language.',
-  changes: [
-    { ic: icons.lang, b: 'Translate in minutes.', t: 'Video, PDF or slides into Hindi, Marathi, Tamil, Gujarati, Bengali and more, with an AI voice you choose.' },
-    { ic: icons.check, b: 'Your trainer checks first.', t: 'Each language is reviewed and published on its own, so product terms stay correct.' },
-    { ic: icons.users, b: 'The advisor picks.', t: 'Language is chosen in the app; quizzes and certificates follow it.' },
-  ],
-  proof: { n: '4', p: 'languages for Guaranteed Income STAR, translated for your team in September 2025 with a proctored test.' },
-  vis: `<div class="tm">
-    ${bar('skillBetter · Translations · Need-based selling · 6 lessons, 10 questions', 'Sample data')}
-    <div class="tm-body">
-      <table class="el-tr"><thead><tr><th>Language</th><th>Voice and tone</th><th>Status</th></tr></thead><tbody>
-        ${LANGS.map(([l, v, s, t]) => `<tr><td>${l}</td><td><small>${v}</small></td><td><span class="chip ${t}">${s}</span></td></tr>`).join('')}
-      </tbody></table>
-      <div class="note"><b>One course record.</b> Completion, scores and certificates roll up across all languages in your reports.</div>
-    </div>
-  </div>`,
-  foot: 'Translation runs in AI or manual mode per language. The list of supported languages is confirmed in setup.',
-})
-;(langs as SlideDef).notes = n([
-  '“This is the lever for your advisor base. Your trainers write in English once; Pune gets Marathi, Ahmedabad gets Gujarati.”',
-  '“Nothing goes live until your trainer has read it. Product terms are where a bad translation hurts.”',
-  'If asked: the June coach demo ran in 12 Indian languages; the translation engine covers more. Do not quote a number beyond what is on the slide.',
-])
+/* ---------- 4 · Your app ---------- */
+const app: SlideDef = {
+  ...plainSlide('el4a', 'light', 'Your app',
+    'Your branded app · Live',
+    'This is already your app. <em>Your logo, your courses, set up for advisors.</em>',
+    `<div class="el-two">
+      <div class="el-pts">
+        ${[
+          ['Home by skill', 'Foundations and Sales, each with progress. Advisors see what is left, not a long catalogue.'],
+          ['Your courses', 'Edelweiss Life Foundations, Selling the Edelweiss Way, Guaranteed Income STAR.'],
+          ['Playlists and catalogue', 'Advisor Onboarding Kit, Sales Excellence Toolkit, Compliance and Claims Corner.'],
+          ['Edi on every screen', 'Your learning buddy: product answers, plan comparison and the AI Sales Coach, by chat or voice.'],
+          ['Web, Android, iOS', 'One sign-in; employees and advisors on the same app with different access.'],
+        ].map(([b, t], i) => `<div class="p" style="--d:${0.1 + i * 0.06}s"><i>${i + 1}</i><div><b>${b}</b><span>${t}</span></div></div>`).join('')}
+      </div>
+      <div class="el-row">
+        ${ph('home', 'Home: skills, banners, Edi', 0.15, 178)}
+        ${ph('skill', 'Sales skill: two courses', 0.25, 178)}
+        ${ph('course', 'Course: chapters unlock in order', 0.35, 178)}
+      </div>
+    </div>`),
+  notes: n([
+    '“These are screenshots from your own instance, taken this morning. Not a mock-up.”',
+    'Open the app live if the network allows: ess.betterplace.co.in on a phone, or the Android/iOS app.',
+    'Point at the coins badge (400) on the course: every course earns coins towards the leaderboard.',
+  ]),
+}
+
+/* ---------- 5 · Languages ---------- */
+const langs: SlideDef = {
+  ...plainSlide('el4', 'dark', 'Languages',
+    'Languages · Live',
+    'The advisor picks the language. <em>The course, the video and the app follow.</em>',
+    `<div class="el-two" style="grid-template-columns:.9fr 1.1fr">
+      <div>
+        <div class="el-pts">
+          ${[
+            ['Per course', 'Guaranteed Income STAR runs in English, Hindi, Marathi and Kannada today. The advisor chooses before starting.'],
+            ['Video too', 'The lesson video plays with a Marathi voice-over, not subtitles.'],
+            ['The whole app', 'Menus and buttons switch to Hindi, Bengali, Gujarati, Kannada, Marathi, Tamil, Telugu and more.'],
+            ['One admin screen', 'Each language made by AI or by your trainer, with voice and tone chosen, reviewed before it publishes.'],
+          ].map(([b, t], i) => `<div class="p" style="--d:${0.1 + i * 0.06}s"><i>${i + 1}</i><div><b>${b}</b><span>${t}</span></div></div>`).join('')}
+        </div>
+      </div>
+      <div class="el-row" style="gap:16px">
+        ${ph('lang-pick', 'Choose the course language', 0.15, 165)}
+        ${ph('video-mr', 'Lesson video in Marathi', 0.25, 165, 'मराठी')}
+        ${ph('home-hi', 'The app in Hindi', 0.35, 165, 'हिन्दी')}
+      </div>
+    </div>`),
+  notes: n([
+    '“This is the lever for 6,000 advisors. Your trainer writes once in English; Pune opens it in Marathi.”',
+    '“The Guaranteed Income STAR course we translated for your team in 2025 is still there in four languages.”',
+    '“Nothing goes live until your trainer has read it. Product terms are where a bad translation hurts.”',
+  ]),
+}
+
+/* ---------- 6 · Courses ---------- */
+const learn: SlideDef = {
+  ...plainSlide('el4b', 'light', 'Courses',
+    'Courses · Live',
+    'Two-minute lessons with a question after each. <em>Advisors cannot skip the parts that matter.</em>',
+    `<div class="el-two" style="grid-template-columns:1.15fr .85fr">
+      <div class="el-row" style="gap:16px">
+        ${ph('lesson', 'A lesson card, read or listened to', 0.15, 170)}
+        ${ph('quiz', 'A timed question, answered on the spot', 0.25, 170)}
+        ${ph('course-mr', 'The test unlocks only after the lesson', 0.35, 170)}
+      </div>
+      <div class="el-pts">
+        ${[
+          ['Short by design', 'Foundations is 4 chapters in 4 minutes: company, basics, product families, claims and tax.'],
+          ['Questions inside the course', 'A timer, instant right or wrong, and the score kept on the record.'],
+          ['Mandatory watch time', 'A compulsory video shows “Mandatory 04:20” and cannot be skipped.'],
+          ['Coins and certificates', 'Each course earns coins for the leaderboard and a certificate for audits.'],
+          ['SCORM and your old content', 'Existing videos, PDFs and SCORM packages load as they are.'],
+        ].map(([b, t], i) => `<div class="p" style="--d:${0.15 + i * 0.06}s"><i>${i + 1}</i><div><b>${b}</b><span>${t}</span></div></div>`).join('')}
+      </div>
+    </div>`),
+  notes: n([
+    '“Your advisors are on a bike between meetings. Every chapter fits in that gap.”',
+    '“For compliance content you can make a video mandatory. The timer does not let them skip ahead.”',
+    'Content library: we also carry ready courses on selling and soft skills; offer the list if asked.',
+  ]),
+}
+
+/* ---------- 7 · Assessments and proctoring ---------- */
+const assess: SlideDef = {
+  ...plainSlide('el4c', 'light', 'Assessments',
+    'Assessments and proctoring · Live',
+    'Certify advisors with tests <em>that a camera keeps honest.</em>',
+    `<div class="el-two" style="grid-template-columns:1fr 1fr">
+      <div>
+        <div class="el-pts">
+          ${[
+            ['12+ question types', 'Single and multiple choice, image options, scenarios, true or false, with hints if you want them.'],
+            ['Proctoring on the phone', 'The camera checks for no face, two faces or poor light. Three strikes and the test ends.'],
+            ['Exam rules', 'Exam mode, shuffled questions, deadlines, retry limits, pass marks, solutions shown or hidden.'],
+            ['Recurring tests', 'Repeat a product test every quarter with reminders, so knowledge stays fresh after launch.'],
+            ['Certificates', 'Issued on passing and kept on the advisor’s record for IRDAI and internal audits.'],
+          ].map(([b, t], i) => `<div class="p" style="--d:${0.1 + i * 0.06}s"><i>${i + 1}</i><div><b>${b}</b><span>${t}</span></div></div>`).join('')}
+        </div>
+      </div>
+      <div class="el-row" style="gap:18px;align-items:center">
+        <div class="el-ph" style="--d:.2s;--w:190px"><div class="fr"><img src="assets/product/figma/skilling/skillbetter-mobile-image-mcq-feedback.png" alt="Image question" style="aspect-ratio:360/833"/></div><div class="cp">Image question with a hint and instant feedback</div></div>
+        <div class="el-ph" style="--d:.3s;--w:240px"><div class="fr" style="background:#fff"><img src="${P}proctor-strike.jpg" alt="Proctoring strike" style="aspect-ratio:720/740"/></div><div class="cp">Proctoring on the phone: no face detected, strike 1 of 3</div></div>
+      </div>
+    </div>`),
+  notes: n([
+    '“Your team asked for proctoring in February. It runs on the advisor’s own phone, no extra software.”',
+    '“Kajol, we sent the proctoring walkthrough video in January; this is that feature.”',
+    'Question types and exam settings are live; show the settings screen if the HOD asks how a test is configured.',
+  ]),
+}
 
 /* ---------- 5 · Reels and feed ---------- */
 const reels: SlideDef = {
@@ -347,39 +465,32 @@ const live = problemSlide({
   'Approval and back-dated entries are new builds for Edelweiss (we offered 15 to 30 days in February). Promise one approver level until product confirms more.',
 ])
 
-/* ---------- 8 · AI coach ---------- */
+/* ---------- AI coach (real Edi screens) ---------- */
 const SC: [string, number, number][] = [['Opening and permission', 9, 10], ['Discovery', 17, 20], ['Need and plan fit', 16, 20], ['Explaining trade-offs', 12, 15], ['Compliance', 19, 20], ['Objections', 8, 10], ['Next step', 5, 5]]
 const coach: SlideDef = {
   ...plainSlide('el8', 'dark', 'AI Sales Coach',
-    'AI Sales Coach · shown to your team in June',
-    'Advisors practise on an AI customer <em>before they practise on a real one.</em>',
-    `<div>
-      <div class="el-coach">
-        <div class="el-chat">
-          <div class="top"><b>Customer: Sharma ji, 45, kirana shop</b> · wants safe savings for his daughter <span class="lv">● Voice · Hindi</span></div>
-          <div class="msgs">
-            <div class="m cu" style="--d:.1s"><small>Customer</small>Mujhe aisa plan chahiye jisme paisa safe rahe. Kya milega?</div>
-            <div class="m ad" style="--d:.25s"><small>Advisor · first try</small>Sir, bilkul FD jaisa hai. Paisa pakka double ho jayega.</div>
-            <div class="m stop" style="--d:.4s"><small>Coach stops the role-play</small><b>Returns promised beyond the policy terms.</b> Score capped at 49. Try again: ask about his needs first, then explain what is guaranteed and what is not.</div>
-            <div class="m ad" style="--d:.55s"><small>Advisor · second try</small>Sharma ji, plan se pehle teen sawaal. Beti ki padhai kab hai, aur har mahine aaraam se kitna bacha sakte hain?</div>
-          </div>
-        </div>
-        <div>
-          <div class="el-score">
-            <div class="tot"><span class="nn">86</span><span>of 100 · second try</span><em>Ready to sell</em></div>
-            ${SC.map(([k, v, m], i) => `<div class="r"><span>${k}</span><span class="b"><i style="width:${(v / m) * 100}%;animation-delay:${0.3 + i * 0.07}s"></i></span><b>${v}/${m}</b></div>`).join('')}
-            <div class="was">First try: <b>capped at 49</b> for promising guaranteed returns. The manager sees both attempts.</div>
-          </div>
-          <div class="el-st"><span>12 Indian languages</span><span>Scores each session</span><span class="cf">Scenarios from your brochures</span></div>
-        </div>
+    'Edi, your AI learning buddy and sales coach · live in your app',
+    'An advisor said “it is just like an FD”. <em>Edi stopped him and explained why.</em>',
+    `<div class="el-two" style="grid-template-columns:1.05fr .95fr">
+      <div class="el-row" style="gap:16px">
+        ${ph('edi-answer', 'Asked in Hinglish: who is Guaranteed Income STAR for?', 0.15, 182)}
+        ${ph('edi-coach', 'Role-play: Edi plays the customer, then flags two compliance mistakes', 0.3, 182)}
       </div>
-      <div class="foot" style="margin-top:10px;color:rgba(255,255,255,.6)">A voice AI coach and assistant is live in IFFCO Tokio’s goBetter app for their sales teams. The scorecard follows the 100-point rubric we set up on your products in June.</div>
+      <div>
+        <div class="el-score">
+          <div class="tot"><span class="nn">86</span><span>of 100 · second try</span><em>Ready to sell</em></div>
+          ${SC.map(([k, v, m], i) => `<div class="r"><span>${k}</span><span class="b"><i style="width:${(v / m) * 100}%;animation-delay:${0.3 + i * 0.07}s"></i></span><b>${v}/${m}</b></div>`).join('')}
+          <div class="was">First try: <b>capped at 49</b> for promising returns. The manager sees both attempts.</div>
+        </div>
+        <div class="el-st"><span>Product answers · Live</span><span>Role-play and coaching notes · Live</span><span>Chat or voice, Hindi or English</span><span class="pi">100-point scorecard · Pilot</span></div>
+        <p style="margin:10px 2px 0;font-size:.8rem;line-height:1.45;color:rgba(255,255,255,.65)">Screens taken this morning from your instance. A voice AI coach and assistant is also live in IFFCO Tokio’s goBetter app for their sales teams.</p>
+      </div>
     </div>`),
   notes: n([
-    '“This is the coach you saw in June, now with the scorecard. The important moment is the stop: the coach will not let an advisor promise returns.”',
-    '“Hard stops: promising returns, hiding risk or lock-in, false urgency, asking a customer to hide health details. Any of those caps the score at 49.”',
-    'Offer to run it live in Hindi or Marathi with someone in the room playing the advisor.',
-    'IFFCO Tokio: say a voice coach and assistant is live in their app. Do not quote 30,000 or claim role-play scoring at their scale. Do not show their screens.',
+    '“These two screens are from your app this morning. I asked Edi a product question in Hinglish, then started a role-play and said the line every training head fears.”',
+    '“Edi played the customer, who asked the right question back, then wrote a coaching note: two compliance mistakes, and what to say instead.”',
+    'Offer to run it live: tap the robot on the home screen, or the phone icon for voice.',
+    'The 100-point scorecard roll-up for managers is set up in the pilot. Do not quote IFFCO numbers.',
   ]),
 }
 
@@ -513,4 +624,4 @@ const close: SlideDef = {
   ]),
 }
 
-export const edelweissSlides: SlideDef[] = [cover, story, who, langs, reels, aiCourse, live, coach, dash, reqs, sec, close]
+export const edelweissSlides: SlideDef[] = [cover, story, who, app, langs, learn, assess, reels, coach, aiCourse, live, dash, reqs, sec, close]
