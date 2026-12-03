@@ -34,9 +34,15 @@ import { ejadahV2Slides } from './ejadah-v2'
 import { syrmaSlides } from './syrma'
 import { dtssLmsSlides } from './dtss-story'
 import { smcLmsSlides } from './smc-story'
+import { edelweissSlides } from './edelweiss'
 import { rilIncentiveOsSlides } from './ril-incentive-os'
 
 export const decks: DeckDef[] = [
+  {
+    id: 'edelweiss', title: 'Edelweiss Life · sales training on skillBetter + AI', group: 'story',
+    tagline: 'For the sales training team: sales employees and about 6,000 advisors in their own language. Languages, a Hindi reel made for them, engagement feed, AI course drafting, live classes against their February list, AI Sales Coach on their products, the weekly view, data and DPDP, a 30-day one-zone start. Talk tracks on N. Link-only.',
+    slides: edelweissSlides,
+  },
   {
     id: 'ejadah-v2', title: 'Ejadah · Hire and Skilling (founder cut)', group: 'story',
     tagline: 'Twelve slides for the founder in Dubai: live today, where Hire and Skilling fit, Hire on one Arkan request, a two-minute demo, Skilling, the proposed deployment check, AI, value map, platform and JLL proof, Dubai Holding waves, how we start and the decisions. Every section of the original exec deck repurposed. Talk tracks on N. Link-only.',

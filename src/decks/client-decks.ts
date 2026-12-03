@@ -5,6 +5,7 @@
 export interface ClientDeck { id: string; client: string; colour: string; topic: string; when: string; note: string }
 
 export const clientDecks: ClientDeck[] = [
+  { id: 'edelweiss', client: 'Edelweiss Life', colour: '0C4EA2', topic: 'LMS + AI sales coach', when: 'Dec 2026', note: 'Sales training team (Manpreet, Kajol, Niketan), demo 3 Dec. Their Dec/Feb feature list with statuses, Hindi reel made for them, AI coach on their products, one-zone 30-day start. Press N for talk tracks.' },
   { id: 'ejadah-v2', client: 'Ejadah (Dubai Holding)', colour: 'B7BE4E', topic: 'Hire + LMS · founder cut', when: 'Dec 2026', note: 'Twelve slides for the founder in Dubai: the original exec deck repurposed plus Hire, Skilling, the deployment check and a guided demo at /studio/ejadah. Two decisions at the close. Press N for talk tracks.' },
   { id: 'ejadah', client: 'Ejadah (Dubai Holding)', colour: 'B7BE4E', topic: 'Hire + LMS cross-sell', when: 'Dec 2026', note: 'Existing goBetter TnA client (Idama, Arkan, Onit). Built on Rahul’s exec deck and its comments: Hire before selection, India BGV, Skilling focus with their March 2024 brief met, deployment gate, AI, Dubai Holding waves. Press N for presenter cues.' },
   { id: 'itc-hotels', client: 'ITC Hotels', colour: 'D2AC67', topic: 'HRMS', when: 'Nov 2026', note: 'One-property demo (25 Nov): full associate journey for hotel staff, break-shift rosters, food-safety training, payroll, GM dashboard, Royal Orchid proof; clickable prototype at /studio/itchotels. Press N for presenter cues.' },
