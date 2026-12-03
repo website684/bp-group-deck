@@ -14,6 +14,7 @@ const n = (lines: string[]) => `<ul>${lines.map((l) => `<li>${l}</li>`).join('')
 const A = 'assets/product/edelweiss/'
 const P = A + 'app/'
 const ph = (src: string, cp: string, d = 0.1, w = 190, bd = '') => `<div class="el-ph" style="--d:${d}s;--w:${w}px"><div class="fr">${bd ? `<span class="bd">${bd}</span>` : ''}<img src="${P}${src}.jpg" alt="${cp}" loading="lazy"/></div><div class="cp">${cp}</div></div>`
+const ft = (name: string, status = 'Live', icon = '') => `<span class="el-ft">${icon ? `<em>${icon}</em>` : ''}${name}</span>${status ? `<span class="el-fs ${status === 'Live' ? 'lv' : status === 'Pilot' ? 'pi' : 'cx'}">${status}</span>` : ''}`
 const LOGO = `<img class="el-logo" src="${A}logo.webp" alt="Edelweiss Life"/>`
 
 const css = `<style>
@@ -159,6 +160,39 @@ const css = `<style>
 .el-mini .r.now b { color: #F79321; }
 .el-admin { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 18px 40px -24px rgba(11,20,55,.5); background: #fff; }
 .el-admin img { display: block; width: 100%; }
+.tel .kick:has(.el-ft) { letter-spacing: 0; text-transform: none; gap: 10px; }
+.tel .kick:has(.el-ft)::before { display: none; }
+.el-ft { display: inline-flex; align-items: center; gap: 8px; font-family: var(--disp); font-weight: 700; font-size: 15px; letter-spacing: 0; text-transform: none; color: #fff; background: #0C4EA2; border-radius: 999px; padding: 6px 14px 6px 8px; box-shadow: 0 8px 18px -10px rgba(12,78,162,.7); }
+.el-ft em { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: #F79321; color: #fff; display: grid; place-items: center; font-size: 12px; }
+.dark .el-ft, .darker .el-ft { background: #F79321; color: #0b1437; } .dark .el-ft em, .darker .el-ft em { background: #0b1437; color: #F79321; }
+.el-fs { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 8px; }
+.el-fs.lv { background: rgba(61,190,123,.18); color: #1a8f52; } .el-fs.pi { background: rgba(247,147,33,.2); color: #9a5b00; } .el-fs.cx { background: rgba(12,78,162,.1); color: #0C4EA2; }
+.dark .el-fs.lv, .darker .el-fs.lv { color: #7ee6ac; } .dark .el-fs.pi, .darker .el-fs.pi { color: #ffc98a; } .dark .el-fs.cx, .darker .el-fs.cx { color: #9cc0ff; background: rgba(120,160,255,.16); }
+.el-lc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.el-lc .c { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.el-lc .c .k { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #0C4EA2; }
+.el-lc .c .k span { color: #1a8f52; background: rgba(61,190,123,.16); border-radius: 6px; padding: 2px 6px; } .el-lc .c .k span.pi { color: #9a5b00; background: rgba(247,147,33,.2); }
+.el-lc .c h4 { margin: 4px 0 6px; font-family: var(--disp); font-size: 1rem; color: var(--ink); }
+.el-lc .c ul { margin: 0; padding-left: 16px; } .el-lc .c li { font-size: .78rem; line-height: 1.42; color: var(--text); margin-bottom: 3px; }
+.el-an { display: grid; grid-template-columns: 1fr 1.2fr; gap: 12px; margin-top: 12px; }
+.el-bars { display: grid; gap: 6px; }
+.el-bars .b { display: grid; grid-template-columns: 70px 1fr 40px; gap: 8px; align-items: center; font-size: 11.5px; color: var(--ink); }
+.el-bars .b .t { height: 14px; border-radius: 4px; background: var(--surface); display: flex; overflow: hidden; }
+.el-bars .b .t i { display: block; height: 100%; animation: telgrow .8s var(--ease) both; transform-origin: left; }
+.el-tt { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.el-tt th { text-align: left; font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 3px 5px; border-bottom: 1px solid var(--border); }
+.el-tt td { padding: 5px; border-bottom: 1px solid var(--border); color: var(--ink); } .el-tt td.r { color: #d9472b; font-weight: 700; }
+.el-esc { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; position: relative; padding-top: 26px; }
+.el-esc::before { content: ""; position: absolute; left: 4%; right: 4%; top: 10px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #2f8f5b, #F79321, #d9472b); }
+.el-esc .s { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 12px 10px; position: relative; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.el-esc .s::before { content: attr(data-d); position: absolute; top: -27px; left: 12px; font-family: var(--mono); font-size: 10px; font-weight: 700; color: #fff; background: #0b1437; border-radius: 6px; padding: 3px 7px; }
+.el-esc .s h4 { margin: 0 0 4px; font-family: var(--disp); font-size: .95rem; color: var(--ink); line-height: 1.25; } .el-esc .s p { margin: 0; font-size: .76rem; line-height: 1.4; color: var(--text); }
+.el-esc .s .ch { margin-top: 7px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .05em; text-transform: uppercase; color: #0C4EA2; }
+.el-enf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; align-items: start; }
+.el-locks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.el-locks .l { display: grid; grid-template-columns: 26px 1fr; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.el-locks .l i { font-style: normal; width: 26px; height: 26px; border-radius: 8px; background: rgba(12,78,162,.1); color: #0C4EA2; display: grid; place-items: center; font-size: 13px; }
+.el-locks .l b { display: block; font-size: .82rem; color: var(--ink); } .el-locks .l span { font-size: .74rem; line-height: 1.35; color: var(--text); }
 </style>`
 
 /* ---------- 1 · Cover ---------- */
@@ -177,7 +211,7 @@ const cover: SlideDef = {
       <h1>Train your sales team and advisors <em>in their own language, on their phone.</em></h1>
       <p class="lead">Courses, reels, live classes and an AI coach that plays the customer, in one app with your name on it. Your training team sees who is ready to sell, by zone and branch.</p>
       <div class="el-agenda">
-        ${[['01', 'What your team asked for'], ['02', 'Your app, already branded'], ['03', 'Languages'], ['04', 'Courses and assessments'], ['05', 'Reels and feed'], ['06', 'Edi, the AI sales coach'], ['07', 'AI courses and live classes'], ['08', 'Your weekly view'], ['09', 'A 30-day start']].map(([k, t], i) => `<span style="--d:${0.15 + i * 0.05}s"><b>${k}</b>${t}</span>`).join('')}
+        ${[['01', 'What your team asked for'], ['02', 'Your app, already branded'], ['03', 'Languages'], ['04', 'Courses and assessments'], ['05', 'Reels and feed'], ['06', 'Edi, the AI sales coach'], ['07', 'AI courses'], ['08', 'Live classes and enforcement'], ['09', 'Your view, and a 30-day start']].map(([k, t], i) => `<span style="--d:${0.15 + i * 0.05}s"><b>${k}</b>${t}</span>`).join('')}
       </div>
     </div>
     <div>
@@ -190,7 +224,7 @@ const cover: SlideDef = {
 /* ---------- 2 · Context for a new reader ---------- */
 const story: SlideDef = {
   ...plainSlide('el2', 'light', 'What we heard',
-    'Where we are with Edelweiss · in one slide',
+    ft('Context: what your team asked for', 'Recap', '1'),
     'Your training team has told us six things. <em>This deck answers each one.</em>',
     `<div class="el-ctx">
       <div class="el-prob">
@@ -225,7 +259,7 @@ const story: SlideDef = {
 /* ---------- 3 · Who learns ---------- */
 const who: SlideDef = {
   ...plainSlide('el3', 'light', 'Who learns',
-    'Who learns',
+    ft('Your learners', 'Recap', '2'),
     'Your people sell in Hindi, Marathi and Tamil, <em>and they learn between customer meetings.</em>',
     `<div>
       <div class="el-who">
@@ -261,7 +295,7 @@ const who: SlideDef = {
 /* ---------- 4 · Your app ---------- */
 const app: SlideDef = {
   ...plainSlide('el4a', 'light', 'Your app',
-    'Your branded app · Live',
+    ft('Branded learner app', 'Live', '3'),
     'This is already your app. <em>Your logo, your courses, set up for advisors.</em>',
     `<div class="el-two">
       <div class="el-pts">
@@ -289,7 +323,7 @@ const app: SlideDef = {
 /* ---------- 5 · Languages ---------- */
 const langs: SlideDef = {
   ...plainSlide('el4', 'dark', 'Languages',
-    'Languages · Live',
+    ft('Multilingual courses and app', 'Live', '4'),
     'The advisor picks the language. <em>The course, the video and the app follow.</em>',
     `<div class="el-two" style="grid-template-columns:.9fr 1.1fr">
       <div>
@@ -318,7 +352,7 @@ const langs: SlideDef = {
 /* ---------- 6 · Courses ---------- */
 const learn: SlideDef = {
   ...plainSlide('el4b', 'light', 'Courses',
-    'Courses · Live',
+    ft('Micro-courses', 'Live', '5'),
     'Two-minute lessons with a question after each. <em>Advisors cannot skip the parts that matter.</em>',
     `<div class="el-two" style="grid-template-columns:1.15fr .85fr">
       <div class="el-row" style="gap:16px">
@@ -346,7 +380,7 @@ const learn: SlideDef = {
 /* ---------- 7 · Assessments and proctoring ---------- */
 const assess: SlideDef = {
   ...plainSlide('el4c', 'light', 'Assessments',
-    'Assessments and proctoring · Live',
+    ft('Assessments and proctoring', 'Live', '6'),
     'Certify advisors with tests <em>that a camera keeps honest.</em>',
     `<div class="el-two" style="grid-template-columns:1fr 1fr">
       <div>
@@ -375,7 +409,7 @@ const assess: SlideDef = {
 /* ---------- 5 · Reels and feed ---------- */
 const reels: SlideDef = {
   ...plainSlide('el5', 'darker', 'Reels and feed',
-    'Reels and an engagement feed · Live',
+    ft('Reels and engagement feed', 'Live', '7'),
     'A minute-long reel with one question at the end. <em>This one we made for you, in Hindi.</em>',
     `<div class="el-reel">
       <div>
@@ -404,7 +438,7 @@ const reels: SlideDef = {
 /* ---------- 6 · AI course creation ---------- */
 const aiCourse: SlideDef = {
   ...plainSlide('el6', 'light', 'AI course creation',
-    'AI course creation · Pilot',
+    ft('AI course creation', 'Pilot', '9'),
     'Describe the course or paste your brochure text. <em>Get lessons and a quiz to review the same day.</em>',
     `<div>
       <div class="el-gen">
@@ -431,7 +465,7 @@ const aiCourse: SlideDef = {
 const EV = (cls: string, t: string, s: string, d: number) => `<div class="ev ${cls}" style="--d:${d}s"><b>${t}</b><small>${s}</small></div>`
 const live = problemSlide({
   id: 'el7', theme: 'light', title: 'Live classes', demo: 'Live · approvals we build',
-  kick: 'Live classes and governance',
+  kick: ft('Live classes (instructor-led)', 'Live', '10'),
   h2: 'Plan a month of classes in one upload. <em>Attendance and feedback come back to the same record.</em>',
   qLabel: 'Your February list',
   quote: 'A colour-coded calendar, bulk event creation, attendance upload, back-dated entries with an audit trail, approval before a session goes live, and feedback from each participant.',
@@ -465,11 +499,107 @@ const live = problemSlide({
   'Approval and back-dated entries are new builds for Edelweiss (we offered 15 to 30 days in February). Promise one approver level until product confirms more.',
 ])
 
+/* ---------- Live classes at scale: online + in-person, trainers, analytics ---------- */
+const TR: [string, string, number, number, string][] = [
+  ['Rohit Kulkarni', 'West · Pune', 22, 88, '4.6'], ['Sneha Iyer', 'South · Bengaluru', 19, 84, '4.5'],
+  ['Amit Verma', 'North · Lucknow', 17, 79, '4.2'], ['Farhan Shaikh', 'West · Nashik', 14, 64, '3.8'],
+]
+const ZN: [string, number, number][] = [['West', 38, 24], ['North', 29, 18], ['South', 26, 21], ['East', 19, 11]]
+const liveOps: SlideDef = {
+  ...plainSlide('el7b', 'light', 'Live classes at scale',
+    ft('Live classes: online, in-person, trainers, analytics', 'Live', '11'),
+    'Hundreds of sessions a month, online and in branches, <em>run from one calendar.</em>',
+    `<div>
+      <div class="el-lc">
+        <div class="c" style="--d:.1s"><div class="k">Online <span>Live</span></div><h4>Webinars without another tool</h4><ul>
+          <li>Our own video room inside the app, or a Teams link</li><li>Waitlist, seat limit, reminders before start</li><li>Joins from the advisor’s phone, in one tap</li></ul></div>
+        <div class="c" style="--d:.17s"><div class="k">In-person <span>Live</span></div><h4>Branch and classroom sessions</h4><ul>
+          <li>Venue, date and trainer on each session</li><li>Trainer marks attendance on the phone, “mark all” in one tap</li><li>Certificate and attachments issued after the class</li></ul></div>
+        <div class="c" style="--d:.24s"><div class="k">Bulk and trainers <span>Live</span></div><h4>A month of classes in one upload</h4><ul>
+          <li>Excel templates for online and in-person sessions</li><li>Each trainer sees their own sessions and participants</li><li>Feedback form per session, mandatory if you want</li></ul></div>
+      </div>
+      <div class="el-an">
+        <div class="tm">
+          ${bar('Live classes · November · all zones', 'Sample data')}
+          <div class="tm-body">
+            <div class="tm-kpis" style="margin-top:0;grid-template-columns:repeat(4,1fr)">
+              <div><div class="n">186</div><div class="l">Sessions</div></div><div><div class="n">4,920</div><div class="l">Seats</div></div>
+              <div><div class="n">81%</div><div class="l">Attended</div></div><div><div class="n">4.3</div><div class="l">Feedback</div></div>
+            </div>
+            <div class="el-bars" style="margin-top:10px">
+              ${ZN.map(([z, on, off], i) => `<div class="b"><span>${z}</span><span class="t"><i style="width:${on * 1.6}%;background:#0C4EA2;animation-delay:${0.2 + i * 0.08}s"></i><i style="width:${off * 1.6}%;background:#F79321;animation-delay:${0.3 + i * 0.08}s"></i></span><b>${on + off}</b></div>`).join('')}
+            </div>
+            <div class="el-leg"><span><i style="background:#0C4EA2"></i>Online</span><span><i style="background:#F79321"></i>In-person</span></div>
+          </div>
+        </div>
+        <div class="tm">
+          ${bar('Trainers · November', 'Sample data')}
+          <div class="tm-body">
+            <table class="el-tt"><thead><tr><th>Trainer</th><th>Zone</th><th>Sessions</th><th>Attended</th><th>Rating</th></tr></thead><tbody>
+              ${TR.map(([nm, z, ss, at, r]) => `<tr><td>${nm}</td><td>${z}</td><td>${ss}</td><td class="${at < 70 ? 'r' : ''}">${at}%</td><td>${r}</td></tr>`).join('')}
+            </tbody></table>
+            <div class="note" style="margin-top:8px"><b>Per session:</b> invited, attended, no-shows, feedback. <b>Per trainer:</b> sessions and ratings, set up for you in month one.</div>
+          </div>
+        </div>
+      </div>
+    </div>`),
+  notes: n([
+    '“Your team runs a lot of live classes, online and in branches. This is how they run at that volume.”',
+    '“Online classes run in our own video room, or you paste your Teams link. In-person classes have a venue and a trainer, and the trainer marks attendance on the phone.”',
+    '“Kajol’s ILT sheet is the upload format: a month of sessions in one go.”',
+    'Session analytics (invited, attended, feedback) are live. The roll-up by trainer is set up for Edelweiss in month one; do not promise trainer payouts or calendars of trainer availability.',
+  ]),
+}
+
+/* ---------- Enforcement ---------- */
+const enforce: SlideDef = {
+  ...plainSlide('el7c', 'light', 'Enforcement',
+    ft('Enforcement: mandatory training that gets done', 'Live', '12'),
+    'Mandatory means mandatory. <em>Reminders first, then the manager, then a report.</em>',
+    `<div>
+      <div class="el-esc">
+        ${[
+          ['Day 0', 'Assigned', 'Course or test marked mandatory, with a due date, by role, zone or branch.', 'App + WhatsApp'],
+          ['Day 3', 'Reminder', 'Not started yet: a nudge with a link straight to the lesson.', 'Push + WhatsApp'],
+          ['Due date', 'Manager told', 'The branch manager gets the list of who is overdue.', 'Manager alert'],
+          ['Day +7', 'Escalated', 'Zonal training head sees overdue advisors by branch.', 'Report'],
+          ['Every quarter', 'Re-certify', 'The product test repeats so knowledge stays current after a launch.', 'Recurring test'],
+        ].map(([d, h, p, c], i) => `<div class="s" data-d="${d}" style="--d:${0.1 + i * 0.07}s"><h4>${h}</h4><p>${p}</p><div class="ch">${c}</div></div>`).join('')}
+      </div>
+      <div class="el-enf">
+        <div class="el-locks">
+          ${[
+            ['🔒', 'Chapters in order', 'The next chapter opens only when the last one is done.'],
+            ['⏱', 'Watch time enforced', 'A mandatory video cannot be skipped forward.'],
+            ['✓', 'Pass mark and retries', 'Fail and retry within limits you set; the score is kept.'],
+            ['📷', 'Proctored tests', 'Camera checks with three strikes for certification tests.'],
+          ].map(([ic, b, t], i) => `<div class="l" style="--d:${0.4 + i * 0.05}s"><i>${ic}</i><div><b>${b}</b><span>${t}</span></div></div>`).join('')}
+        </div>
+        <div class="tm">
+          ${bar('Mandatory: Guaranteed Income STAR certification · West zone', 'Sample data')}
+          <div class="tm-body">
+            <div class="tm-rows">
+              ${row('Certified · 1,042 advisors', 'Passed the proctored test, certificate issued', 'Done', 'g')}
+              ${row('In progress · 96', 'Started, due Friday', 'On time', 'b')}
+              ${row('Overdue · 46', 'Reminded twice; branch managers notified', 'Escalated', 'r')}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="el-st"><span>Mandatory flag and due dates · Live</span><span>Reminders and WhatsApp nudges · Live</span><span>Manager notifications · Live</span><span>Recurring tests · Live</span><span class="pi">Zonal escalation report · Configured</span></div>
+    </div>`),
+  notes: n([
+    '“For a sales training head the question is not whether the course exists. It is whether 6,000 people finished it, and what happens to the ones who did not.”',
+    '“The app enforces the order and the watch time; the reminders go out on their own; the manager hears about overdue advisors without anyone chasing.”',
+    'Blocking an uncertified advisor from selling sits in your sales systems; we export the list. Do not promise we block logins to Edelweiss systems.',
+  ]),
+}
+
 /* ---------- AI coach (real Edi screens) ---------- */
 const SC: [string, number, number][] = [['Opening and permission', 9, 10], ['Discovery', 17, 20], ['Need and plan fit', 16, 20], ['Explaining trade-offs', 12, 15], ['Compliance', 19, 20], ['Objections', 8, 10], ['Next step', 5, 5]]
 const coach: SlideDef = {
   ...plainSlide('el8', 'dark', 'AI Sales Coach',
-    'Edi, your AI learning buddy and sales coach · live in your app',
+    ft('AI Sales Coach · Edi', 'Live', '8'),
     'An advisor said “it is just like an FD”. <em>Edi stopped him and explained why.</em>',
     `<div class="el-two" style="grid-template-columns:1.05fr .95fr">
       <div class="el-row" style="gap:16px">
@@ -497,7 +627,7 @@ const coach: SlideDef = {
 /* ---------- 9 · Weekly view + agents ---------- */
 const dash: SlideDef = {
   ...plainSlide('el9', 'light', 'Your weekly view',
-    'For the sales training head',
+    ft('Manager dashboard and AI agents', 'Live + Pilot', '13'),
     'Every Monday: who is ready to sell, who is at risk, <em>and what has already been assigned.</em>',
     `<div>
       <div class="el-dash">
@@ -561,7 +691,7 @@ const tbl = (rows: Req[]) => `<table class="el-req"><thead><tr><th>You asked for
   ${rows.map(([a, b, s]) => `<tr><td>${a}</td><td>${b}</td><td><span class="s${s === 'We build' ? ' pi' : ''}">${s}</span></td></tr>`).join('')}</tbody></table>`
 const reqs: SlideDef = {
   ...plainSlide('el10', 'light', 'Your February list',
-    'Your list from December and February, item by item',
+    ft('Your requirement list, item by item', 'Status', '14'),
     'Eleven of fifteen are live today. <em>We build three more in the first 30 days.</em>',
     `<div><div class="el-req2">${tbl(REQ_L)}${tbl(REQ_R)}</div>
       <div class="foot" style="margin-top:10px">Live: in the product today. We build: new for Edelweiss. Attendance upload, back-dated events and approvals in the first 30 days; WhatsApp lessons after the pilot.</div></div>`),
@@ -575,7 +705,7 @@ const reqs: SlideDef = {
 /* ---------- 11 · Data and IT ---------- */
 const sec: SlideDef = {
   ...plainSlide('el11', 'light', 'Data and IT',
-    'For your IT, compliance and DPDP teams',
+    ft('Security and data privacy', 'Live', '15'),
     'Advisor data stays in India, encrypted and masked. <em>Your documents train only your agents.</em>',
     `<div>
       <div class="el-sec">
@@ -599,7 +729,7 @@ const sec: SlideDef = {
 /* ---------- 12 · How we start ---------- */
 const close: SlideDef = {
   ...plainSlide('el12', 'darker', 'How we start',
-    'How we start',
+    ft('Pilot plan', '30 days', '16'),
     'One zone, thirty days, <em>and your own content on it from week one.</em>',
     `<div>
       <div class="el-plan">
@@ -624,4 +754,4 @@ const close: SlideDef = {
   ]),
 }
 
-export const edelweissSlides: SlideDef[] = [cover, story, who, app, langs, learn, assess, reels, coach, aiCourse, live, dash, reqs, sec, close]
+export const edelweissSlides: SlideDef[] = [cover, story, who, app, langs, learn, assess, reels, coach, aiCourse, live, liveOps, enforce, dash, reqs, sec, close]
