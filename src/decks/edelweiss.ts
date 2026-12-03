@@ -193,6 +193,55 @@ const css = `<style>
 .el-locks .l { display: grid; grid-template-columns: 26px 1fr; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
 .el-locks .l i { font-style: normal; width: 26px; height: 26px; border-radius: 8px; background: rgba(12,78,162,.1); color: #0C4EA2; display: grid; place-items: center; font-size: 13px; }
 .el-locks .l b { display: block; font-size: .82rem; color: var(--ink); } .el-locks .l span { font-size: .74rem; line-height: 1.35; color: var(--text); }
+.el-m { width: var(--w, 200px); height: calc(var(--w, 200px) * 2); border-radius: 26px; border: 7px solid #0b1030; background: #f2f4f8; overflow: hidden; position: relative; box-shadow: 0 26px 50px -22px rgba(11,20,55,.55); font-family: var(--font); }
+.el-m .hd { background: #5aa0f6; padding: 10px 10px 12px; color: #111; }
+.el-m .hd .lg { display: flex; align-items: center; gap: 6px; } .el-m .hd .lg img { height: 18px; background: #fff; border-radius: 4px; padding: 2px 4px; } .el-m .hd .lg b { font-size: 12px; }
+.el-m .hd .ic { display: flex; gap: 5px; margin-top: 8px; } .el-m .hd .ic span { flex: 1; background: #fff; border-radius: 7px; height: 22px; font-size: 7px; display: grid; place-items: center; color: #333; }
+.el-m .bd { padding: 8px; display: grid; gap: 6px; }
+.el-m .cd { background: #fff; border-radius: 9px; padding: 7px 8px; font-size: 9px; color: #333; border: 1px solid #e3e7ef; }
+.el-m .cd b { display: block; font-size: 10px; color: #111; }
+.el-m .pin { background: #fff4e6; border: 1.5px solid #F79321; border-radius: 10px; padding: 8px; font-size: 9px; color: #5a3a00; position: relative; animation: telpop .5s var(--ease) both; animation-delay: .4s; }
+.el-m .pin .t { font-family: var(--mono); font-size: 7.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #c76a00; }
+.el-m .pin b { display: block; font-size: 11px; color: #111; margin: 3px 0; } .el-m .pin .go { display: inline-block; margin-top: 5px; background: #111; color: #fff; border-radius: 6px; padding: 4px 8px; font-size: 9px; font-weight: 700; }
+.el-m .pin .x { position: absolute; top: 6px; right: 8px; font-size: 10px; color: #999; }
+.el-m .dim { position: absolute; inset: 0; background: rgba(8,14,40,.72); backdrop-filter: blur(2px); }
+.el-m .lock { position: absolute; left: 8px; right: 8px; bottom: 10px; background: #fff; border-radius: 14px; padding: 10px; text-align: center; animation: telpop .5s var(--ease) both; animation-delay: .5s; }
+.el-m .lock .t { font-family: var(--mono); font-size: 7.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #d9472b; }
+.el-m .lock b { display: block; font-size: 11.5px; color: #111; margin: 4px 0; line-height: 1.25; }
+.el-m .lock img { width: 100%; height: 92px; object-fit: cover; object-position: top; border-radius: 8px; margin: 4px 0; }
+.el-m .lock .go { display: block; background: #111; color: #fff; border-radius: 8px; padding: 7px; font-size: 10px; font-weight: 700; margin-top: 4px; }
+.el-m .lock small { display: block; font-size: 8px; color: #777; margin-top: 4px; }
+.el-m.ewa { background: #efe7dd; } .el-m.ewa .hd { background: #075e54; color: #fff; display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; padding: 12px 10px; }
+.el-m.ewa .hd i { width: 20px; height: 20px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-style: normal; } .el-m.ewa .hd i img { width: 14px; }
+.el-m.ewa .hd small { display: block; font-weight: 400; font-size: 8px; opacity: .8; }
+.el-m .bb { background: #fff; border-radius: 0 10px 10px 10px; padding: 8px 9px; font-size: 9.5px; line-height: 1.4; color: #111; margin: 10px 10px 0 8px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.el-m .bb .tm3 { text-align: right; font-size: 7.5px; color: #888; } .el-m .bb .bt { margin-top: 6px; border-top: 1px solid #eee; padding-top: 6px; text-align: center; color: #0a84c6; font-weight: 700; }
+.el-enf2 { display: grid; grid-template-columns: auto auto 1fr; gap: 26px; align-items: start; }
+.el-enf2 .ph { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.el-enf2 .ph .lb { font-family: var(--disp); font-weight: 700; font-size: .95rem; color: var(--ink); } .el-enf2 .ph .lb span { font-family: var(--mono); font-size: 10px; color: #F79321; margin-right: 6px; letter-spacing: .06em; text-transform: uppercase; }
+.el-enf2 .ph p { margin: 0; font-size: .74rem; line-height: 1.35; color: var(--text); text-align: center; max-width: 190px; }
+.el-gen2 { display: grid; grid-template-columns: .8fr 1.25fr .95fr; gap: 14px; align-items: stretch; }
+.el-gen2 .pn { background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; animation: telpop .5s var(--ease) both; animation-delay: var(--d); position: relative; }
+.el-gen2 .pn .h { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: .8rem; font-weight: 700; color: var(--ink); }
+.el-gen2 .pn .h i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; background: #0C4EA2; color: #fff; display: grid; place-items: center; font-size: 11px; }
+.el-gen2 .pn .h span { margin-left: auto; font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; background: rgba(61,190,123,.18); color: #1a8f52; } .el-gen2 .pn .h span.pi { background: rgba(247,147,33,.2); color: #9a5b00; }
+.el-gen2 .pn .b { padding: 10px 12px; display: grid; gap: 8px; font-size: .76rem; color: var(--text); }
+.el-gen2 .fld label { display: block; font-size: .7rem; color: var(--muted); margin-bottom: 3px; }
+.el-gen2 .fld div { border: 1px solid #d6dcea; border-radius: 8px; padding: 6px 8px; color: var(--ink); background: #fbfcfe; line-height: 1.35; }
+.el-gen2 .btn { background: #0C4EA2; color: #fff; border-radius: 8px; padding: 7px; text-align: center; font-weight: 700; font-size: .78rem; }
+.el-gen2 .two { display: grid; grid-template-columns: 112px 1fr; gap: 10px; }
+.el-gen2 .ch { display: grid; gap: 4px; } .el-gen2 .ch div { border-radius: 7px; padding: 5px 7px; background: var(--surface); font-size: .7rem; color: var(--ink); line-height: 1.25; } .el-gen2 .ch div.on { background: #0C4EA2; color: #fff; }
+.el-gen2 .scene { position: relative; border-radius: 10px; overflow: hidden; } .el-gen2 .scene img { display: block; width: 100%; height: 150px; object-fit: cover; object-position: center 30%; }
+.el-gen2 .scene .pl { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.9); display: grid; place-items: center; color: #0b1437; font-size: 13px; }
+.el-gen2 .nar { font-size: .72rem; line-height: 1.45; background: var(--surface); border-radius: 8px; padding: 7px 9px; color: var(--ink); }
+.el-gen2 .nar b { color: #0C4EA2; }
+.el-gen2 .qz { display: flex; gap: 6px; flex-wrap: wrap; } .el-gen2 .qz span { font-size: .68rem; background: rgba(12,78,162,.08); color: #0C4EA2; border-radius: 6px; padding: 3px 7px; font-weight: 600; }
+.el-gen2 .ln2 { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: .76rem; color: var(--ink); } .el-gen2 .ln2 small { display: block; color: var(--muted); font-size: .66rem; }
+.el-gen2 .arrow { position: absolute; right: -14px; top: 50%; width: 14px; height: 2px; background: #F79321; }
+.el-faq { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.el-faq .q { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
+.el-faq .q h4 { margin: 0 0 4px; font-family: var(--disp); font-size: .92rem; color: var(--ink); line-height: 1.3; } .el-faq .q h4::before { content: "Q  "; color: #F79321; font-family: var(--mono); }
+.el-faq .q p { margin: 0; font-size: .78rem; line-height: 1.45; color: var(--text); } .el-faq .q p b { color: var(--ink); }
 </style>`
 
 /* ---------- 1 · Cover ---------- */
@@ -211,7 +260,7 @@ const cover: SlideDef = {
       <h1>Train your sales team and advisors <em>in their own language, on their phone.</em></h1>
       <p class="lead">Courses, reels, live classes and an AI coach that plays the customer, in one app with your name on it. Your training team sees who is ready to sell, by zone and branch.</p>
       <div class="el-agenda">
-        ${[['01', 'What your team asked for'], ['02', 'Your app, already branded'], ['03', 'Languages'], ['04', 'Courses and assessments'], ['05', 'Reels and feed'], ['06', 'Edi, the AI sales coach'], ['07', 'AI courses'], ['08', 'Live classes and enforcement'], ['09', 'Your view, and a 30-day start']].map(([k, t], i) => `<span style="--d:${0.15 + i * 0.05}s"><b>${k}</b>${t}</span>`).join('')}
+        ${[['01', 'What your team asked for'], ['02', 'Your app, already branded'], ['03', 'Languages'], ['04', 'Courses and assessments'], ['05', 'Reels and feed'], ['06', 'Edi, the AI sales coach'], ['07', 'AI courses and translation'], ['08', 'Live classes, enforcement, WhatsApp'], ['09', 'Your view, questions, a 30-day start']].map(([k, t], i) => `<span style="--d:${0.15 + i * 0.05}s"><b>${k}</b>${t}</span>`).join('')}
       </div>
     </div>
     <div>
@@ -435,29 +484,41 @@ const reels: SlideDef = {
   ]),
 }
 
-/* ---------- 6 · AI course creation ---------- */
+/* ---------- 6 · AI course creation + translation ---------- */
 const aiCourse: SlideDef = {
   ...plainSlide('el6', 'light', 'AI course creation',
-    ft('AI course creation', 'Pilot', '9'),
-    'Describe the course or paste your brochure text. <em>Get lessons and a quiz to review the same day.</em>',
+    ft('AI course creation and translation', 'Ready to switch on', '9'),
+    'Brief it like you would brief a trainer. <em>Get a voiced course, a quiz and six languages back.</em>',
     `<div>
-      <div class="el-gen">
-        <div class="g" style="--d:.1s"><div class="k">1 · Brief</div><h4>Topic, audience, language</h4><div class="box">
-          <b>Topic:</b> explaining guaranteed and non-guaranteed benefits<br/><b>Audience:</b> new advisors, first 30 days<br/><b>Language:</b> Hindi<br/><b>Source:</b> text from your approved brochure. Only approved material goes in.</div></div>
-        <div class="g" style="--d:.2s"><div class="k">2 · AI drafts</div><h4>Lessons, quiz, script</h4><div class="box">
-          <div class="ln"><span>Lessons</span><b>6</b></div><div class="ln"><span>Quiz questions</span><b>12</b></div><div class="ln"><span>Module script</span><b>1</b></div><div class="ln"><span>Banner and images</span><b>4</b></div></div></div>
-        <div class="g" style="--d:.3s"><div class="k">3 · Your trainer edits</div><h4>Nothing publishes on its own</h4><div class="box">
-          Change any line, swap a question, add your own example. <b>Guaranteed and non-guaranteed wording</b> is checked against the brochure before approval.</div></div>
-        <div class="g" style="--d:.4s"><div class="k">4 · Publish</div><h4>Translate and assign</h4><div class="box">
-          Into your languages, then into a playlist: <b>new advisor, first 30 days</b> or <b>product launch, West zone</b>. Due dates and reminders set once.</div></div>
+      <div class="el-gen2">
+        <div class="pn" style="--d:.1s"><div class="h"><i>1</i>Generate with AI</div><div class="b">
+          <div class="fld"><label>Describe the course</label><div>Teach new advisors to explain guaranteed and non-guaranteed benefits honestly, using our approved brochure.</div></div>
+          <div class="fld"><label>Audience</label><div>New advisors, first 30 days</div></div>
+          <div class="fld"><label>Language</label><div>Hindi</div></div>
+          <div class="fld"><label>Add an assessment?</label><div>Yes · 10 questions</div></div>
+          <div class="btn">Generate course</div>
+        </div><span class="arrow"></span></div>
+        <div class="pn" style="--d:.25s"><div class="h"><i>2</i>Draft ready for your trainer<span class="pi">Review</span></div><div class="b">
+          <div class="two">
+            <div class="ch"><div>Introduction</div><div class="on">1 · What the customer hears</div><div>2 · Guaranteed vs not</div><div>3 · Showing the illustration</div><div>4 · Handling “FD jaisa?”</div><div>Assessment · 10 Qs</div></div>
+            <div>
+              <div class="scene"><img src="${A}reel-need-based-hi.jpg" alt="Generated scene"/><span class="pl">▶</span></div>
+              <div class="nar" style="margin-top:6px"><b>Narrator:</b> Ravi ke saamne Sharma ji baithe hain. Unhone poocha, “paisa pakka double hoga?” Ab Ravi kya kahega…</div>
+            </div>
+          </div>
+          <div class="qz"><span>Script</span><span>Scenes and images</span><span>AI voice-over</span><span>Quiz</span><span>Edit any line</span></div>
+        </div><span class="arrow"></span></div>
+        <div class="pn" style="--d:.4s"><div class="h"><i>3</i>Translate and publish<span>Live</span></div><div class="b" style="gap:0">
+          ${[['हिन्दी Hindi', 'Female · friendly', 'Published', 'g'], ['मराठी Marathi', 'Female · friendly', 'Published', 'g'], ['ಕನ್ನಡ Kannada', 'Male · formal', 'Ready in 2 min', 'b'], ['ગુજરાતી Gujarati', 'Female · formal', 'In review', 'b'], ['தமிழ் Tamil', 'Female · friendly', 'In review', 'b'], ['বাংলা Bengali', 'Your trainer', 'Manual', 'y']].map(([l, v, st, t]) => `<div class="ln2"><div>${l}<small>${v}</small></div><span class="el-fs ${t === 'g' ? 'lv' : t === 'y' ? 'pi' : 'cx'}">${st}</span></div>`).join('')}
+          <div class="note" style="margin-top:8px"><b>Video too:</b> voice-over re-recorded in each language, not subtitles.</div>
+        </div></div>
       </div>
-      <div class="el-st"><span>Courses and playlists · Live</span><span>Translation · Live</span><span class="pi">AI course drafting · Pilot on your content</span></div>
-      <div class="foot" style="margin-top:8px">Reel videos are produced separately from the script; we quote production per minute in the commercial proposal.</div>
+      <div class="el-st"><span>Translation of courses, videos and tests · Live</span><span class="cf">AI course generation · ready to switch on for Edelweiss</span><span class="cf">Your compliance team approves before publish</span></div>
     </div>`),
   notes: n([
-    '“You told us a 10-minute video at the old prices was hard to justify for every product. This is how the cost per course comes down: your trainers start from a draft, not a blank page.”',
-    '“Compliance stays in charge. Only approved documents go in and a person approves what comes out.”',
-    'AI drafting was shown in June as in testing; today it drafts from a written brief and pasted text. Do not promise PDF or PPT upload. Production pricing is in the order form, not here.',
+    '“Your team told us a 10-minute module at agency prices is hard to justify for every product. This is how that cost comes down: your trainer writes a brief, the platform drafts the course, your trainer fixes it.”',
+    '“Then one click per language. The Guaranteed Income STAR course you saw in Marathi was made this way.”',
+    'Generation takes a written brief and pasted approved text today; do not promise PDF upload. Reel and realistic video production are quoted separately in the proposal.',
   ]),
 }
 
@@ -551,46 +612,81 @@ const liveOps: SlideDef = {
   ]),
 }
 
-/* ---------- Enforcement ---------- */
+/* ---------- Enforcement: soft and hard ---------- */
+const appTop = `<div class="hd"><div class="lg"><img src="${A}logo.webp" alt=""/><b>Hello Ravi!</b></div><div class="ic"><span>Playlist</span><span>Course</span><span>Survey</span><span>Test</span></div></div>`
+const appBody = `<div class="cd"><b>Skills</b>Foundations 2/3 · Sales 1/2</div><div class="cd"><b>Course</b>Edelweiss Life Foundations</div><div class="cd"><b>Playlist</b>Sales and Customer Engagement</div>`
 const enforce: SlideDef = {
   ...plainSlide('el7c', 'light', 'Enforcement',
-    ft('Enforcement: mandatory training that gets done', 'Live', '12'),
-    'Mandatory means mandatory. <em>Reminders first, then the manager, then a report.</em>',
-    `<div>
-      <div class="el-esc">
-        ${[
-          ['Day 0', 'Assigned', 'Course or test marked mandatory, with a due date, by role, zone or branch.', 'App + WhatsApp'],
-          ['Day 3', 'Reminder', 'Not started yet: a nudge with a link straight to the lesson.', 'Push + WhatsApp'],
-          ['Due date', 'Manager told', 'The branch manager gets the list of who is overdue.', 'Manager alert'],
-          ['Day +7', 'Escalated', 'Zonal training head sees overdue advisors by branch.', 'Report'],
-          ['Every quarter', 'Re-certify', 'The product test repeats so knowledge stays current after a launch.', 'Recurring test'],
-        ].map(([d, h, p, c], i) => `<div class="s" data-d="${d}" style="--d:${0.1 + i * 0.07}s"><h4>${h}</h4><p>${p}</p><div class="ch">${c}</div></div>`).join('')}
+    ft('Enforcement: soft and hard', 'Live', '12'),
+    'Mark anything as enforced. <em>It goes on top of the app until it is done.</em>',
+    `<div class="el-enf2">
+      <div class="ph">
+        <div class="el-m" style="--w:180px">${appTop}<div class="bd">
+          <div class="pin"><span class="x">✕</span><div class="t">Enforced · soft</div><b>Watch: “FD jaisa mat bolna”</b>60-second reel · due Friday<br/><span class="go">Watch now</span></div>
+          ${appBody}</div></div>
+        <div class="lb"><span>Soft</span>Pinned above everything</div>
+        <p>Sits on top of the home screen until done. The advisor can still use the rest of the app.</p>
       </div>
-      <div class="el-enf">
-        <div class="el-locks">
+      <div class="ph">
+        <div class="el-m" style="--w:180px">${appTop}<div class="bd">${appBody}</div><div class="dim"></div>
+          <div class="lock"><div class="t">Enforced · complete to continue</div><b>Compliance update: explaining guaranteed benefits</b><img src="${A}reel-need-based-hi.jpg" alt=""/><span class="go">Start now · 4 min</span><small>The rest of the app opens after this</small></div></div>
+        <div class="lb"><span>Hard</span>Nothing else until it is done</div>
+        <p>For a product change, a compliance update or a regulator circular. The app opens again once it is complete.</p>
+      </div>
+      <div>
+        <div class="el-pts">
           ${[
-            ['🔒', 'Chapters in order', 'The next chapter opens only when the last one is done.'],
-            ['⏱', 'Watch time enforced', 'A mandatory video cannot be skipped forward.'],
-            ['✓', 'Pass mark and retries', 'Fail and retry within limits you set; the score is kept.'],
-            ['📷', 'Proctored tests', 'Camera checks with three strikes for certification tests.'],
-          ].map(([ic, b, t], i) => `<div class="l" style="--d:${0.4 + i * 0.05}s"><i>${ic}</i><div><b>${b}</b><span>${t}</span></div></div>`).join('')}
-        </div>
-        <div class="tm">
-          ${bar('Mandatory: Guaranteed Income STAR certification · West zone', 'Sample data')}
-          <div class="tm-body">
-            <div class="tm-rows">
-              ${row('Certified · 1,042 advisors', 'Passed the proctored test, certificate issued', 'Done', 'g')}
-              ${row('In progress · 96', 'Started, due Friday', 'On time', 'b')}
-              ${row('Overdue · 46', 'Reminded twice; branch managers notified', 'Escalated', 'r')}
-            </div>
-          </div>
+            ['Any content', 'A reel, a course, a test, a survey or a live class can be enforced.'],
+            ['By audience', 'All advisors, one zone, one branch, or new joiners only.'],
+            ['Inside the content', 'Chapters open in order, mandatory video cannot be skipped, a pass mark with retry limits.'],
+            ['Proctored where it counts', 'Certification tests use the camera with three strikes.'],
+            ['Proof', 'Who completed, when, and their score: on the record for audits.'],
+          ].map(([b, t], i) => `<div class="p" style="--d:${0.3 + i * 0.06}s"><i>${i + 1}</i><div><b>${b}</b><span>${t}</span></div></div>`).join('')}
         </div>
       </div>
-      <div class="el-st"><span>Mandatory flag and due dates · Live</span><span>Reminders and WhatsApp nudges · Live</span><span>Manager notifications · Live</span><span>Recurring tests · Live</span><span class="pi">Zonal escalation report · Configured</span></div>
     </div>`),
   notes: n([
-    '“For a sales training head the question is not whether the course exists. It is whether 6,000 people finished it, and what happens to the ones who did not.”',
-    '“The app enforces the order and the watch time; the reminders go out on their own; the manager hears about overdue advisors without anyone chasing.”',
+    '“This is the one I would want as head of training. If a product changes on Monday, every advisor sees it first thing, before anything else in the app.”',
+    '“Soft enforcement nudges: it sits on top but they can move around. Hard enforcement stops them: the app is locked to that one item until it is done.”',
+    'Use hard enforcement sparingly: product changes, compliance updates, regulator circulars.',
+  ]),
+}
+
+/* ---------- Follow-up: WhatsApp + escalation ---------- */
+const followUp: SlideDef = {
+  ...plainSlide('el7d', 'light', 'Follow-up',
+    ft('WhatsApp nudges and escalation', 'Live', '13'),
+    'Advisors who have not opened the app hear about it on WhatsApp. <em>Managers hear about the ones who still have not.</em>',
+    `<div style="display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start">
+      <div class="el-m ewa" style="--w:195px">
+        <div class="hd"><i><img src="${A}logo.webp" alt=""/></i><div>Edelweiss Life Learning<small>Business account</small></div></div>
+        <div class="bb" style="--d:.2s">Namaste Ravi 🙏<br/>Aapka mandatory reel <b>“FD jaisa mat bolna”</b> abhi baaki hai. Sirf 60 second. Due: Shukravaar.<div class="tm3">10:02</div><div class="bt">▶ Abhi dekhein</div></div>
+        <div class="bb" style="--d:.45s">Badhai ho! 🎉 Guaranteed Income STAR certification pass. Certificate app mein hai.<div class="tm3">18:40</div><div class="bt">Certificate dekhein</div></div>
+      </div>
+      <div>
+        <div class="el-esc">
+          ${[
+            ['Day 0', 'Assigned', 'Enforced item, due date, audience set once.', 'App + WhatsApp'],
+            ['Day 3', 'Reminder', 'Not started: a WhatsApp nudge with a link straight to it.', 'WhatsApp + push'],
+            ['Due date', 'Manager told', 'The branch manager gets the list of who is overdue.', 'Manager alert'],
+            ['Day +7', 'Escalated', 'The zonal training head sees overdue advisors by branch.', 'Report'],
+            ['Every quarter', 'Re-certify', 'The product test repeats so knowledge stays current.', 'Recurring test'],
+          ].map(([d, h, p, c], i) => `<div class="s" data-d="${d}" style="--d:${0.1 + i * 0.07}s"><h4>${h}</h4><p>${p}</p><div class="ch">${c}</div></div>`).join('')}
+        </div>
+        <div class="tm" style="margin-top:14px">
+          ${bar('Enforced: Guaranteed Income STAR certification · West zone', 'Sample data')}
+          <div class="tm-body"><div class="tm-rows">
+            ${row('Certified · 1,042 advisors', 'Passed the proctored test, certificate issued', 'Done', 'g')}
+            ${row('In progress · 96', 'Started, due Friday', 'On time', 'b')}
+            ${row('Overdue · 46', 'Two WhatsApp reminders; branch managers notified', 'Escalated', 'r')}
+          </div></div>
+        </div>
+        <div class="el-st"><span>WhatsApp notifications · Live</span><span>Reminders and manager alerts · Live</span><span>Recurring tests · Live</span><span class="pi">Zonal escalation report · Configured</span></div>
+      </div>
+    </div>`),
+  notes: n([
+    '“Most advisors live on WhatsApp, not in a learning app. So the reminder goes where they are, in Hindi, with one link.”',
+    '“WhatsApp uses approved templates on your business number. Message cost depends on volume; the proposal covers an allowance.”',
     'Blocking an uncertified advisor from selling sits in your sales systems; we export the list. Do not promise we block logins to Edelweiss systems.',
   ]),
 }
@@ -627,7 +723,7 @@ const coach: SlideDef = {
 /* ---------- 9 · Weekly view + agents ---------- */
 const dash: SlideDef = {
   ...plainSlide('el9', 'light', 'Your weekly view',
-    ft('Manager dashboard and AI agents', 'Live + Pilot', '13'),
+    ft('Manager dashboard and AI agents', 'Live + Pilot', '14'),
     'Every Monday: who is ready to sell, who is at risk, <em>and what has already been assigned.</em>',
     `<div>
       <div class="el-dash">
@@ -691,7 +787,7 @@ const tbl = (rows: Req[]) => `<table class="el-req"><thead><tr><th>You asked for
   ${rows.map(([a, b, s]) => `<tr><td>${a}</td><td>${b}</td><td><span class="s${s === 'We build' ? ' pi' : ''}">${s}</span></td></tr>`).join('')}</tbody></table>`
 const reqs: SlideDef = {
   ...plainSlide('el10', 'light', 'Your February list',
-    ft('Your requirement list, item by item', 'Status', '14'),
+    ft('Your requirement list, item by item', 'Status', '15'),
     'Eleven of fifteen are live today. <em>We build three more in the first 30 days.</em>',
     `<div><div class="el-req2">${tbl(REQ_L)}${tbl(REQ_R)}</div>
       <div class="foot" style="margin-top:10px">Live: in the product today. We build: new for Edelweiss. Attendance upload, back-dated events and approvals in the first 30 days; WhatsApp lessons after the pilot.</div></div>`),
@@ -705,7 +801,7 @@ const reqs: SlideDef = {
 /* ---------- 11 · Data and IT ---------- */
 const sec: SlideDef = {
   ...plainSlide('el11', 'light', 'Data and IT',
-    ft('Security and data privacy', 'Live', '15'),
+    ft('Security and data privacy', 'Live', '16'),
     'Advisor data stays in India, encrypted and masked. <em>Your documents train only your agents.</em>',
     `<div>
       <div class="el-sec">
@@ -726,10 +822,33 @@ const sec: SlideDef = {
   ]),
 }
 
+/* ---------- Questions a head of learning will ask ---------- */
+const faq: SlideDef = {
+  ...plainSlide('el11b', 'light', 'Your questions',
+    ft('Questions you will ask', 'Answers', '17'),
+    'What heads of learning usually ask us, <em>answered before you ask.</em>',
+    `<div class="el-faq">
+      ${[
+        ['How do we move from our current LMS?', 'Users from Excel or HRMS sync, <b>your existing videos and courses bulk-loaded by us</b>, training history imported for audits. 15 to 30 days for the first zone.'],
+        ['Will advisors actually open it?', 'Short lessons in their language, enforced items on top, <b>WhatsApp reminders</b>, coins and a branch leaderboard. We report weekly active users from week one.'],
+        ['What if Edi gives a wrong answer?', 'Edi answers only from <b>documents you approve</b>, and coaching flags risky claims. Your team reviews its answers in the pilot and updates the documents.'],
+        ['Who approves AI-made content?', 'Your trainer edits; <b>your compliance team approves</b>. Nothing publishes on its own.'],
+        ['How do we show impact to the business?', 'Completion, certification and coach scores by branch, set next to <b>your grievance and persistency numbers</b>. You share those; we put them on one page.'],
+        ['Does it fit our systems and IT rules?', 'HRMS user sync, SSO for employees, mobile OTP for advisors, <b>India hosting</b>, ISO 27001, SOC 2 and an independent DPDP assessment.'],
+        ['What about our distributor app?', 'Advisors can open learning from a link in your app. A deeper connection is scoped with your IT team in the pilot.'],
+        ['What does it cost?', 'Per user per month for the platform; AI coach and video production priced separately. <b>The proposal follows once the first zone is agreed.</b>'],
+      ].map(([q, a], i) => `<div class="q" style="--d:${0.08 + i * 0.04}s"><h4>${q}</h4><p>${a}</p></div>`).join('')}
+    </div>`),
+  notes: n([
+    'Keep this as a backstop. If the HOD has not asked these by now, ask: “Which of these matters most to you?”',
+    'Distributor app: a link-out works today; deep integration needs scoping. Do not promise single sign-on into their distributor app.',
+  ]),
+}
+
 /* ---------- 12 · How we start ---------- */
 const close: SlideDef = {
   ...plainSlide('el12', 'darker', 'How we start',
-    ft('Pilot plan', '30 days', '16'),
+    ft('Pilot plan', '30 days', '18'),
     'One zone, thirty days, <em>and your own content on it from week one.</em>',
     `<div>
       <div class="el-plan">
@@ -745,7 +864,7 @@ const close: SlideDef = {
         <div class="a" style="--d:.47s"><div class="k">Ask 2</div><h4>Can you send three approved brochures and your current course list this week?</h4></div>
         <div class="a" style="--d:.54s"><div class="k">Ask 3</div><h4>Who in compliance should approve AI-made content before it goes live?</h4></div>
       </div>
-      <p style="margin:14px 2px 0;font-size:.82rem;color:rgba(255,255,255,.65)">Commercials follow in a separate proposal once the zone is agreed. · Anuj Saxena, Director, Product · anuj.saxena@betterplace.co.in</p>
+      <p style="margin:14px 2px 0;font-size:.82rem;color:rgba(255,255,255,.65)">Try the Monday view yourself: betterplace.co.in/studio/edelweiss · Commercials follow in a separate proposal once the zone is agreed. · Anuj Saxena, Director, Product · anuj.saxena@betterplace.co.in</p>
     </div>`, { glow: true }),
   notes: n([
     'Ask the three questions directly, then stop and write down the answers.',
@@ -754,4 +873,4 @@ const close: SlideDef = {
   ]),
 }
 
-export const edelweissSlides: SlideDef[] = [cover, story, who, app, langs, learn, assess, reels, coach, aiCourse, live, liveOps, enforce, dash, reqs, sec, close]
+export const edelweissSlides: SlideDef[] = [cover, story, who, app, langs, learn, assess, reels, coach, aiCourse, live, liveOps, enforce, followUp, dash, reqs, sec, faq, close]
