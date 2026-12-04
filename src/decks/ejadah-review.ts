@@ -114,6 +114,21 @@ export const rvCss = `<style>
 .rv-askbar { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; background: #0C1442; border-radius: 16px; padding: 14px 22px; }
 .rv-askbar b { font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: #FFC401; }
 .rv-askbar span { font-size: 17px; color: #fff; }
+.rv:has(.rv-grid.sm) h2 { font-size: 32px !important; }
+.rv-grid.sm .r > * { padding: 10px 0; font-size: 14.5px; line-height: 1.4; }
+.rv-grid.sm .r > b { font-size: 15.5px; }
+.rv-grid.sm .h { font-size: 11.5px; }
+.rv-trk { display: grid; grid-template-columns: 1.55fr .85fr; gap: 26px; align-items: start; }
+.rv-supp { background: #0C1442; border-radius: 20px; padding: 18px 20px; color: #fff; }
+.rv-supp .rv-lab { color: #FFC401; font-size: 11.5px; }
+.rv-supp .g { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 14px; }
+.rv-supp .g div { background: rgba(255,255,255,.06); border-radius: 12px; padding: 10px 12px; }
+.rv-supp .g b { display: block; font-family: var(--disp); font-weight: 800; font-size: 24px; min-height: 26px; color: #fff; }
+.rv-supp .g small { display: block; margin-top: 2px; font-size: 13px; color: rgba(255,255,255,.72); }
+.rv-supp .pr { display: grid; gap: 8px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 12px; }
+.rv-supp .pr div { display: grid; grid-template-columns: 64px 1fr; gap: 2px 10px; font-size: 13.5px; }
+.rv-supp .pr b { font-family: var(--disp); color: #FFC401; grid-row: span 2; }
+.rv-supp .pr span { color: rgba(255,255,255,.85); } .rv-supp .pr em { font-style: normal; font-family: var(--mono); font-size: 11.5px; color: rgba(255,255,255,.55); }
 /* challenges */
 .rv-chain { display: grid; grid-template-columns: repeat(3, 1fr) 1.05fr; gap: 14px; align-items: stretch; }
 .rv-chain .c { position: relative; background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; animation: telpop .5s var(--ease) both; animation-delay: var(--d); }
@@ -128,7 +143,7 @@ export const rvCss = `<style>
 .rv-why b { color: #060E2B; }
 
 /* risks and actions, requests, support: one table style */
-.rv-grid { display: grid; gap: 0 18px; align-items: start; }
+.rv-grid { display: grid; gap: 0 18px; align-items: start; align-content: start; }
 .rv-grid .h { padding-bottom: 10px; border-bottom: 2px solid var(--border); color: var(--muted); }
 .rv-grid .r { display: contents; }
 .rv-grid .r > * { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 16px; line-height: 1.42; color: #2b3150; animation: telpop .4s var(--ease) both; animation-delay: var(--d); }
@@ -391,50 +406,40 @@ export const rvChallenges = slide('rv3', 'light', 'Open challenges',
     'Ask for both dates directly. If the sponsor is present, ask them to commit the dates.',
   ])
 
-export const rvRisks = slide('rv4', 'light', 'Risks and actions',
-  'Part 1 · risks and actions',
-  'What could slow us down, what we are doing about it, <em>and where we need your help.</em>',
-  `<div class="rv-grid" style="grid-template-columns:1.05fr 1.35fr 1.35fr .7fr">
-    <div class="h rv-lab">Risk</div><div class="h rv-lab">What we are doing</div><div class="h rv-lab ej">What we need from Ejadah</div><div class="h rv-lab">By</div>
-    ${[
-      ['UAT sign-off slips', 'Joint triage every day to close open UAT defects.', 'A committed UAT sign-off date.', B],
-      ['Payroll differs between the two systems', 'Reconciling both systems line by line and fixing gaps in the same week.', 'Payroll and Finance to sign off the reconciliation.', B],
-      ['Direct-hire requirements arrive late', 'Building the overseas flow now, so only the direct-hire part waits.', 'A requirements workshop with HR, then a frozen list.', B],
-      ['Day-to-day issues build up', 'A weekly review of open issues with your team.', 'One point of contact for issues at each company.', B],
-    ].map(([a, b, c, d], i) => `<div class="r"><b style="--d:${0.08 + i * 0.07}s">${a}</b><span style="--d:${0.08 + i * 0.07}s">${b}</span><span class="ej" style="--d:${0.08 + i * 0.07}s">${c}</span><span style="--d:${0.08 + i * 0.07}s">${d}</span></div>`).join('')}
-  </div>
-  <div class="rv-foot" style="margin-top:14px">We send a short status note every week until the legacy system is switched off.</div>`,
-  [
-    '“Here is what could slow us down, and what each side does about it.”',
-    'Ask for the names in the third column in the room. This is the main thing we need today.',
-    'Fill the dates with Javeed before the meeting.',
-  ])
-
-export const rvSupport = slide('rv5', 'light', 'Support',
-  'Part 1 · support · day-to-day issues',
-  'When something breaks, <em>how fast we respond and fix it.</em>',
-  `<div>
-    <div class="rv-sup">
-      ${['Issues raised since go-live', 'Resolved', 'Average first response', 'Average time to fix', 'Open today'].map((l, i) => `<div style="--d:${0.08 + i * 0.07}s"><b>${B}</b><small>${l}</small></div>`).join('')}
-    </div>
-    <div class="rv-grid" style="grid-template-columns:1fr 1.6fr 1fr 1fr">
-      <div class="h rv-lab">Priority</div><div class="h rv-lab">For example</div><div class="h rv-lab">Target response</div><div class="h rv-lab">Actual, average</div>
+export const rvTrack = slide('rv4', 'light', 'Risks and support',
+  'Part 1 · risks, actions and support',
+  'What could slow us down, what each side does, <em>and how fast we fix issues.</em>',
+  `<div class="rv-trk">
+    <div class="rv-grid sm" style="grid-template-columns:1fr 1.25fr 1.25fr">
+      <div class="h rv-lab">Risk</div><div class="h rv-lab">What we do</div><div class="h rv-lab ej">What we need from you</div>
       ${[
-        ['Critical', 'Attendance not reaching payroll, sign-in down for a company', B, B],
-        ['High', 'A report or approval step not working for one site', B, B],
-        ['Normal', 'A wrong field, a display issue, a how-to question', B, B],
-      ].map(([a, b, c, d], i) => `<div class="r"><b style="--d:${0.4 + i * 0.07}s">${a}</b><span style="--d:${0.4 + i * 0.07}s">${b}</span><span style="--d:${0.4 + i * 0.07}s">${c}</span><span style="--d:${0.4 + i * 0.07}s">${d}</span></div>`).join('')}
+        ['UAT sign-off slips', 'Daily joint triage to close open UAT defects.', `A committed UAT sign-off date: ${B}`],
+        ['Payroll differs between systems', 'Reconcile both systems line by line; fix gaps the same week.', 'Payroll and Finance sign-off on the reconciliation.'],
+        ['Direct-hire requirements arrive late', 'Build the overseas flow now, so only direct hire waits.', `A requirements workshop with HR: ${B}`],
+        ['Day-to-day issues build up', 'A weekly review of open issues with your team.', 'One point of contact at each company.'],
+      ].map(([a, b, c], i) => `<div class="r"><b style="--d:${0.08 + i * 0.06}s">${a}</b><span style="--d:${0.08 + i * 0.06}s">${b}</span><span class="ej" style="--d:${0.08 + i * 0.06}s">${c}</span></div>`).join('')}
     </div>
-  </div>`,
+    <div class="rv-supp rv-in" style="--d:.3s">
+      <div class="rv-lab">Support since go-live</div>
+      <div class="g">
+        ${['Issues raised', 'Resolved', 'Average first response', 'Average time to fix'].map((l) => `<div><b>${B}</b><small>${l}</small></div>`).join('')}
+      </div>
+      <div class="pr">
+        ${[['Critical', 'Payroll feed or sign-in down'], ['High', 'One site or report affected'], ['Normal', 'Display or how-to question']].map(([p, e]) => `<div><b>${p}</b><span>${e}</span><em>target ${B} · actual ${B}</em></div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="rv-foot" style="margin-top:12px">We send a short status note every week until the legacy system is switched off.</div>`,
   [
-    '“A few issues have come up in day-to-day use. This is how quickly they were handled.”',
-    'Fill every number from the support tracker. If a priority missed its target, say so and say what changed.',
+    '“Here is what could slow us down, what each side does about it, and how support has run since go-live.”',
+    'Ask for the dates and names in the third column in the room.',
+    'Fill the support figures from the tracker before the meeting. If a priority missed its target, say so and what changed.',
   ])
 
 export const rvRequests = slide('rv6', 'light', 'New requests',
   'Part 1 · your new development requests',
   'What you have asked us to build since go-live, <em>and our plan for each.</em>',
-  `<div class="rv-grid" style="grid-template-columns:1fr 1.15fr 1.15fr 1.15fr 1.1fr">
+  `<div class="rv-grid sm" style="grid-template-columns:1fr 1.15fr 1.15fr 1.15fr 1.1fr">
     <div class="h rv-lab">Request</div><div class="h rv-lab">What we know</div><div class="h rv-lab">What we are doing</div><div class="h rv-lab">Our plan</div><div class="h rv-lab ej">What we need from you</div>
     ${[
       ['Ethical Hiring · overseas hires', 'Your workflow for overseas hires is received.', 'Building it now.', `Delivered by ${B}.`, 'Review and test it with us.'],
