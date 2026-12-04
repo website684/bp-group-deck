@@ -206,18 +206,22 @@ export const rvCss = `<style>
 .rv-pic .cap b { color: #FFC401; }
 
 /* Dubai Holding map */
-.rv-dh { display: grid; grid-template-columns: .82fr 1.18fr; gap: 30px; align-items: start; }
+.rv-dh { display: grid; grid-template-columns: .66fr 1.34fr; gap: 26px; align-items: start; }
 .rv-dh .hub { background: #0C1442; color: #fff; border-radius: 22px; padding: 24px 26px; }
 .rv-dh .hub .rv-lab { color: #FFC401; }
 .rv-dh .hub h3 { margin: 8px 0 6px; font-family: var(--disp); font-size: 30px; line-height: 1.1; }
-.rv-dh .hub .n { font-family: var(--disp); font-weight: 800; font-size: 54px; line-height: 1; color: #FFC401; margin-top: 14px; }
+.rv-dh .hub .n { font-family: var(--disp); font-weight: 800; font-size: 50px; line-height: 1; color: #FFC401; margin-top: 14px; }
 .rv-dh .hub p { margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.8); }
-.rv-dh .hub .tot { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.16); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rv-dh .hub .tot { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.16); display: grid; grid-template-columns: 1fr; gap: 12px; }
 .rv-dh .hub .tot b { display: block; font-family: var(--disp); font-size: 26px; color: #fff; } .rv-dh .hub .tot small { font-size: 13.5px; color: rgba(255,255,255,.7); line-height: 1.35; display: block; }
-.rv-dh .rv-grid .r > * { padding: 11px 0; font-size: 15.5px; }
-.rv-dh .rv-grid .r > b { font-size: 17px; }
+.rv-dh .rv-grid .r > * { padding: 7px 0; font-size: 14.5px; }
+.rv-dh .rv-grid .r > b { font-size: 15px; }
 .rv-dh .rv-grid .r.next > b::before { content: '★ '; color: #d4a300; }
 
+.rv-wave { font-style: normal; font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 4px 9px; border-radius: 7px; white-space: nowrap; }
+.rv-wave.live { background: rgba(61,190,123,.2); color: #138048; } .rv-wave.w1 { background: #FFC401; color: #0C1442; } .rv-wave.w2 { background: rgba(255,196,1,.35); color: #6b5300; } .rv-wave.w3 { background: #eef1fb; color: #1B2D93; } .rv-wave.ta { background: #f1f2f6; color: #6b7088; }
+.rv-dh .rv-grid .r.lv > * { background: #fff8dc; }
+.rv-dhnote { margin: 12px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); } .rv-dhnote b { color: #1B2D93; }
 /* close */
 .rv-close { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
 .rv-close .col h3 { margin: 0 0 14px; font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #FFC401; }
@@ -589,39 +593,40 @@ export const rvSkilling = slide('rv11', 'light', 'Recommendation 2 · Skilling',
   ])
 
 export const rvGroup = slide('rv12', 'light', 'Across Dubai Holding',
-  'Part 2 · across Dubai Holding',
-  'Ejadah already supplies people to the group. <em>Five companies could go live next.</em>',
+  'Part 2 · growing together · across Dubai Holding',
+  'One shared platform for a connected Dubai Holding workforce, <em>growing wave by wave.</em>',
   `<div class="rv-dh">
     <div class="hub rv-in" style="--d:.05s">
       <div class="rv-lab">Live today</div>
       <h3>Ejadah</h3>
-      <p>Idama · Arkan · Shabaka (Onit). Ejadah deploys staff into other Dubai Holding companies.</p>
+      <p>Idama · Arkan · Shabaka (Onit), deploying staff across Dubai Holding.</p>
       <div class="n">23,277</div>
       <p>people on goBetter, across 855 sites</p>
       <div class="tot">
-        <div><b>~17,000–21,000</b><small>more across other group companies</small></div>
-        <div><b>~40,000–44,000</b><small>frontline group-wide, indicative</small></div>
+        <div><b>~17,000–21,000</b><small>across other group companies that can join the same platform</small></div>
+        <div><b>~40,000–44,000</b><small>Dubai Holding frontline, indicative</small></div>
       </div>
     </div>
-    <div class="rv-grid" style="grid-template-columns:1.25fr 1fr .8fr .8fr .95fr">
-      <div class="h rv-lab">Company</div><div class="h rv-lab">Sector</div><div class="h rv-lab">Facilities</div><div class="h rv-lab">Security</div><div class="h rv-lab">Frontline</div>
+    <div><div class="rv-grid sm" style="grid-template-columns:1.15fr 1.5fr .95fr .7fr">
+      <div class="h rv-lab">Business line</div><div class="h rv-lab">Company</div><div class="h rv-lab">Est. workforce</div><div class="h rv-lab">Stage</div>
       ${[
-        ['next', 'Jumeirah', 'Hospitality', B, B, '11,000+'],
-        ['next', 'Nakheel', 'Real estate', B, B, B],
-        ['next', 'Meraas', 'Real estate', B, B, B],
-        ['next', 'Dubai Properties', 'Real estate', B, B, B],
-        ['next', 'Global Village', 'Destinations', B, B, B],
-        ['', 'TECOM', 'Business parks', B, B, B],
-        ['', 'Dubai Retail', 'Retail', B, B, B],
-        ['', B, B, B, B, B],
-      ].map(([c, a, b, f, s, h], i) => `<div class="r ${c}"><b style="--d:${0.1 + i * 0.05}s">${a}</b><span style="--d:${0.1 + i * 0.05}s">${b}</span><span style="--d:${0.1 + i * 0.05}s">${f}</span><span style="--d:${0.1 + i * 0.05}s">${s}</span><span style="--d:${0.1 + i * 0.05}s">${h}</span></div>`).join('')}
+        ['FM and security', 'Ejadah · Arkan · Shabaka', '23,277', 'live', 'Live'],
+        ['Hospitality', 'Jumeirah', '~11,000+', 'w1', 'Wave 1'],
+        ['Real estate', 'Nakheel', '~900–1,900', 'w2', 'Wave 2'],
+        ['Real estate', 'Meraas', '~1,200', 'w2', 'Wave 2'],
+        ['Real estate', 'Dubai Properties', '~1,200', 'w2', 'Wave 2'],
+        ['Entertainment', 'Global Village, DPR and others', '~2,000–5,000', 'w3', 'Wave 3'],
+        ['Asset management', 'TECOM Group', '~285', 'w3', 'Wave 3'],
+        ['Asset management', 'Dubai Retail · REIT', 'Not disclosed', 'w3', 'Wave 3'],
+        ['Investments, land', 'Investments · Land estates', 'Small · not disclosed', 'ta', 'To assess'],
+      ].map(([l, c, w, k, st], i) => `<div class="r ${k === 'live' ? 'lv' : ''}"><b style="--d:${0.08 + i * 0.04}s">${l}</b><span style="--d:${0.08 + i * 0.04}s">${c}</span><span style="--d:${0.08 + i * 0.04}s">${w}</span><span style="--d:${0.08 + i * 0.04}s"><em class="rv-wave ${k}">${st}</em></span></div>`).join('')}
     </div>
-  </div>
-  <div class="rv-foot" style="margin-top:10px">★ proposed next five. Headcounts are our estimates; Nakheel, Meraas and Dubai Properties together about 3,300–4,300. We complete the list with you.</div>`,
+    <p class="rv-dhnote"><b>One group-wide workforce view, on a platform that grows with the group.</b> Headcounts outside Ejadah are indicative estimates; entertainment is not split by company.</p></div>
+  </div>`,
   [
-    '“Ejadah already supplies people across Dubai Holding. What you built here can be reused, company by company.”',
-    'The starred five are a proposal. Fill the facilities, security and frontline split from the full entity list before presenting.',
-    'Emaar is not a subsidiary (Dubai Holding is the majority shareholder). Leave it off unless asked.',
+    '“Ejadah already supplies people across Dubai Holding. What you built here can be reused, one wave at a time.”',
+    'Wave 1 is Jumeirah, the largest workforce after Ejadah. Wave 2 is real estate, closest to how Ejadah works. Wave 3 is entertainment and asset management.',
+    'Ejadah’s 23,277 is live goBetter data; everything else is an estimate. Emaar is not a subsidiary (Dubai Holding is the majority shareholder). Leave it off unless asked.',
   ])
 
 export const rvClose: SlideDef = {
