@@ -44,7 +44,7 @@ export const decks: DeckDef[] = [
     slides: edelweissSlides,
   },
   {
-    id: 'ejadah-v2', title: 'Ejadah · status, pending and next (Hire and Skilling)', group: 'story',
+    id: 'ejadah-v2', title: 'goBetter × Ejadah · Dubai Holding leadership review', group: 'story',
     tagline: 'Twelve slides for the founder in Dubai: live today, where Hire and Skilling fit, Hire on one Arkan request, a two-minute demo, Skilling, the proposed deployment check, AI, value map, platform and JLL proof, Dubai Holding waves, how we start and the decisions. Every section of the original exec deck repurposed. Talk tracks on N. Link-only.',
     slides: ejadahV2Slides,
   },

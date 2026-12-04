@@ -2,6 +2,7 @@ import type { SlideDef } from '../lib/types'
 import { icons } from './html'
 import { bar, row, problemSlide, plainSlide, phoneShots, shot } from './story-kit'
 import { ejadahSlides } from './ejadah'
+import { rvCover, rvStatus, rvChallenges, rvRisks, rvSupport, rvRequests, rvDivider, rvHiringMap, rvProcess, rvHire, rvSkilling, rvGroup, rvClose } from './ejadah-review'
 
 // EJADAH V2 · status-first cut (4 Dec 2026 review, presented by Pravin): what is live, what is pending, your
 // requests, then Hire and Skilling. Earlier: founder-presented cut (Dec 2026). Nine live slides + one optional Dubai Holding slide,
@@ -229,140 +230,9 @@ const liveToday: SlideDef = {
   ]),
 }
 
-/* ---------- status-first cut (4 Dec 2026 review: 80% what is live, 20% Hire and Skilling) ---------- */
-// Blank number slots are deliberate: fill them from Javeed's usage report before the meeting.
-const css3 = `<style>
-.v4-st { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; align-items: start; margin-top: 4px; }
-.v4-tbl { display: grid; grid-template-columns: 1.25fr 1.5fr auto; gap: 0 12px; align-items: center; }
-.v4-tbl .h { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); padding-bottom: 7px; border-bottom: 1px solid rgba(255,255,255,.16); }
-.v4-tbl .r { display: contents; }
-.v4-tbl .r > * { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: .84rem; line-height: 1.35; color: rgba(255,255,255,.78); animation: telpop .4s var(--ease) both; animation-delay: var(--d); }
-.v4-tbl .r b { font-family: var(--disp); font-size: .95rem; color: #fff; }
-.v4-tbl .r em { font-style: normal; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 4px 8px; border-radius: 7px; justify-self: start; white-space: nowrap; }
-.v4-tbl em.lv { background: rgba(61,190,123,.2); color: #7ee6ac; } .v4-tbl em.wip { background: rgba(255,196,1,.18); color: var(--yellow); }
-.v4-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.v4-nums div { border: 1.5px dashed rgba(255,255,255,.28); border-radius: 14px; padding: 14px 15px 12px; min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
-.v4-nums b { font-family: var(--disp); font-size: 2rem; line-height: 1; color: var(--yellow); min-height: 2rem; }
-.v4-nums small { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); line-height: 1.35; }
-.v4-cap { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 8px; }
-.v4-pend { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
-.v4-chain { display: grid; gap: 8px; }
-.v4-chain .c { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: start; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
-.v4-chain .c i { font-style: normal; width: 34px; height: 34px; border-radius: 10px; background: var(--navy); color: var(--yellow); display: grid; place-items: center; font-family: var(--disp); font-weight: 700; }
-.v4-chain .c h4 { margin: 0 0 3px; font-family: var(--disp); font-size: 1rem; color: var(--ink); }
-.v4-chain .c p { margin: 0; font-size: .8rem; color: var(--text); line-height: 1.4; }
-.v4-chain .c em { font-style: normal; font-family: var(--mono); font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: var(--surface); color: var(--navy); }
-.v4-chain .c.end { background: var(--navy); border-color: var(--navy); } .v4-chain .c.end h4 { color: #fff; } .v4-chain .c.end p { color: rgba(255,255,255,.75); } .v4-chain .c.end i { background: var(--yellow); color: var(--navy); }
-.v4-who { display: grid; gap: 10px; }
-.v4-who .w { border-radius: 14px; padding: 12px 15px; border: 1px solid var(--border); background: #fff; animation: telpop .45s var(--ease) both; animation-delay: var(--d); }
-.v4-who .w.ej { background: #f4f5e4; border-color: #dfe2b4; }
-.v4-who .w .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); margin-bottom: 6px; } .v4-who .w.ej .k { color: #5f6420; }
-.v4-who ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; } .v4-who li { font-size: .82rem; line-height: 1.4; color: var(--text); }
-.v4-blank { display: inline-block; min-width: 64px; border-bottom: 1.5px dashed var(--muted); height: 1em; vertical-align: -2px; }
-.v4-req { display: grid; grid-template-columns: 1.6fr 1fr .9fr .9fr; gap: 0 14px; align-items: center; }
-.v4-req .h { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-.v4-req .r { display: contents; }
-.v4-req .r > * { padding: 11px 0; border-bottom: 1px solid var(--border); font-size: .86rem; line-height: 1.38; color: var(--text); min-height: 1.4em; animation: telpop .4s var(--ease) both; animation-delay: var(--d); }
-.v4-req .r b { font-family: var(--disp); font-size: .95rem; color: var(--ink); }
-</style>`
-
-const blank = '<span class="v4-blank"></span>'
-
-const status: SlideDef = {
-  ...plainSlide('ev0', 'darker', 'Ejadah on BetterPlace',
-    'goBetter × Ejadah · status · December 2026',
-    'Ejadah is live on BetterPlace. <em>Here is what runs, and how much it is used.</em>',
-    `${css}${css3}<div class="v4-st">
-      <div>
-        <div class="v4-cap">What is live, and where</div>
-        <div class="v4-tbl">
-          <div class="h">Feature</div><div class="h">Where</div><div class="h">Status</div>
-          ${[
-            ['Contracts and sites', 'Idama · Arkan · Shabaka (Onit)', 'lv', 'Live'],
-            ['Staffing requests', 'Idama · Arkan · Shabaka (Onit)', 'lv', 'Live'],
-            ['Onboarding', 'Local and overseas joiners, all three companies', 'lv', 'Live'],
-            ['Deployment and transfers', 'Idama · Arkan · Shabaka (Onit)', 'lv', 'Live'],
-            ['Attendance and month lock', 'UNIS terminals and the mobile app', 'lv', 'Live'],
-            ['Reports and dashboards', '24 standard reports, scoped by site', 'lv', 'Live'],
-            ['Oracle Fusion and UNIS', 'Companies and employees in, attendance out to payroll', 'lv', 'Live'],
-            ['Costing integration', 'Last integration before legacy switch-off', 'wip', 'In progress'],
-          ].map(([f, w, c, s], i) => `<div class="r"><b style="--d:${0.06 + i * 0.04}s">${f}</b><span style="--d:${0.06 + i * 0.04}s">${w}</span><em class="${c}" style="--d:${0.06 + i * 0.04}s">${s}</em></div>`).join('')}
-        </div>
-      </div>
-      <div>
-        <div class="v4-cap">Usage since go-live</div>
-        <div class="v4-nums">
-          ${['Workers on goBetter', 'Sites live', 'Staffing requests raised', 'Joiners onboarded', 'Attendance punches a month', 'HR and manager users'].map((l, i) => `<div style="--d:${0.3 + i * 0.06}s"><b></b><small>${l}</small></div>`).join('')}
-        </div>
-      </div>
-    </div>`, { glow: true }),
-  notes: n([
-    '<b>Open here.</b> “Ejadah is live on BetterPlace. This is what runs today and how much your teams use it.”',
-    'Read two or three numbers on the right, not all six. Fill the blanks from the latest usage report before the meeting.',
-    'Confirm with the delivery team that every row is live in all three companies; change the “Where” column if any company is still on legacy for a module.',
-    'One thing is still in progress: the costing integration. The next slide covers it.',
-  ]),
-}
-
-const pending: SlideDef = {
-  ...plainSlide('evP', 'light', 'What is pending',
-    'What is still pending · legacy switch-off',
-    'The legacy system is still running. <em>Here is what switching it off waits on, and who does what.</em>',
-    `<div class="v4-pend">
-      <div class="v4-chain">
-        ${[
-          ['1', 'Costing integration', 'The last integration still open. Costs need to flow from goBetter before legacy can stop.', 'BetterPlace'],
-          ['2', 'Two months of report checks', 'Your teams check goBetter reports against live data for two full months.', 'Together'],
-          ['3', 'Changes from HR hiring', 'HR is still working out what changes its hiring process needs. Legacy stays on until these are known and built.', 'Ejadah'],
-        ].map(([k, h, p, w], i) => `<div class="c" style="--d:${0.08 + i * 0.08}s"><i>${k}</i><div><h4>${h}</h4><p>${p}</p></div><em>${w}</em></div>`).join('')}
-        <div class="c end" style="--d:.34s"><i>✓</i><div><h4>Legacy switched off</h4><p>Target date: ${blank}</p></div></div>
-      </div>
-      <div class="v4-who">
-        <div class="w" style="--d:.2s"><div class="k">What we will do</div><ul>
-          <li>Finish and test the costing integration by ${blank}.</li>
-          <li>Run the report checks with your team and fix any gap the same week.</li>
-          <li>Scope and build the HR hiring changes once they are shared.</li>
-          <li>Send a weekly status note to ${blank} until switch-off.</li>
-        </ul></div>
-        <div class="w ej" style="--d:.3s"><div class="k">What we need from Ejadah</div><ul>
-          <li>A costing owner to agree the data and sign off the test.</li>
-          <li>One person in HR and one in Finance to sign off each report.</li>
-          <li>The list of HR hiring changes by ${blank}.</li>
-          <li>A switch-off date, once the reports match.</li>
-        </ul></div>
-      </div>
-    </div>`),
-  notes: n([
-    'Say it plainly: “Go-live is done. The legacy system is still on, for three reasons.”',
-    'Fill the dates and the status-note recipient before the meeting.',
-    'Ask for the three names on the right in the room. This is the main thing we need from them today.',
-  ]),
-}
-
-const requests: SlideDef = {
-  ...plainSlide('evR', 'light', 'Your new requests',
-    'Your new development requests',
-    'What you have asked us to build since go-live, <em>and where each one stands.</em>',
-    `<div class="v4-req">
-      <div class="h">Request</div><div class="h">Raised by</div><div class="h">Status</div><div class="h">Target date</div>
-      ${[
-        ['Attendance change requests', '', '', ''],
-        ['Move to UAE hosting', '', '', ''],
-        ['', '', '', ''],
-        ['', '', '', ''],
-        ['', '', '', ''],
-      ].map(([a, b, c, d], i) => `<div class="r"><b style="--d:${0.06 + i * 0.05}s">${a || blank}</b><span style="--d:${0.06 + i * 0.05}s">${b || blank}</span><span style="--d:${0.06 + i * 0.05}s">${c || blank}</span><span style="--d:${0.06 + i * 0.05}s">${d || blank}</span></div>`).join('')}
-    </div>
-    <div class="foot" style="margin-top:12px">Updated ${blank}. Anything not on this list, tell us today and we add it.</div>`),
-  notes: n([
-    'Fill this from the change-request tracker before the meeting: request, who raised it, status, date.',
-    'Go through it line by line. Ask: “Is anything missing?”',
-  ]),
-}
-
 const fit: SlideDef = {
   ...plainSlide('ev2', 'light', 'Where Hire and Skilling fit',
-    'What comes next · Hire and Skilling',
+    'Backup · where Hire and Skilling fit',
     'Hire adds sourcing and screening to approved requests. <em>Skilling adds training results before deployment.</em>',
     `<div>
       <div class="v2-flow">
@@ -409,9 +279,9 @@ const hire = problemSlide({
 
 const demo: SlideDef = {
   ...plainSlide('ev4', 'darker', 'Live demo',
-    'Live demo · two minutes',
+    'Part 2 · live demo · two minutes',
     'One Arkan request and one walk-in candidate, <em>from application to handover.</em>',
-    `<div class="v2-demo">
+    `${css}${css2}<div class="v2-demo">
       <div>
         <div class="go"><div><div class="fb">Demo link</div><div class="u">betterplace.co.in/studio/ejadah</div></div><a href="${PROTO}" target="_blank" rel="noopener">Start the guided demo →</a></div>
         <ol>
@@ -559,53 +429,10 @@ const platform: SlideDef = {
   ]),
 }
 
-const group: SlideDef = {
-  ...plainSlide('ev10', 'light', 'Backup · Across Dubai Holding',
-    'Backup · across Dubai Holding · show if group leadership attends',
-    'Ejadah can be the template <em>for other Dubai Holding companies that want it.</em>',
-    `<div>
-      <div class="ej-waves">
-        <div class="w now" style="--d:.1s"><div class="k">Live</div><h4>Ejadah</h4><div class="co">Idama · Arkan · Shabaka (Onit) · 21,000+</div><ul><li>Staffing to attendance today</li><li>Hire and Skilling next</li><li>The template for others</li></ul></div>
-        <div class="w" style="--d:.2s"><div class="k">Wave 1</div><h4>Hospitality</h4><div class="co">Jumeirah · about 11,000+</div><ul><li>Largest workforce after Ejadah</li><li>Shifts, overtime, attendance</li><li>Same overseas hiring steps</li></ul></div>
-        <div class="w" style="--d:.3s"><div class="k">Wave 2</div><h4>Real estate</h4><div class="co">Nakheel · Meraas · Dubai Properties · about 3,300 to 4,300</div><ul><li>Closest to how Ejadah works</li><li>Requests, deployment, attendance as set up</li></ul></div>
-        <div class="w" style="--d:.4s"><div class="k">Wave 3</div><h4>Destinations and assets</h4><div class="co">Global Village · DPR · TECOM · Dubai Retail · about 2,300 to 5,300</div><ul><li>Seasonal peaks</li><li>Group-level reporting</li></ul></div>
-      </div>
-      <div class="ej-reuse" style="grid-template-columns:repeat(4,1fr)">
-        <span>Company, contract, site, role setup</span><span>Fusion and UNIS connections</span><span>Transfers between companies</span><span>24 standard reports</span>
-        <span>Courses in several languages</span><span>Request-to-shortlist steps</span><span>Training check before deployment</span><span>One no-rehire check*</span>
-      </div>
-      <div class="foot" style="margin-top:8px">Headcounts are our estimates; we firm them up in discovery. *With group approval to share data.</div>
-    </div>`),
-  notes: n([
-    '<b>Backup.</b> If Dubai Holding leadership is in the room, show this straight after the close. Otherwise only if asked.',
-    '“Ejadah is about half the group’s frontline. Jumeirah is the next largest, and its shifts, overtime and overseas hiring look a lot like what you run.”',
-    '“Transfers between companies already work inside Ejadah, so the group step is configuration.”',
-  ]),
-}
-
-const close: SlideDef = {
-  ...plainSlide('ev9', 'darker', 'Next steps',
-    'Next steps',
-    'Finish the switch-off first. <em>Then add Hire and Skilling when you are ready.</em>',
-    `${css3}<div class="v3-close">
-      <div class="v3-steps">
-        ${[['Now', 'Costing integration', `Finished and tested by ${blank}.`], ['Next 2 months', 'Report checks on live data', 'Your HR and Finance sign off each report.'], ['After that', 'Legacy switched off', 'Once reports match and the HR hiring changes are built.'], ['Alongside', 'Your new requests', 'Tracked on the list you just saw, with dates.']].map(([k, b, t], i) => `<div class="s" style="--d:${0.1 + i * 0.07}s"><i>${k}</i><div><b>${b}</b><span>${t}</span></div></div>`).join('')}
-      </div>
-      <div class="v3-dec">
-        <div class="d" style="--d:.2s"><div class="k">What we need from you today</div><h4>A costing owner, report sign-off names in HR and Finance, and a date for the HR hiring changes.</h4></div>
-        <div class="d" style="--d:.3s;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)"><div class="k">Capability 1 · Skilling</div><p>Training in the worker’s language, with results before deployment. We can start with one team when you choose.</p></div>
-        <div class="d" style="--d:.38s;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)"><div class="k">Capability 2 · Hire</div><p>A shortlist against each approved staffing request, from agencies and walk-ins. We can scope it on one upcoming request.</p></div>
-        <p style="margin:2px 2px 0;font-size:.8rem;line-height:1.45;color:rgba(255,255,255,.72)">anuj.saxena@betterplace.co.in</p>
-      </div>
-    </div>`, { glow: true }),
-  notes: n([
-    'Lead with the left side: the switch-off comes first, and we say so before they do.',
-    'Ask for the three names on the yellow box, then stop and write them down.',
-    'Mention Hire and Skilling in one line each. If they want to see more, the backup slides and the demo are behind this one.',
-    'Price, if asked: per active worker per month, proposal once scope is agreed.',
-  ]),
-}
-
-// Presented (4 Dec review): status, pending, requests, then Hire and Skilling in two slides, then next steps.
-// Backup behind the close: the detail on what runs today, then the Hire and Skilling depth, then the group.
-export const ejadahV2Slides: SlideDef[] = [status, pending, requests, fit, demo, close, liveToday, hire, skilling, deploy, platform, group, valueMap, ai]
+// Presented: the leadership review from the 4 Dec meeting (ejadah-review.ts), demo after Hire.
+// Backup behind the close: what runs today in detail, the seven-step fit, Hire and Skilling depth, JLL, value map, AI.
+export const ejadahV2Slides: SlideDef[] = [
+  rvCover, rvStatus, rvChallenges, rvRisks, rvSupport, rvRequests,
+  rvDivider, rvHiringMap, rvProcess, rvHire, demo, rvSkilling, rvGroup, rvClose,
+  liveToday, fit, hire, skilling, deploy, platform, valueMap, ai,
+]
