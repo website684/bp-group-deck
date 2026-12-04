@@ -8155,7 +8155,7 @@ Error generating stack: `+e.message+`
 .rv-cover { position: absolute; inset: 0; display: grid; grid-template-columns: 1.1fr .9fr; }
 .rv-cover .l { position: relative; z-index: 2; padding: 96px 0 0 72px; display: flex; flex-direction: column; }
 .rv-cover .pic { position: relative; background: radial-gradient(120% 90% at 70% 30%, #2142B9 0%, #0C1442 60%, #060E2B 100%); overflow: hidden; }
-.rv-cover .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: rvzoom 14s ease-out both; z-index: 1; }
+.rv-cover .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 70%; animation: rvzoom 14s ease-out both; z-index: 1; }
 .rv-cover .orb { position: absolute; left: 50%; top: 44%; width: 520px; height: 520px; transform: translate(-50%, -50%); }
 .rv-cover .orb .ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.14); animation: telpop .8s var(--ease) both; }
 .rv-cover .orb .r2 { inset: 80px; border-color: rgba(255,196,1,.28); animation-delay: .2s; } .rv-cover .orb .r3 { inset: 160px; border-color: rgba(255,255,255,.2); animation-delay: .35s; background: radial-gradient(circle, rgba(255,196,1,.16), rgba(255,196,1,0) 70%); }
