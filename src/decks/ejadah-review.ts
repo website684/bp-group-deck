@@ -69,19 +69,35 @@ export const rvCss = `<style>
 .rv-tbl .r { display: contents; }
 .rv-tbl .r > * { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 16px; line-height: 1.35; color: #2b3150; animation: telpop .4s var(--ease) both; animation-delay: var(--d); }
 .rv-tbl .r b { font-family: var(--disp); font-size: 17.5px; color: #060E2B; }
-.rv-usage { background: #0C1442; border-radius: 22px; padding: 16px 22px; color: #fff; box-shadow: 0 30px 60px -30px rgba(12,20,66,.55); }
+.rv-usage { background: #0C1442; border-radius: 22px; padding: 24px 26px; color: #fff; box-shadow: 0 30px 60px -30px rgba(12,20,66,.55); }
 .rv-usage .rv-lab { color: rgba(255,255,255,.62); }
 .rv-usage .big { margin: 6px 0 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.14); }
-.rv-usage .big b { display: block; font-family: var(--disp); font-weight: 800; font-size: 38px; line-height: 1; color: #FFC401; }
+.rv-usage .big b { display: block; font-family: var(--disp); font-weight: 800; font-size: 64px; line-height: 1; color: #FFC401; }
 .rv-usage .big small { display: block; margin-top: 4px; font-size: 16px; color: rgba(255,255,255,.82); }
 .rv-att { width: 100%; height: auto; display: block; margin: 2px 0 8px; }
 .rv-att .area { fill: rgba(255,196,1,.12); } .rv-att .ln { fill: none; stroke: #FFC401; stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: rvarc 2s .3s var(--ease) forwards; }
 .rv-att .pk { fill: #FFC401; } .rv-att .pkt { font-family: var(--mono); font-size: 12px; fill: #fff; } .rv-att .ax { font-family: var(--mono); font-size: 11px; fill: rgba(255,255,255,.55); }
 .rv-usage .att3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-bottom: 8px; margin-bottom: 8px; }
 .rv-usage .att3 b { display: block; font-family: var(--disp); font-weight: 800; font-size: 28px; line-height: 1.05; color: #fff; } .rv-usage .att3 small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; color: rgba(255,255,255,.72); }
-.rv-usage .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.rv-usage .g div b { display: block; font-family: var(--disp); font-weight: 800; font-size: 26px; line-height: 1.1; color: #fff; min-height: 28px; }
+.rv-usage .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 14px; }
+.rv-usage .g div b { display: block; font-family: var(--disp); font-weight: 800; font-size: 32px; line-height: 1.1; color: #fff; min-height: 28px; }
 .rv-usage .g div small { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.35; color: rgba(255,255,255,.7); }
+
+.rv-ad { display: grid; grid-template-columns: 1.15fr .85fr; gap: 34px; align-items: start; }
+.rv-bars { width: 100%; height: auto; display: block; }
+.rv-bars .grid { stroke: rgba(255,255,255,.1); } .rv-bars .gl { font-family: var(--mono); font-size: 12px; fill: rgba(255,255,255,.45); }
+.rv-bars g { animation: telpop .6s var(--ease) both; animation-delay: var(--d); }
+.rv-bars .ba { fill: rgba(255,255,255,.22); } .rv-bars .bu { fill: #FFC401; }
+.rv-bars .va { font-family: var(--disp); font-weight: 700; font-size: 15px; fill: rgba(255,255,255,.75); text-anchor: middle; }
+.rv-bars .vu { font-family: var(--disp); font-weight: 800; font-size: 16px; fill: #FFC401; text-anchor: middle; }
+.rv-bars .m { font-family: var(--disp); font-weight: 700; font-size: 17px; fill: #fff; text-anchor: middle; }
+.rv-bars .p { font-family: var(--mono); font-size: 13px; fill: rgba(255,255,255,.6); text-anchor: middle; }
+.rv-leg { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; font-size: 14.5px; color: rgba(255,255,255,.8); }
+.rv-leg i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 8px; vertical-align: -2px; } .rv-leg i.a { background: rgba(255,255,255,.3); } .rv-leg i.u { background: #FFC401; }
+.rv-leg .pc { font-family: var(--mono); font-size: 12px; color: rgba(255,255,255,.55); }
+.rv-day { margin-top: 12px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); border-radius: 16px; padding: 14px 18px; }
+.rv-day .rv-lab { color: rgba(255,255,255,.6); }
+.rv-day p { margin: 2px 0 0; font-size: 15px; color: rgba(255,255,255,.8); } .rv-day p b { color: #fff; }
 
 /* challenges */
 .rv-chain { display: grid; grid-template-columns: repeat(3, 1fr) 1.05fr; gap: 14px; align-items: stretch; }
@@ -225,10 +241,10 @@ export const rvCover: SlideDef = {
       <h1 class="rv-in" style="--d:.1s">Ejadah is running<em>on goBetter now.</em></h1>
       <p class="sub rv-in" style="--d:.25s">Built with your HR, Operations and IT teams, one company, one contract and one site at a time.</p>
       <div class="stats">
-        <div class="rv-in" style="--d:.4s"><b>17,000<em>+</em></b><small>people on<br>goBetter</small></div>
-        <div class="rv-in" style="--d:.5s"><b>15,000<em>+</em></b><small>at work on<br>a weekday</small></div>
-        <div class="rv-in" style="--d:.6s"><b>3</b><small>companies<br>live</small></div>
-        <div class="rv-in" style="--d:.7s"><b>2</b><small>systems connected<br>Fusion · UNIS</small></div>
+        <div class="rv-in" style="--d:.4s"><b>23,277</b><small>people<br>on goBetter</small></div>
+        <div class="rv-in" style="--d:.5s"><b>855</b><small>sites<br>live</small></div>
+        <div class="rv-in" style="--d:.6s"><b>368</b><small>contracts<br>live</small></div>
+        <div class="rv-in" style="--d:.7s"><b>1.2M</b><small>attendance logs<br>every month</small></div>
       </div>
     </div>
     <div class="pic">
@@ -251,13 +267,13 @@ export const rvCover: SlideDef = {
     '<b>Open slowly.</b> “Ejadah is running on goBetter now. That happened because your HR, Operations and IT teams built it with us, company by company.”',
     'Walk the line at the bottom: from your IT team’s first questions in May 2024 to three companies live today. Thank them by name if they are in the room.',
     '“Today is mostly about this project: where it stands, what is still open, and how we are handling it. At the end, two ideas based on your own hiring data.”',
-    'The 17,000+ figure is the live user count (17,000–21,000). Confirm the exact number with Javeed and the go-live month before presenting.',
+    'Figures from the goBetter data, Nov 2026: 23,277 active users onboarded, 855 sites, 368 contracts, about 1.2 million attendance logs synced a month (July–November average). Confirm the go-live month.',
   ]),
 }
 
 export const rvStatus = slide('rv2', 'light', 'Overall status',
   'Part 1 · where we are together · overall status',
-  'Six modules, three companies, every day. <em>What is live, and how much it is used.</em>',
+  'Six modules, 855 sites, every day. <em>What is live, and at what scale.</em>',
   `<div class="rv-st">
     <div class="rv-tbl">
       <div class="h rv-lab">What is live</div><div class="h rv-lab">Where</div><div class="h rv-lab">Status</div>
@@ -273,26 +289,69 @@ export const rvStatus = slide('rv2', 'light', 'Overall status',
       ].map(([f, w, c, s], i) => `<div class="r"><b style="--d:${0.06 + i * 0.05}s">${f}</b><span style="--d:${0.06 + i * 0.05}s">${w}</span><span style="--d:${0.06 + i * 0.05}s"><em class="rv-chip ${c}">${s}</em></span></div>`).join('')}
     </div>
     <div class="rv-usage rv-in" style="--d:.3s">
-      <div class="rv-lab">Usage since go-live</div>
-      <div class="big"><b>17,000–21,000</b><small>people with a goBetter record at Ejadah</small></div>
-      <div class="rv-lab" style="margin-bottom:2px">People at work each day · November 2026</div>
-      ${attChart}
-      <div class="att3">
-        <div><b>15,300</b><small>average on a weekday</small></div>
-        <div><b>15,700</b><small>peak day, 17 Nov</small></div>
-        <div><b>428,000</b><small>attendance days in November</small></div>
-      </div>
+      <div class="rv-lab">Ejadah on goBetter · November 2026</div>
+      <div class="big"><b>23,277</b><small>active users onboarded</small></div>
       <div class="g">
-        ${['Sites live', 'Staffing requests raised', 'Joiners onboarded'].map((l) => `<div><b>${B}</b><small>${l}</small></div>`).join('')}
+        ${[['4', 'entities'], ['368', 'contracts'], ['855', 'sites'], ['17,424', 'people deployed, including 308 outsourced'], ['465', 'waiting to be deployed'], ['20,578', 'people marked attendance in November']].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('')}
       </div>
     </div>
   </div>`,
   [
     '“This is the whole project on one page. Everything in green runs every day.”',
-    'Read the big number, then the chart: “On a normal weekday in November, about 15,300 people were at work on goBetter attendance. 428,000 attendance days in the month.” The dips are weekends.',
-    'Fill the three remaining blanks from Javeed’s usage data before the meeting.',
+    'Read the big number, then sites and contracts: “23,277 people, 855 sites, 368 contracts. Every one of them set up with your teams.”',
+    'All figures are from the goBetter data for November 2026.',
     'Confirm every row is live in all three companies. The costing integration is the one item in progress; the next slide is about it.',
   ])
+
+// Monthly adoption, Jul–Nov 2026 (goBetter data shared 4 Dec): active employees and people marking attendance.
+const MONTHS: [string, number, number, number][] = [
+  ['Jul', 18172, 11753, 1150330], ['Aug', 18544, 18501, 1125782], ['Sep', 19671, 19036, 1142196], ['Oct', 21965, 20877, 1236119], ['Nov', 23090, 20578, 1196642],
+]
+const k = (v: number) => (v / 1000).toFixed(1) + 'K'
+const adoptBars = (() => {
+  const W = 640, H = 300, top = 26, max = 24000, gw = W / MONTHS.length, bw = 46
+  const y = (v: number) => top + (H - top) * (1 - v / max)
+  return `<svg class="rv-bars" viewBox="0 0 ${W} ${H + 56}" role="img" aria-label="Active employees and people marking attendance, July to November 2026">
+    ${[6000, 12000, 18000, 24000].map((g) => `<line x1="0" x2="${W}" y1="${y(g)}" y2="${y(g)}" class="grid"/><text x="0" y="${y(g) - 5}" class="gl">${g / 1000}K</text>`).join('')}
+    ${MONTHS.map(([m, a, u], i) => {
+      const cx = gw * i + gw / 2 + 14
+      return `<g style="--d:${0.15 + i * 0.12}s">
+        <rect class="ba" x="${cx - bw - 3}" y="${y(a)}" width="${bw}" height="${H - y(a)}" rx="6"/>
+        <rect class="bu" x="${cx + 3}" y="${y(u)}" width="${bw}" height="${H - y(u)}" rx="6"/>
+        <text x="${cx - bw / 2 - 3}" y="${y(a) - 8}" class="va">${k(a)}</text>
+        <text x="${cx + bw / 2 + 3}" y="${y(u) - 8}" class="vu">${k(u)}</text>
+        <text x="${cx}" y="${H + 24}" class="m">${m}</text>
+        <text x="${cx}" y="${H + 46}" class="p">${Math.round((u / a) * 100)}%</text>
+      </g>`
+    }).join('')}
+  </svg>`
+})()
+
+export const rvAdoption = slide('rv2b', 'darker', 'Adoption',
+  'Part 1 · where we are together · adoption since go-live',
+  'In July, 11,753 people marked attendance on goBetter. <em>In November, 20,578 did.</em>',
+  `<div class="rv-ad">
+    <div class="rv-in" style="--d:.05s">
+      <div class="rv-leg"><span><i class="a"></i>Active employees</span><span><i class="u"></i>Marking attendance</span><span class="pc">% of active employees marking attendance</span></div>
+      ${adoptBars}
+    </div>
+    <div>
+      <div class="rv-kpi">
+        <div style="--d:.2s"><b>+27<em>%</em></b><small>active employees, July to November (18,172 → 23,090)</small></div>
+        <div style="--d:.3s"><b>5.85<em>M</em></b><small>attendance logs synced since July, about 1.2 million a month</small></div>
+      </div>
+      <div class="rv-day rv-in" style="--d:.4s">
+        <div class="rv-lab">People at work each day · November</div>
+        ${attChart}
+        <p><b>15,300</b> on an average weekday · peak <b>15,700</b> on 17 Nov</p>
+      </div>
+    </div>
+  </div>`,
+  [
+    '“This is the part we are proudest of. In July, 11,753 people marked attendance. By November it was over 20,000, out of 23,000 active employees.”',
+    'July was the first month of go-live. From August, almost everyone active was marking attendance on goBetter.',
+    'If asked about November at 89%: new joiners in onboarding and people on leave are active but do not mark attendance yet. Confirm this reading with Javeed before the meeting.',
+  ], true)
 
 export const rvChallenges = slide('rv3', 'light', 'Open challenges',
   'Part 1 · open challenges · switching off the legacy system',
@@ -514,11 +573,11 @@ export const rvGroup = slide('rv12', 'light', 'Across Dubai Holding',
       <div class="rv-lab">Live today</div>
       <h3>Ejadah</h3>
       <p>Idama · Arkan · Shabaka (Onit). Ejadah deploys staff into other Dubai Holding companies.</p>
-      <div class="n">17,000–21,000</div>
-      <p>people on goBetter</p>
+      <div class="n">23,277</div>
+      <p>people on goBetter, across 855 sites</p>
       <div class="tot">
         <div><b>~17,000–21,000</b><small>more across other group companies</small></div>
-        <div><b>~34,000–41,000</b><small>frontline group-wide, indicative</small></div>
+        <div><b>~40,000–44,000</b><small>frontline group-wide, indicative</small></div>
       </div>
     </div>
     <div class="rv-grid" style="grid-template-columns:1.25fr 1fr .8fr .8fr .95fr">
