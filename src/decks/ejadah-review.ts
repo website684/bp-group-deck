@@ -163,7 +163,7 @@ export const rvCss = `<style>
 
 /* hiring map */
 .rv-map { display: grid; grid-template-columns: 1.35fr .65fr; gap: 28px; align-items: start; }
-.rv-map svg { width: 100%; height: auto; max-height: 470px; display: block; }
+.rv-map svg { width: 100%; height: auto; max-height: 420px; display: block; }
 .rv-map .arc { fill: none; stroke: #FFC401; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: rvarc 1.6s var(--ease) forwards; animation-delay: var(--d); opacity: .9; }
 @keyframes rvarc { to { stroke-dashoffset: 0; } }
 .rv-map .src circle { fill: #fff; } .rv-map .src .halo { fill: rgba(255,196,1,.22); }
@@ -173,7 +173,7 @@ export const rvCss = `<style>
 @keyframes rvping { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
 .rv-map .hub text { font-family: var(--disp); font-size: 20px; font-weight: 800; fill: #FFC401; }
 .rv-kpi { display: grid; gap: 10px; }
-.rv-kpi div { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); border-radius: 16px; padding: 12px 18px; animation: telpop .5s var(--ease) both; animation-delay: var(--d); }
+.rv-kpi div { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); border-radius: 16px; padding: 10px 18px; animation: telpop .5s var(--ease) both; animation-delay: var(--d); }
 .rv-kpi div b { display: block; font-family: var(--disp); font-weight: 800; font-size: 38px; min-height: 38px; line-height: 1; color: #fff; } .rv-kpi div b em { font-style: normal; color: #FFC401; }
 .rv-kpi div small { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,.78); }
 
@@ -464,22 +464,23 @@ export const rvDivider: SlideDef = {
   html: `${rvCss}<div class="glow"></div>
   <div class="tel norail rv"><div class="rv-div">
     <span class="rv-lab rv-in">Part 2 · what your own data says</span>
-    <h2 class="rv-in" style="--d:.15s">About 3,000 people joined Ejadah <em>in the last three months.</em></h2>
-    <p class="rv-in" style="--d:.3s">goBetter records where each of them came from. We looked at that first, then at how hiring works today, and only then at what would help.</p>
+    <h2 class="rv-in" style="--d:.15s">Most of your frontline is recruited abroad, <em>far from the sites they will serve.</em></h2>
+    <p class="rv-in" style="--d:.3s">goBetter records where each worker comes from. We looked at that first, then at how hiring works today, and only then at what would help.</p>
   </div></div>`,
   notes: n([
     '“Now a short second part. Not a product pitch: we looked at your own hiring.”',
-    'About 3,000 hires in three months, roughly 1,000 a month. Confirm with Javeed’s data before presenting.',
+    'The meeting mentioned about 1,000 hires a month; it is not on the slides because the data we have does not confirm it.',
   ]),
 }
 
-// Rough projection over lon 20..127, lat -3..38, on a 760 x 380 canvas.
-const P = (lon: number, lat: number) => [Math.round((lon - 20) * 7.1), Math.round((38 - lat) * 9.2)]
+// Rough projection over lon -5..127, lat -3..38, on a 760 x 380 canvas.
+// Counts: goBetter bulk upload of 2,520 workers, 4 Dec 2026 (nationality totals only; no personal data kept).
+const P = (lon: number, lat: number) => [Math.round((lon + 5) * 5.75), Math.round((38 - lat) * 9.2)]
 const DXB = P(55.3, 25.2)
-const SOURCES: [string, number, number, number, number][] = [
+const SOURCES: [string, number, number, number, number, number][] = [
   // name, lon, lat, label dx, label dy
-  ['India', 77, 20, 14, 6], ['Pakistan', 69, 30, -30, 26], ['Nepal', 84.5, 28.2, 12, -12], ['Bangladesh', 90.4, 23.7, 14, 10],
-  ['Sri Lanka', 80.7, 7.5, 12, 6], ['Philippines', 121, 13, -96, 26], ['Kenya', 37.9, 0.2, 14, 6], ['Uganda', 32.3, 1.4, -24, -22],
+  ['India', 77, 20, 14, 6, 910], ['Nepal', 84.5, 28.2, 12, -12, 623], ['Ghana', -1, 7.9, 14, 6, 286], ['Uganda', 32.3, 1.4, -92, -4, 252],
+  ['Pakistan', 69, 30, -86, -16, 240], ['Bangladesh', 90.4, 23.7, 14, 10, 61], ['Kenya', 37.9, 0.2, 14, 6, 34], ['Philippines', 121, 13, -96, 26, 16],
 ]
 const arc = ([x1, y1]: number[], [x2, y2]: number[]) => {
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - Math.max(40, Math.abs(x1 - x2) * 0.28)
@@ -490,30 +491,30 @@ const dots = (() => {
   for (let x = 6; x < 760; x += 16) for (let y = 6; y < 380; y += 16) s += `<circle cx="${x}" cy="${y}" r="1.3"/>`
   return s
 })()
-const mapSvg = `<svg viewBox="0 0 760 380" role="img" aria-label="Where Ejadah's hires come from">
+const mapSvg = `<svg viewBox="0 0 760 370" role="img" aria-label="Where Ejadah's hires come from">
   <g fill="rgba(255,255,255,.08)">${dots}</g>
   ${SOURCES.map(([, lo, la], i) => `<path class="arc" style="--d:${0.3 + i * 0.12}s" d="${arc(P(lo, la), DXB)}"/>`).join('')}
-  ${SOURCES.map(([nm, lo, la, dx, dy]) => { const [x, y] = P(lo, la); return `<g class="src"><circle class="halo" cx="${x}" cy="${y}" r="11"/><circle cx="${x}" cy="${y}" r="4.5"/><text x="${x + dx}" y="${y + dy}">${nm}</text><text class="v" x="${x + dx}" y="${y + dy + 16}">____ hires</text></g>` }).join('')}
+  ${SOURCES.map(([nm, lo, la, dx, dy, c]) => { const [x, y] = P(lo, la); const r = 4 + Math.sqrt(c) / 2.4; return `<g class="src"><circle class="halo" cx="${x}" cy="${y}" r="${r + 6}"/><circle cx="${x}" cy="${y}" r="${Math.min(r, 9)}"/><text x="${x + dx}" y="${y + dy}">${nm}</text><text class="v" x="${x + dx}" y="${y + dy + 16}">${c.toLocaleString('en-US')} workers</text></g>` }).join('')}
   <g class="hub"><circle class="ring" cx="${DXB[0]}" cy="${DXB[1]}" r="12"/><circle class="core" cx="${DXB[0]}" cy="${DXB[1]}" r="8"/><text x="${DXB[0] - 52}" y="${DXB[1] - 22}">Dubai</text></g>
 </svg>`
 
-export const rvHiringMap = slide('rv8', 'darker', 'Where your hires come from',
-  'Part 2 · your hiring, last three months',
-  'Most of your frontline is hired from abroad. <em>This is where the last 3,000 came from.</em>',
+export const rvHiringMap = slide('rv8', 'darker', 'Where your workforce comes from',
+  'Part 2 · where your workforce comes from',
+  'Your workforce comes from 30 countries. <em>Most recent joiners were recruited abroad.</em>',
   `<div class="rv-map">
     <div class="rv-in" style="--d:.1s">${mapSvg}</div>
     <div class="rv-kpi">
-      <div style="--d:.2s"><b>~1,000</b><small>people hired a month, on average</small></div>
-      <div style="--d:.3s"><b>${B}<em>%</em></b><small>hired from outside the UAE</small></div>
-      <div style="--d:.4s"><b>${B}</b><small>top three trades hired: ${B}</small></div>
-      <div style="--d:.5s"><b>${B}</b><small>agencies used</small></div>
+      <div style="--d:.2s"><b>99.8<em>%</em></b><small>from outside the UAE, across 30 nationalities</small></div>
+      <div style="--d:.3s"><b>83<em>%</em></b><small>of September–November joiners recruited overseas (346 of 419)</small></div>
+      <div style="--d:.4s"><b>Ghana</b><small>the largest source of recent joiners (166), ahead of India (139) and Nepal (93)</small></div>
+      <div style="--d:.5s"><b>48<em>%</em></b><small>are cleaners or security guards</small></div>
     </div>
   </div>
-  <div class="rv-foot" style="margin-top:10px">From source country and citizenship on goBetter records, Sep to Nov 2026. Counts to be filled from the data.</div>`,
+  <div class="rv-foot" style="margin-top:4px">2,520 workers in the goBetter upload of 4 Dec 2026, by nationality; plus Sri Lanka, Nigeria, Egypt and 19 more.</div>`,
   [
-    '“goBetter records where every hire comes from. This is the last three months.”',
-    'Fill each country’s count, the share hired from abroad, top trades and the number of agencies from Javeed’s data. Drop any country with no hires.',
-    'Point at the arcs: most hiring happens thousands of kilometres from the sites the workers will serve.',
+    '“goBetter records where every worker comes from. In this group of 2,520, almost everyone came from outside the UAE.”',
+    'The point for Part 2: recent joiners are mostly recruited abroad (83% of September–November joiners), so interviews, waiting and induction all happen far from the site.',
+    'These figures come from one upload of 2,520 workers, not the whole 23,277. Say “in this group” if asked.',
   ], true)
 
 export const rvProcess = slide('rv9', 'light', 'How hiring works today',

@@ -8285,7 +8285,7 @@ Error generating stack: `+e.message+`
 
 /* hiring map */
 .rv-map { display: grid; grid-template-columns: 1.35fr .65fr; gap: 28px; align-items: start; }
-.rv-map svg { width: 100%; height: auto; max-height: 470px; display: block; }
+.rv-map svg { width: 100%; height: auto; max-height: 420px; display: block; }
 .rv-map .arc { fill: none; stroke: #FFC401; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: rvarc 1.6s var(--ease) forwards; animation-delay: var(--d); opacity: .9; }
 @keyframes rvarc { to { stroke-dashoffset: 0; } }
 .rv-map .src circle { fill: #fff; } .rv-map .src .halo { fill: rgba(255,196,1,.22); }
@@ -8295,7 +8295,7 @@ Error generating stack: `+e.message+`
 @keyframes rvping { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
 .rv-map .hub text { font-family: var(--disp); font-size: 20px; font-weight: 800; fill: #FFC401; }
 .rv-kpi { display: grid; gap: 10px; }
-.rv-kpi div { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); border-radius: 16px; padding: 12px 18px; animation: telpop .5s var(--ease) both; animation-delay: var(--d); }
+.rv-kpi div { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); border-radius: 16px; padding: 10px 18px; animation: telpop .5s var(--ease) both; animation-delay: var(--d); }
 .rv-kpi div b { display: block; font-family: var(--disp); font-weight: 800; font-size: 38px; min-height: 38px; line-height: 1; color: #fff; } .rv-kpi div b em { font-style: normal; color: #FFC401; }
 .rv-kpi div small { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,.78); }
 
@@ -8461,23 +8461,23 @@ Error generating stack: `+e.message+`
   <div class="rv-foot" style="margin-top:14px">Anything missing from this list, tell us today and we add it.</div>`,[`Ethical Hiring is the main request: the overseas part is being built, the direct-hire part waits on requirements.`,`Fill the third row (the request waiting for approval) and the dates from Vishal before the meeting.`]);var Sr={id:`rv7`,theme:`darker`,title:`Part 2`,html:`${dr}<div class="glow"></div>
   <div class="tel norail rv"><div class="rv-div">
     <span class="rv-lab rv-in">Part 2 · what your own data says</span>
-    <h2 class="rv-in" style="--d:.15s">About 3,000 people joined Ejadah <em>in the last three months.</em></h2>
-    <p class="rv-in" style="--d:.3s">goBetter records where each of them came from. We looked at that first, then at how hiring works today, and only then at what would help.</p>
-  </div></div>`,notes:lr([`“Now a short second part. Not a product pitch: we looked at your own hiring.”`,`About 3,000 hires in three months, roughly 1,000 a month. Confirm with Javeed’s data before presenting.`])},Cr=(e,t)=>[Math.round((e-20)*7.1),Math.round((38-t)*9.2)],wr=Cr(55.3,25.2),Tr=[[`India`,77,20,14,6],[`Pakistan`,69,30,-30,26],[`Nepal`,84.5,28.2,12,-12],[`Bangladesh`,90.4,23.7,14,10],[`Sri Lanka`,80.7,7.5,12,6],[`Philippines`,121,13,-96,26],[`Kenya`,37.9,.2,14,6],[`Uganda`,32.3,1.4,-24,-22]],Er=([e,t],[n,r])=>`M${e},${t} Q${(e+n)/2},${(t+r)/2-Math.max(40,Math.abs(e-n)*.28)} ${n},${r}`,Dr=fr(`rv8`,`darker`,`Where your hires come from`,`Part 2 · your hiring, last three months`,`Most of your frontline is hired from abroad. <em>This is where the last 3,000 came from.</em>`,`<div class="rv-map">
-    <div class="rv-in" style="--d:.1s">${`<svg viewBox="0 0 760 380" role="img" aria-label="Where Ejadah's hires come from">
+    <h2 class="rv-in" style="--d:.15s">Most of your frontline is recruited abroad, <em>far from the sites they will serve.</em></h2>
+    <p class="rv-in" style="--d:.3s">goBetter records where each worker comes from. We looked at that first, then at how hiring works today, and only then at what would help.</p>
+  </div></div>`,notes:lr([`“Now a short second part. Not a product pitch: we looked at your own hiring.”`,`The meeting mentioned about 1,000 hires a month; it is not on the slides because the data we have does not confirm it.`])},Cr=(e,t)=>[Math.round((e+5)*5.75),Math.round((38-t)*9.2)],wr=Cr(55.3,25.2),Tr=[[`India`,77,20,14,6,910],[`Nepal`,84.5,28.2,12,-12,623],[`Ghana`,-1,7.9,14,6,286],[`Uganda`,32.3,1.4,-92,-4,252],[`Pakistan`,69,30,-86,-16,240],[`Bangladesh`,90.4,23.7,14,10,61],[`Kenya`,37.9,.2,14,6,34],[`Philippines`,121,13,-96,26,16]],Er=([e,t],[n,r])=>`M${e},${t} Q${(e+n)/2},${(t+r)/2-Math.max(40,Math.abs(e-n)*.28)} ${n},${r}`,Dr=fr(`rv8`,`darker`,`Where your workforce comes from`,`Part 2 · where your workforce comes from`,`Your workforce comes from 30 countries. <em>Most recent joiners were recruited abroad.</em>`,`<div class="rv-map">
+    <div class="rv-in" style="--d:.1s">${`<svg viewBox="0 0 760 370" role="img" aria-label="Where Ejadah's hires come from">
   <g fill="rgba(255,255,255,.08)">${(()=>{let e=``;for(let t=6;t<760;t+=16)for(let n=6;n<380;n+=16)e+=`<circle cx="${t}" cy="${n}" r="1.3"/>`;return e})()}</g>
   ${Tr.map(([,e,t],n)=>`<path class="arc" style="--d:${.3+n*.12}s" d="${Er(Cr(e,t),wr)}"/>`).join(``)}
-  ${Tr.map(([e,t,n,r,i])=>{let[a,o]=Cr(t,n);return`<g class="src"><circle class="halo" cx="${a}" cy="${o}" r="11"/><circle cx="${a}" cy="${o}" r="4.5"/><text x="${a+r}" y="${o+i}">${e}</text><text class="v" x="${a+r}" y="${o+i+16}">____ hires</text></g>`}).join(``)}
+  ${Tr.map(([e,t,n,r,i,a])=>{let[o,s]=Cr(t,n),c=4+Math.sqrt(a)/2.4;return`<g class="src"><circle class="halo" cx="${o}" cy="${s}" r="${c+6}"/><circle cx="${o}" cy="${s}" r="${Math.min(c,9)}"/><text x="${o+r}" y="${s+i}">${e}</text><text class="v" x="${o+r}" y="${s+i+16}">${a.toLocaleString(`en-US`)} workers</text></g>`}).join(``)}
   <g class="hub"><circle class="ring" cx="${wr[0]}" cy="${wr[1]}" r="12"/><circle class="core" cx="${wr[0]}" cy="${wr[1]}" r="8"/><text x="${wr[0]-52}" y="${wr[1]-22}">Dubai</text></g>
 </svg>`}</div>
     <div class="rv-kpi">
-      <div style="--d:.2s"><b>~1,000</b><small>people hired a month, on average</small></div>
-      <div style="--d:.3s"><b>${ur}<em>%</em></b><small>hired from outside the UAE</small></div>
-      <div style="--d:.4s"><b>${ur}</b><small>top three trades hired: ${ur}</small></div>
-      <div style="--d:.5s"><b>${ur}</b><small>agencies used</small></div>
+      <div style="--d:.2s"><b>99.8<em>%</em></b><small>from outside the UAE, across 30 nationalities</small></div>
+      <div style="--d:.3s"><b>83<em>%</em></b><small>of September–November joiners recruited overseas (346 of 419)</small></div>
+      <div style="--d:.4s"><b>Ghana</b><small>the largest source of recent joiners (166), ahead of India (139) and Nepal (93)</small></div>
+      <div style="--d:.5s"><b>48<em>%</em></b><small>are cleaners or security guards</small></div>
     </div>
   </div>
-  <div class="rv-foot" style="margin-top:10px">From source country and citizenship on goBetter records, Sep to Nov 2026. Counts to be filled from the data.</div>`,[`“goBetter records where every hire comes from. This is the last three months.”`,`Fill each country’s count, the share hired from abroad, top trades and the number of agencies from Javeed’s data. Drop any country with no hires.`,`Point at the arcs: most hiring happens thousands of kilometres from the sites the workers will serve.`],!0),Or=fr(`rv9`,`light`,`How hiring works today`,`Part 2 · how hiring works today, and where it can go wrong`,`Hiring from abroad takes weeks between interview and first shift. <em>That is where most of the risk sits.</em>`,`<div>
+  <div class="rv-foot" style="margin-top:4px">2,520 workers in the goBetter upload of 4 Dec 2026, by nationality; plus Sri Lanka, Nigeria, Egypt and 19 more.</div>`,[`“goBetter records where every worker comes from. In this group of 2,520, almost everyone came from outside the UAE.”`,`The point for Part 2: recent joiners are mostly recruited abroad (83% of September–November joiners), so interviews, waiting and induction all happen far from the site.`,`These figures come from one upload of 2,520 workers, not the whole 23,277. Say “in this group” if asked.`],!0),Or=fr(`rv9`,`light`,`How hiring works today`,`Part 2 · how hiring works today, and where it can go wrong`,`Hiring from abroad takes weeks between interview and first shift. <em>That is where most of the risk sits.</em>`,`<div>
     <div class="rv-lab" style="color:var(--muted);margin-bottom:10px">How it works today · as we understand it</div>
     <div class="rv-proc">
       ${[[`Agency sources`,`in the home country`],[`Interview`,`by the agency or by video`],[`Offer`,`conditional`],[`Clearance`,`UAE security`],[`Visa and ticket`,`weeks of waiting`],[`Arrival`,`camp and documents`],[`First shift`,`on site`]].map(([e,t],n)=>`<div style="--d:${.05+n*.05}s">${e}<small>${t}</small></div>`).join(``)}
