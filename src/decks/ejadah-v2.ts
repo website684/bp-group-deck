@@ -232,7 +232,7 @@ const liveToday: SlideDef = {
 
 const fit: SlideDef = {
   ...plainSlide('ev2', 'light', 'Where Hire and Skilling fit',
-    'Backup · where Hire and Skilling fit',
+    'Part 2 · where Hire and Skilling fit',
     'Hire adds sourcing and screening to approved requests. <em>Skilling adds training results before deployment.</em>',
     `<div>
       <div class="v2-flow">
@@ -433,6 +433,6 @@ const platform: SlideDef = {
 // Backup behind the close: what runs today in detail, the seven-step fit, Hire and Skilling depth, JLL, value map, AI.
 export const ejadahV2Slides: SlideDef[] = [
   rvCover, rvStatus, rvAdoption, rvChallenges, rvTrack, rvRequests,
-  rvDivider, rvHiringMap, rvProcess, rvHire, demo, rvSkilling, rvGroup, rvClose,
-  liveToday, fit, hire, skilling, deploy, platform, valueMap, ai,
+  rvDivider, rvHiringMap, rvProcess, fit, rvHire, demo, rvSkilling, rvGroup, rvClose,
+  liveToday, hire, skilling, deploy, platform, valueMap, ai,
 ]
