@@ -33,7 +33,7 @@ export const snCss = `<style>
 .sn-idx .ag { display: grid; grid-template-columns: 70px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: .84rem; line-height: 1.4; color: var(--text); animation: telpop .4s var(--ease) both; animation-delay: var(--d); }
 .sn-idx .ag .t { font-family: var(--mono); font-size: 11px; color: var(--navy); font-weight: 700; }
 .sn-idx .ag b { color: var(--ink); }
-.sn-req { display: grid; grid-template-columns: 40px .95fr 1.9fr 96px 50px; gap: 0; font-size: 11.5px; line-height: 1.3; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.sn-req { display: grid; grid-template-columns: 40px .95fr 1.9fr 96px 56px; gap: 0; font-size: 11.5px; line-height: 1.3; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
 .sn-req > div { padding: 3px 9px; min-height: 24px; border-top: 1px solid var(--border); display: flex; align-items: center; color: var(--text); }
 .sn-req .h { border-top: 0; background: var(--surface); font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .sn-req .c { font-family: var(--mono); font-weight: 700; color: var(--navy); }
@@ -89,6 +89,35 @@ export const snCss = `<style>
 .sn-lv > div { border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; font-size: 11px; color: var(--text); background: #fff; }
 .sn-lv b { display: block; font-size: 12px; color: var(--ink); }
 .sn-lv .on { border: 2px solid var(--yellow); }
+.sn-app .scr { background: #f5f6fa; }
+.sn-app .hd { background: #181F1F; color: #fff; padding: 30px 14px 10px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.sn-app .hd small { font-size: 10.5px; font-weight: 500; opacity: .75; display: block; }
+.sn-app .hd .pill { font-family: var(--mono); font-size: 10px; background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 3px 8px; }
+.sn-app .bd { padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.sn-app .map { height: 118px; border-radius: 14px; position: relative; overflow: hidden; background: linear-gradient(0deg, rgba(255,255,255,.4), rgba(255,255,255,.4)), repeating-linear-gradient(28deg, #dfe6ee 0 2px, transparent 2px 34px), repeating-linear-gradient(-62deg, #dfe6ee 0 3px, transparent 3px 46px), #eef2f6; }
+.sn-app .map .fence { position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; border: 2px dashed #1a8f52; background: rgba(61,190,123,.12); }
+.sn-app .map .pin { position: absolute; left: 56%; top: 44%; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #F70F79; box-shadow: 0 0 0 6px rgba(247,15,121,.25); animation: telpulse 1.6s ease-in-out infinite; }
+.sn-app .map .lb { position: absolute; left: 8px; bottom: 8px; font-family: var(--mono); font-size: 10px; background: #fff; border-radius: 6px; padding: 3px 6px; color: #1a8f52; font-weight: 700; }
+.sn-app .card { background: #fff; border-radius: 12px; padding: 9px 10px; font-size: 11px; line-height: 1.38; color: #333; box-shadow: 0 1px 2px rgba(0,0,0,.06); animation: telpop .4s var(--ease) both; animation-delay: var(--d, 0s); }
+.sn-app .card b { color: #111; font-size: 11.5px; }
+.sn-app .ok { color: #1a8f52; font-weight: 700; }
+.sn-app .warn { color: #b45309; font-weight: 700; }
+.sn-app .btn { text-align: center; background: #F70F79; color: #fff; font-weight: 700; font-size: 12.5px; border-radius: 12px; padding: 10px 0; margin-top: auto; }
+.sn-app .btn.sec { background: #fff; color: #181F1F; border: 1px solid #ddd; }
+.sn-app .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.sn-app .tiles div { background: #fff; border-radius: 9px; padding: 6px 4px; text-align: center; font-size: 9.5px; color: #666; }
+.sn-app .tiles b { display: block; font-family: var(--disp); font-size: 16px; color: #181F1F; }
+.sn-app .day { display: grid; grid-template-columns: 1fr auto; gap: 2px 6px; background: #fff; border-radius: 10px; padding: 7px 9px; font-size: 10.5px; color: #555; }
+.sn-app .day b { font-size: 11px; color: #111; }
+.sn-app .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.sn-app .chips span { font-size: 10.5px; border: 1px solid #ddd; background: #fff; border-radius: 999px; padding: 4px 8px; color: #333; }
+.sn-app .chips span.on { border-color: #F70F79; background: #fff0f7; color: #c0085c; font-weight: 700; }
+.sn-app .tl { display: flex; flex-direction: column; gap: 6px; font-size: 10.5px; color: #444; }
+.sn-app .tl div { display: flex; gap: 7px; align-items: center; }
+.sn-app .tl i { width: 9px; height: 9px; border-radius: 50%; background: #3dbe7b; flex: none; }
+.sn-app .tl i.p { background: #d6d6d6; }
+.sn-stat { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 12px; }
+.sn-stat .tm-rows { gap: 5px; }
 </style>`
 
 /* ---------------- mocks (fictional Mumbai demo set-up · illustrative) ---------------- */
@@ -370,20 +399,98 @@ const makerMock = `
   </div>
 </div>`
 
+
+const appHd = (t: string, sub: string, pill = '') => `<div class="hd"><div>${t}<small>${sub}</small></div>${pill ? `<span class="pill">${pill}</span>` : ''}</div>`
+const mobilePhones = `
+<div class="wa-row">
+  <div class="wa sn-app" style="--d:.1s">
+    <div class="scr">
+      ${appHd('Check in', 'Rekha S. · Powai hub · 8:00–16:00', '8 Dec')}
+      <div class="bd">
+        <div class="map"><span class="fence"></span><span class="pin"></span><span class="lb">Inside Powai hub geofence</span></div>
+        <div class="card" style="--d:.5s"><b>Location verified</b><br/>38 m from the hub centre · accuracy 9 m · stamped on the record</div>
+        <div class="card" style="--d:.8s"><b>Face check</b><br/><span class="ok">Matched · live photo</span></div>
+        <div class="btn">Check in · 7:58 AM</div>
+      </div>
+    </div>
+    <div class="wa-cap">1 · Geo-tagged check-in</div>
+  </div>
+  <div class="wa sn-app" style="--d:.3s">
+    <div class="scr">
+      ${appHd('My attendance', 'December · Powai hub', '6 of 7')}
+      <div class="bd">
+        <div class="tiles"><div><b>6</b>Present</div><div><b>1</b>Week off</div><div><b>0</b>Late</div><div><b>1</b>Leave</div></div>
+        <div class="day" style="--d:.4s"><b>Tue 8 Dec</b><span class="ok">On shift</span><span>In 7:58 AM · Powai hub</span><span>—</span></div>
+        <div class="day"><b>Mon 7 Dec</b><span>8h 06m</span><span>7:56 AM – 4:02 PM</span><span class="ok">Present</span></div>
+        <div class="day"><b>Sat 5 Dec</b><span>—</span><span>Casual leave · approved</span><span>Leave</span></div>
+        <div class="day"><b>Thu 3 Dec</b><span>—</span><span>Check-out missing</span><span class="warn">Fix</span></div>
+        <div class="card" style="--d:.9s">Regularise 3 Dec with a reason. <b>3 of 4</b> corrections left this month; your team lead approves.</div>
+      </div>
+    </div>
+    <div class="wa-cap">2 · Her month</div>
+  </div>
+  <div class="wa sn-app" style="--d:.5s">
+    <div class="scr">
+      ${appHd('Apply leave', 'Balances as of today')}
+      <div class="bd">
+        <div class="chips"><span class="on">Casual · 4 left</span><span>Sick · 5 left</span><span>Earned · 9 left</span></div>
+        <div class="card"><b>Thu 17 Dec</b> · 1 day<br/>Reason: child’s school event</div>
+        <div class="card" style="--d:.5s"><b>Status</b>
+          <div class="tl" style="margin-top:6px"><div><i></i>Applied · 8 Dec, 9:12 AM</div><div><i></i>Approved by team lead · 9:40 AM</div><div><i></i>Roster updated · hub covered</div><div><i class="p"></i>Balance after: Casual 3</div></div>
+        </div>
+        <div class="btn sec">Leave history</div>
+      </div>
+    </div>
+    <div class="wa-cap">3 · Leave on the phone</div>
+  </div>
+</div>`
+
+const statMock = `
+<div class="sn-stat">
+  <div class="tm">
+    ${bar('Labour-law set-up · per state', 'Live')}
+    <div class="tm-body"><div class="tm-rows">
+      ${row('Minimum wage by state, zone and skill', 'Maharashtra, Karnataka, Telangana, Delhi, Haryana, UP · payroll will not compute below the floor', 'Set', 'g')}
+      ${row('Working hours and overtime', 'Full and half-day thresholds, grace minutes, weekly off, overtime at twice the rate with consent', 'Set', 'g')}
+      ${row('Holidays and leave by state', 'National, festival and state holidays per city; leave policy as your rules and state law require', 'Set', 'g')}
+      ${row('Professional tax and LWF', 'State slabs and deduction months applied by work location', 'Set', 'g')}
+      ${row('Wage definition under the Labour Codes', 'Allowances above half of pay added back to wages for PF, as your advisors confirm', 'Configured', 'b')}
+    </div></div>
+  </div>
+  <div class="tm">
+    ${bar('EPF · November · Mumbai', 'Live')}
+    <div class="tm-body"><div class="tm-rows">
+      ${row('UAN on every record', 'Captured and checked at joining · new members flagged for registration', '1,164 UANs', 'g')}
+      ${row('Contributions computed', '12% employee and 12% employer on PF wages, with the ₹15,000 wage ceiling as you choose', 'Computed', 'g')}
+      ${row('ECR file for the EPFO portal', 'Generated from the pay run · uploaded by your payroll team', 'Ready', 'g')}
+      ${row('Challan paid, matched back', 'Payment details recorded against the run · gaps listed', 'Due 15 Dec', 'y', 'warn')}
+    </div></div>
+  </div>
+  <div class="tm">
+    ${bar('ESI · November · Mumbai', 'Live')}
+    <div class="tm-body"><div class="tm-rows">
+      ${row('Who is covered', 'Gross wages up to ₹21,000 a month · coverage held for the contribution period, Oct–Mar', '1,032 covered', 'g')}
+      ${row('Contributions computed', '0.75% employee and 3.25% employer, from the same pay run', 'Computed', 'g')}
+      ${row('IP numbers and new joiners', 'Registered within the joining flow · 14 November joiners pending', '14 pending', 'y', 'warn')}
+      ${row('Monthly contribution file', 'Generated for the ESIC portal · registers and wage slips from the same data', 'Ready', 'g')}
+    </div></div>
+  </div>
+</div>`
+
 /* ---------------- slides ---------------- */
 
-const SLIDE = { req: 5, onb: 6, att: 7, pay: 8, inc: 9, abs: 10, pip: 11, lv: 12, ntc: 13, ast: 14, ven: 15, wage: 16, dash: 17, mc: 18, demo: 19, int: 20, impl: 21, com: 22, sup: 23 }
+const SLIDE = { req: 5, onb: 6, att: 7, mob: 8, pay: 9, stat: 10, inc: 11, abs: 12, pip: 13, lv: 14, ntc: 15, ast: 16, ven: 17, wage: 18, dash: 19, mc: 20, demo: 21, int: 22, impl: 23, com: 24, sup: 25 }
 
-type Req = { c: string; name: string; how: string; st: 'Live' | 'Configured'; s: number }
+type Req = { c: string; name: string; how: string; st: 'Live' | 'Configured'; s: number | string }
 const REQS: { g: string; items: Req[] }[] = [
   { g: '1 · Core HRMS modules', items: [
     { c: '1.1', name: 'Employee onboarding, with Aadhaar, PAN and bank verification', how: 'Joining on WhatsApp or app; Aadhaar OTP via a licensed partner, PAN check, ₹1 bank check', st: 'Live', s: SLIDE.onb },
-    { c: '1.2', name: 'Attendance tracking', how: 'Shift hours from your expert app or face and geo login; rosters, live count by hub', st: 'Live', s: SLIDE.att },
-    { c: '1.3', name: 'Payroll management', how: 'From attendance: guaranteed pay, incentives, statutory deductions, payslips, F&amp;F', st: 'Live', s: SLIDE.pay },
+    { c: '1.2', name: 'Attendance tracking', how: 'Geo-tagged check-in with face on the phone, or hours from your app; live count by hub', st: 'Live', s: `${SLIDE.att}–${SLIDE.mob}` },
+    { c: '1.3', name: 'Payroll management', how: 'From attendance: guaranteed pay, incentives, EPF, ESI, PT, LWF, payslips, F&amp;F', st: 'Live', s: `${SLIDE.pay}–${SLIDE.stat}` },
     { c: '1.4', name: 'Mid-month incentive tracking', how: 'Your rules on our engine; earnings so far on her phone; closed cycle feeds payroll', st: 'Configured', s: SLIDE.inc },
     { c: '1.5', name: 'Absconding and termination', how: 'Termination with approvals is live; your absconding steps are set up as rules', st: 'Configured', s: SLIDE.abs },
     { c: '1.6', name: 'Performance improvement plans', how: 'Goals, weekly check-ins and a dated outcome, on the performance module', st: 'Configured', s: SLIDE.pip },
-    { c: '1.7', name: 'Leave tracker', how: 'Policies, balances, holidays, weekly offs, approvals on the phone', st: 'Live', s: SLIDE.lv },
+    { c: '1.7', name: 'Leave tracker', how: 'Apply and approve on the phone; balances, holidays by state, weekly offs', st: 'Live', s: `${SLIDE.mob},${SLIDE.lv}` },
     { c: '1.8', name: 'Notice period tracking', how: 'Resignation, notice days, last working day, shortfall into F&amp;F', st: 'Live', s: SLIDE.ntc },
     { c: '1.9', name: 'IT asset tracking', how: 'Items issued against the employee record; returns in exit clearance', st: 'Configured', s: SLIDE.ast },
   ] },
@@ -457,7 +564,7 @@ export const snabbitSlides: SlideDef[] = [
       </div>`),
     notes: n([
       'This is the question index. Say: “If you’re scoring us, each of your six questions has a slide number on the left.”',
-      'Confirm timing with them: if they have less than an hour, skip slides 13 and 14 and go to the demo sooner.',
+      `Confirm timing with them: if they have less than an hour, skip slides ${SLIDE.pip} and ${SLIDE.ast} and go to the demo sooner.`,
       'Invite interruptions at any requirement.',
     ]),
   },
@@ -515,7 +622,7 @@ export const snabbitSlides: SlideDef[] = [
       'All 13 requirements are covered. <em>8 run today as they are; 5 we configure for Snabbit.</em>',
       `<div>
         ${reqTable}
-        <div class="foot" style="margin-top:8px"><b>Live</b>: in the product today, switched on for you. <b>Configured</b>: built from live modules during implementation (your rules, letters, approval levels, data from your app), included in the plan, no custom code.</div>
+        <div class="foot" style="margin-top:8px"><b>Live</b>: in the product today, switched on for you. <b>Configured</b>: built from live modules during implementation (your rules, letters, approval levels, data from your app), included in the plan, no custom product code.</div>
       </div>`),
     notes: n([
       'This answers questions 1 and 2 together. Read the five “Configured” rows aloud yourself.',
@@ -568,6 +675,29 @@ export const snabbitSlides: SlideDef[] = [
     ]),
   },
 
+
+  {
+    ...problemSlide({
+      id: 'sn7m', theme: 'dark', title: '1.2 Attendance and leave on the phone', rail, step: 1, demo: 'Live · expert app',
+      kick: 'Requirement 1.2 and 1.7 · on the expert’s phone',
+      h2: 'She checks in at the hub with location and face, <em>and applies for leave from the same app.</em>',
+      qLabel: Q, quote: 'Attendance is marked on paper or a register at the hub. Leave is asked for on a call, and nobody can show where or when a shift began.',
+      changes: [
+        { ic: icons.map, b: 'Geo-tagged check-in.', t: 'Check-in works only inside the hub’s geofence. Location, time and a live face photo are stamped on the record.' },
+        { ic: icons.clock, b: 'Her own month.', t: 'Days present, week offs, leave and late marks on her phone. A missed check-out is fixed with a reason, within your monthly limit.' },
+        { ic: icons.check, b: 'Leave in two taps.', t: 'She sees her balances, applies, and gets the team lead’s answer on the phone. The roster updates itself.' },
+      ],
+      proof: { n: '50M', p: 'attendance check-ins a month run on BetterPlace across 5,000 sites.' },
+      vis: mobilePhones, wide: true,
+      foot: 'Geo-fenced face check-in, attendance history, regularisation and mobile leave are live in the goBetter app, which can carry your brand. Screens drawn to match the app; names illustrative.',
+    }),
+    notes: n([
+      'Let the phones animate. “Rekha checks in at 7:58 inside the Powai geofence, with a live face check. Her month is on her phone, and leave is two taps.”',
+      '<b>Switch to the app</b> if the demo phone is ready: check in, then apply a leave.',
+      'If they keep their own expert app for shift hours: the same rules apply to hours we read from it; the goBetter app is then used for leave, payslips and letters.',
+    ]),
+  },
+
   {
     ...problemSlide({
       id: 'sn8', theme: 'darker', title: '1.3 Payroll', rail, step: 1, demo: 'Live · pay run',
@@ -586,8 +716,25 @@ export const snabbitSlides: SlideDef[] = [
     notes: n([
       'Key line: “Payroll is only as good as attendance. Here they are one record.”',
       'Point at the hold row: unverified bank accounts never reach the bank file.',
-      'Maker–checker has its own slide (18); mention it and move on.',
+      `Maker–checker has its own slide (${SLIDE.mc}); statutory detail is on the next slide.`,
       'Honest limit if asked: we measure hours, but we do not run true hourly-rate payroll. Fixed monthly pay plus incentives fits well.',
+    ]),
+  },
+
+
+  {
+    ...plainSlide('sn8s', 'light', '1.3 Statutory compliance',
+      'Requirement 1.3 · statutory compliance in payroll · EPF, ESI, PT, LWF and the labour laws',
+      'Set the labour-law rules once for each state. <em>EPF and ESI are worked out in every pay run.</em>',
+      `<div>
+        ${statMock}
+        <div class="foot" style="margin-top:10px">EPF, ESI, PT and LWF computation, minimum-wage checks, statutory registers and wage slips are live. Return files follow the EPFO and ESIC portal formats; filing stays with your payroll team. Rule interpretation stays with you and your advisors. Sample data, not Snabbit figures.</div>
+      </div>`, { demo: 'Live · statutory set-up' }),
+    notes: n([
+      'Walk left to right: rules set once per state, then EPF, then ESI.',
+      'EPF: 12% + 12% on PF wages, ₹15,000 ceiling unless they contribute on full wages. ESI: gross up to ₹21,000, 0.75% + 3.25%, coverage held for the six-month contribution period.',
+      'Under the Labour Codes, PF and ESI sit under the Code on Social Security. If asked about the 50% wage definition: we apply it as their advisors confirm; it is a setting.',
+      'If they ask whether we file returns: we generate the files; their payroll team uploads and pays. Confirm before promising direct filing.',
     ]),
   },
 
@@ -800,7 +947,7 @@ export const snabbitSlides: SlideDef[] = [
     }),
     notes: n([
       'Point at the “sent back once” row: the checker caught 4 missing joining bonuses. That is maker–checker working.',
-      'If asked: the same approval pattern applies to incentive cycles (slide 9).',
+      `If asked: the same approval pattern applies to incentive cycles (slide ${SLIDE.inc}).`,
     ]),
   },
 
