@@ -29,6 +29,7 @@ import { hyundaiSlides, hyundaiBriefSlides } from './hyundai'
 import { bpclAiSlides } from './bpcl-ai'
 import { skhSlides } from './skh'
 import { itcHotelsSlides } from './itc-hotels'
+import { snabbitSlides } from './snabbit'
 import { ejadahSlides } from './ejadah'
 import { ejadahV2Slides } from './ejadah-v2'
 import { syrmaSlides } from './syrma'
@@ -52,6 +53,11 @@ export const decks: DeckDef[] = [
     id: 'ejadah', title: 'Ejadah · Hire and Skilling on goBetter', group: 'story',
     tagline: 'Cross-sell for Ejadah (Dubai Holding), live on goBetter for contracts to attendance: Hire before selection (agencies, walk-ins, scorecards), India pre-departure checks, Skilling as the focus (their 2024 brief met, mandatory by trade, no training no deployment, SOPs in their languages), AI, group waves. Presenter cues on N. Link-only.',
     slides: ejadahSlides,
+  },
+  {
+    id: 'snabbit', title: 'Snabbit · goBetter HRMS', group: 'story',
+    tagline: 'HRMS demo for Snabbit (8 Dec 2026): their 13 requirements in their numbering (onboarding with Aadhaar/PAN/bank, attendance, payroll, mid-month incentives, absconding, PIP, leave, notice, assets, partner documents, wage-change alerts, dashboards, maker-checker), then integrations, plan, commercials shape and support. Presenter cues on N. Link-only.',
+    slides: snabbitSlides,
   },
   {
     id: 'itc-hotels', title: 'ITC Hotels · goBetter for one property', group: 'story',
