@@ -56,7 +56,7 @@ export const decks: DeckDef[] = [
   },
   {
     id: 'snabbit', title: 'Snabbit · goBetter HRMS', group: 'story',
-    tagline: 'HRMS demo for Snabbit (8 Dec 2026): their 13 requirements in their numbering (onboarding with Aadhaar/PAN/bank, attendance, payroll, mid-month incentives, absconding, PIP, leave, notice, assets, partner documents, wage-change alerts, dashboards, maker-checker), then integrations, plan, commercials shape and support. Presenter cues on N. Link-only.',
+    tagline: 'HRMS demo for Snabbit (8 Dec 2026): their 13 requirements in their numbering (onboarding with ID/PAN/bank, attendance, payroll, mid-month incentives, absconding, PIP, leave, notice, assets, partner documents, wage-change alerts, dashboards, maker-checker), then integrations, plan, commercials shape and support. Presenter cues on N. Link-only.',
     slides: snabbitSlides,
   },
   {

@@ -132,12 +132,12 @@ const onboardPhones = `
       <div class="chat">
         <div class="cycpane">
           <div class="m">Hi Rekha, welcome to Snabbit. Your training at the Andheri centre is done. Let’s finish your joining.<div class="btns"><span>Start</span></div></div>
-          <div class="m">Do you agree to share your Aadhaar, PAN and bank details for verification?<div class="btns"><span>Yes, I agree</span></div></div>
+          <div class="m">Do you agree to share your ID, PAN and bank details for verification?<div class="btns"><span>Yes, I agree</span></div></div>
           <div class="m me">Yes, I agree</div>
         </div>
         <div class="cycpane">
           <div class="m">नमस्ते रेखा, Snabbit में आपका स्वागत है। आपकी ट्रेनिंग पूरी हो गई है। चलिए जॉइनिंग पूरी करें।<div class="btns"><span>शुरू करें</span></div></div>
-          <div class="m">क्या आप आधार, पैन और बैंक जानकारी जाँच के लिए साझा करने की सहमति देती हैं?<div class="btns"><span>हाँ, मैं सहमत हूँ</span></div></div>
+          <div class="m">क्या आप पहचान पत्र, पैन और बैंक जानकारी जाँच के लिए साझा करने की सहमति देती हैं?<div class="btns"><span>हाँ, मैं सहमत हूँ</span></div></div>
           <div class="m me">हाँ, मैं सहमत हूँ</div>
         </div>
       </div>
@@ -148,14 +148,14 @@ const onboardPhones = `
     <div class="scr">
       <div class="top"><i>S</i><div>Joining assistant<small>Snabbit joining · verified</small></div></div>
       <div class="chat">
-        <div class="m" style="--d:.5s">Enter the OTP sent to the mobile linked to your Aadhaar.</div>
-        <div class="m sys" style="--d:.8s">Aadhaar authenticated · name, date of birth and photo received</div>
+        <div class="m" style="--d:.5s">Please upload a photo ID and take a selfie.</div>
+        <div class="m sys" style="--d:.8s">ID checked · selfie matches the photo</div>
         <div class="m me" style="--d:1.1s"><div class="img">PAN · XXXXX 4821 K</div></div>
-        <div class="m sys" style="--d:1.4s">PAN valid · name matches Aadhaar</div>
+        <div class="m sys" style="--d:1.4s">PAN valid · name matches your ID</div>
         <div class="m sys" style="--d:1.8s">Bank account verified · ₹1 deposit · name match 96%</div>
       </div>
     </div>
-    <div class="wa-cap">2 · Aadhaar, PAN, bank verified</div>
+    <div class="wa-cap">2 · ID, PAN, bank verified</div>
   </div>
   <div class="wa" style="--d:.5s">
     <div class="scr">
@@ -254,7 +254,7 @@ const SLIDE = { req: 5, home: 6, onb: 7, att: 8, mob: 9, pay: 10, stat: 11, real
 type Req = { c: string; name: string; how: string; st: 'Live' | 'Configured' | 'We build'; s: number | string }
 const REQS: { g: string; items: Req[] }[] = [
   { g: '1 · Core HRMS modules', items: [
-    { c: '1.1', name: 'Employee onboarding, with Aadhaar, PAN and bank verification', how: 'Joining on WhatsApp or app; Aadhaar OTP via a licensed partner, PAN check, ₹1 bank check', st: 'Live', s: SLIDE.onb },
+    { c: '1.1', name: 'Employee onboarding, with identity, PAN and bank verification', how: 'Joining on WhatsApp or app; photo ID with a live selfie, PAN check, ₹1 bank check', st: 'Live', s: SLIDE.onb },
     { c: '1.2', name: 'Attendance tracking', how: 'Geo-tagged check-in with face on the phone, or hours from your app; live count by hub', st: 'Live', s: `${SLIDE.att}–${SLIDE.mob}` },
     { c: '1.3', name: 'Payroll management', how: 'From attendance: guaranteed pay, incentives, EPF, ESI, PT, LWF, payslips, F&amp;F', st: 'Live', s: `${SLIDE.pay}–${SLIDE.stat}` },
     { c: '1.4', name: 'Mid-month incentive tracking', how: 'Your rules on our engine; earnings so far on her phone; closed cycle feeds payroll', st: 'Configured', s: SLIDE.inc },
@@ -296,7 +296,7 @@ export const snabbitSlides: SlideDef[] = [
       <div class="tel-coverwrap">
         <div class="tel-covertext">
           <span class="kick">BetterPlace × Snabbit · HRMS demonstration · 8 December 2026</span>
-          <h1>Every Snabbit expert, from Aadhaar check to relieving letter, <em>on one record.</em></h1>
+          <h1>Every Snabbit expert, from joining day to relieving letter, <em>on one record.</em></h1>
           <p>Onboarding, attendance, leave, payroll with maker–checker, mid-month incentives, PIPs, notice periods, absconding, assets, staffing-partner documents and wage-change alerts. One system for HR, ops and finance, inside the expert app she already uses, or ours.</p>
           <div class="tel-nums" style="margin-top:24px">
             <div><div class="n">13</div><div class="l">Of your requirements, each shown in the product</div></div>
@@ -362,7 +362,7 @@ export const snabbitSlides: SlideDef[] = [
         <div class="tel-time">
           <div class="ev" style="--d:.2s"><b>Zepto</b><span>Quick commerce. 15,000 frontline workers across 967 sites in 22 cities, geo attendance with spoof detection and a live dashboard. 40% cost saving, client-reported.</span></div>
           <div class="ev" style="--d:.3s"><b>Reliance</b><span>500,000+ workers a month across 3,000+ staffing vendors on one record: onboarding, attendance, payroll and vendor PF and ESI checks.</span></div>
-          <div class="ev" style="--d:.4s"><b>Verification</b><span>20M+ candidates verified. Aadhaar, PAN and bank checks run inside the same record.</span></div>
+          <div class="ev" style="--d:.4s"><b>Verification</b><span>20M+ candidates verified. Identity, PAN and bank checks run inside the same record.</span></div>
           <div class="ev" style="--d:.5s"><b>2026</b><span>AI agents for joining, reminders and employee questions, inside the same platform.</span></div>
         </div>
       </div>
@@ -425,21 +425,21 @@ export const snabbitSlides: SlideDef[] = [
     ...problemSlide({
       id: 'sn6', theme: 'dark', title: '1.1 Onboarding', rail, step: 1, demo: 'Live · joining on WhatsApp',
       kick: 'Requirement 1.1 · employee onboarding',
-      h2: 'Aadhaar, PAN and bank verified on her phone, <em>before her first shift at the hub.</em>',
+      h2: 'ID, PAN and bank verified on her phone, <em>before her first shift at the hub.</em>',
       qLabel: Q, quote: 'Joining at volume runs on photocopies and spreadsheets. A wrong bank account shows up only when salary bounces.',
       changes: [
-        { ic: icons.shield, b: 'Aadhaar authentication.', t: 'OTP-based eKYC through a UIDAI-licensed partner. Name, date of birth and photo come from the source; the number is masked on screen.' },
+        { ic: icons.shield, b: 'Identity check.', t: 'A photo ID and a live selfie, matched to each other. Document numbers are masked on screen.' },
         { ic: icons.card, b: 'PAN and bank checked.', t: 'PAN validated and name-matched; bank account verified with a ₹1 deposit and a name-match score before payroll uses it.' },
         { ic: icons.doc, b: 'Letter, cover, employee ID.', t: 'Appointment letter signed on the phone, medical cover enrolment triggered, ID issued. In Hindi, English and other languages.' },
       ],
       proof: { n: '20M+', p: 'candidates verified on BetterPlace, with identity checks returning in minutes.' },
       vis: onboardPhones, wide: true,
-      foot: 'WhatsApp and app onboarding, Aadhaar authentication through a licensed partner, PAN and bank verification are live. Letter templates are set up with you. Names illustrative.',
+      foot: 'WhatsApp and app onboarding, identity check with a live selfie, PAN and bank verification are live. Letter templates are set up with you. Names illustrative.',
     }),
     notes: n([
-      'Let the phones animate first. Then: “Rekha consents in Hindi, authenticates Aadhaar with an OTP, PAN and bank are checked, she signs her letter. HR touches nothing unless something fails.”',
+      'Let the phones animate first. Then: “Rekha consents in Hindi, uploads her ID with a selfie, PAN and bank are checked, she signs her letter. HR touches nothing unless something fails.”',
       '<b>Switch to the product:</b> show the joining flow and the employee record with the verified badges.',
-      'If asked “do you store Aadhaar?”: the number is masked and encrypted; we use a licensed partner for authentication.',
+      'If asked about ID documents: numbers are masked on screen and encrypted at rest.',
     ]),
   },
 
@@ -770,7 +770,7 @@ export const snabbitSlides: SlideDef[] = [
         </div>
         <ol class="sn-steps" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
           ${[
-            ['Join', 'Rekha joins on her phone: Aadhaar OTP, PAN, bank, signed letter (1.1).'],
+            ['Join', 'Rekha joins on her phone: ID and selfie, PAN, bank, signed letter (1.1).'],
             ['Attend and leave', 'Her shift hours at Powai, a missed login fixed, a leave request approved (1.2, 1.7).'],
             ['Incentive', 'Her earnings so far this cycle and the next slab (1.4).'],
             ['Payroll', 'The November run: maker submits, checker sends back, approver releases (1.3, 4.2).'],
@@ -801,7 +801,7 @@ export const snabbitSlides: SlideDef[] = [
               <div>Head-office staff, if you keep Darwinbox</div><div><b>Darwinbox</b></div><div>goBetter for a single headcount view</div><div>Existing connector</div>
               <div>Salary and incentive payouts</div><div><b>goBetter</b></div><div>Your bank</div><div>Bank file or host-to-host</div>
               <div>Payroll cost and partner invoices</div><div><b>Your accounts system</b></div><div>Receives journal entries from goBetter</div><div>File or API, monthly</div>
-              <div>Aadhaar, PAN, bank checks</div><div><b>Licensed partners</b></div><div>goBetter verification</div><div>Built in</div>
+              <div>Identity, PAN, bank checks</div><div><b>Licensed partners</b></div><div>goBetter verification</div><div>Built in</div>
               <div>Sign-in for staff</div><div><b>Your identity provider</b></div><div>goBetter web and app</div><div>SAML SSO</div>
             </div>
           </div>
