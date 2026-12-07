@@ -1,6 +1,6 @@
 import type { SlideDef } from '../lib/types'
 import { icons } from './html'
-import { makeRail, bar, row, problemSlide, plainSlide, coverRing } from './story-kit'
+import { makeRail, bar, row, shot, problemSlide, plainSlide, coverRing } from './story-kit'
 
 // SNABBIT · HRMS product demonstration at Snabbit's office, Tue 8 Dec 2026, 3:00 PM.
 // Built from "Snabbit HRMS Requirements" (13 requirements in four groups) and the invitation's
@@ -170,237 +170,6 @@ const onboardPhones = `
   </div>
 </div>`
 
-const attendMock = `
-<div class="tm">
-  ${bar('goBetter Attend · Mumbai · Powai cluster · Tue 8 Dec, 10:30', 'Live')}
-  <div class="tm-body">
-    <div class="tm-kpis" style="margin-top:0;grid-template-columns:repeat(4,1fr)">
-      <div><div class="n">412</div><div class="l">Rostered today</div></div>
-      <div><div class="n">386</div><div class="l">Logged in</div></div>
-      <div><div class="n">14</div><div class="l">On approved leave</div></div>
-      <div><div class="n hot">12</div><div class="l">Not logged in, no leave</div></div>
-    </div>
-    <div class="tm-util wd">
-      <div class="u"><span>Powai</span><span class="b"><i style="--w:96%"></i></span><span class="v">98 / 102</span></div>
-      <div class="u"><span>Chandivali</span><span class="b"><i style="--w:95%;--d:.5s"></i></span><span class="v">71 / 75</span></div>
-      <div class="u"><span>Vikhroli</span><span class="b"><i style="--w:89%;--d:.6s;--bc:#FF9518"></i></span><span class="v">58 / 65</span></div>
-      <div class="u"><span>Ghatkopar</span><span class="b"><i style="--w:94%;--d:.7s"></i></span><span class="v">83 / 88</span></div>
-      <div class="u"><span>Kanjurmarg</span><span class="b"><i style="--w:93%;--d:.8s"></i></span><span class="v">76 / 82</span></div>
-    </div>
-    <div class="tm-rows" style="margin-top:10px">
-      ${row('Shift hours from the expert app', 'Login and logout come in from your app every 15 minutes · face check at the start of the shift', 'Synced', 'g')}
-      ${row('Vikhroli · 7 not logged in', '3 called by the team lead · 2 on the way · 2 unreachable, flagged for day-2 follow-up', 'Follow up', 'r', 'hot')}
-    </div>
-  </div>
-</div>`
-
-const payMock = `
-<div class="tm">
-  ${bar('goBetter Payroll · November · Mumbai · 1,240 people', 'Live')}
-  <div class="tm-body" data-cycle="1500">
-    <div class="tm-steps">
-      <div class="st cyc"><span class="dot"><span>1</span></span><div><h5>Attendance locked</h5><p>Shift hours, leave and approved corrections</p></div><span class="tm-t">1 Dec</span></div>
-      <div class="st cyc"><span class="dot"><span>2</span></span><div><h5>Inputs</h5><p>Incentives for 16–30 Nov, joining bonus, recoveries</p></div><span class="tm-t">3 Dec</span></div>
-      <div class="st cyc"><span class="dot"><span>3</span></span><div><h5>Computed and checked</h5><p>Guaranteed pay, minimum wage, PF, ESI, PT, LWF</p></div><span class="tm-t">4 Dec</span></div>
-      <div class="st cyc"><span class="dot"><span>4</span></span><div><h5>Maker, checker, release</h5><p>Payslips on the phone, bank file out</p></div><span class="tm-t">7 Dec</span></div>
-    </div>
-    <div class="tm-rows" style="margin-top:10px">
-      ${row('Guaranteed monthly pay · 1,108 experts', 'Fixed pay plus incentives, prorated for joiners and leavers from the attendance record', 'Checked', 'g')}
-      ${row('6 experts · bank account not verified', 'Held from the bank file until HR verifies · listed for the hub HR', 'Hold', 'y', 'warn')}
-      ${row('Full and final · 31 leavers', 'Notice shortfall, leave encashment and unreturned items settled in the same run', 'Ready', 'g')}
-    </div>
-  </div>
-</div>`
-
-const incMock = `
-<div class="tm">
-  ${bar('goBetter Incentives · 1–15 Dec cycle · Powai hub · as of Tue 8 Dec', 'Configured')}
-  <div class="tm-body">
-    <div class="sn-inc">
-      <div class="card">
-        <div class="who"><b>Sunita K. · Powai hub</b>What she sees in the app</div>
-        <div class="amt">₹1,920</div>
-        <div class="sub">Incentive earned so far · 1–15 Dec</div>
-        <div class="bars">
-          <div class="b"><div class="t"><span>Jobs completed</span><span>74 / 90</span></div><div class="tr"><i style="--w:82%"></i></div></div>
-          <div class="b"><div class="t"><span>Average rating</span><span>4.8 / 4.6</span></div><div class="tr"><i style="--w:100%;--d:.45s"></i></div></div>
-          <div class="b"><div class="t"><span>On-time arrival</span><span>96% / 92%</span></div><div class="tr"><i style="--w:100%;--d:.6s"></i></div></div>
-        </div>
-        <div class="nx"><b>Next:</b> 16 more jobs by 15 Dec unlocks ₹600</div>
-        <div class="hold">1 job on hold · customer complaint under review</div>
-      </div>
-      <div class="tm-rows">
-        ${row('Powai hub · 102 experts', 'Earned so far ₹1.62 lakh · 41 on track for the 90-job slab', 'On track', 'g')}
-        ${row('Payout forecast · 1–15 Dec', 'Mumbai ₹21.4 lakh if the current pace holds · Finance sees it before the cycle closes', 'Forecast', 'b')}
-        ${row('Rule changed · rain week', 'Ops raised the late-arrival grace to 10 min for 9–11 Dec · approved by the city head', 'Approved', 'y', 'warn')}
-        ${row('Cycle close · 15 Dec', 'Locked after checker approval · file goes to payroll or a separate transfer', 'Scheduled', 'b')}
-      </div>
-    </div>
-  </div>
-</div>`
-
-const exitMock = `
-<div class="tm">
-  ${bar('goBetter Separation · absconding and termination · Mumbai', 'Configured')}
-  <div class="tm-body">
-    <div class="sn-lv">
-      <div><b>Day 2</b>No login, no leave: team lead checks she is safe, logs the call</div>
-      <div><b>Day 3</b>WhatsApp and SMS reminder sent</div>
-      <div class="on"><b>Day 5</b>Notice to report, by letter and email</div>
-      <div><b>Day 12</b>HR confirms absconding, separation starts</div>
-    </div>
-    <div class="tm-rows">
-      ${row('Pooja S. · Vikhroli · no login since 3 Dec', 'Day 5 · notice to report sent today · pay already earned is processed as normal', 'Day 5', 'r', 'hot')}
-      ${row('Meena R. · Ghatkopar · came back on day 4', 'Leave applied after the fact · team lead approved · case closed with the reason', 'Closed', 'g')}
-      ${row('Termination · Kavita D. · Chandivali', 'Reason: repeated safety violation · raised by city ops, approved by HRBP and city head · letter issued', 'Approved', 'b')}
-      ${row('Full and final · 4 absconding cases', 'Open items listed with the partner or hub · settled per the appointment letter in the December run', 'Pending', 'y', 'warn')}
-    </div>
-  </div>
-</div>`
-
-const pipMock = `
-<div class="tm">
-  ${bar('goBetter Performance · PIP · Arjun M., Team Lead, Andheri hub', 'Live')}
-  <div class="tm-body">
-    <div class="sn-hub">
-      <div><div class="n">30</div><div class="l">Day plan · from 16 Nov</div></div>
-      <div><div class="n">3 / 4</div><div class="l">Weekly check-ins done</div></div>
-      <div><div class="n">2 / 3</div><div class="l">Goals on track</div></div>
-      <div><div class="n">16 Dec</div><div class="l">Decision due</div></div>
-    </div>
-    <div class="tm-rows">
-      ${row('Hub rating ≥ 4.6', '4.5 now, up from 4.2 at the start · data from your app', 'Improving', 'y', 'warn')}
-      ${row('Experts logged in by 8:15 AM ≥ 95%', '96% for the last two weeks', 'Met', 'g')}
-      ${row('Weekly 1:1 with each new joiner', '11 of 12 done, notes attached', 'Met', 'g')}
-      ${row('Outcome on 16 Dec', 'Close, extend by 15 days, or move to separation · city head and HRBP sign off', 'Pending', 'b')}
-    </div>
-  </div>
-</div>`
-
-const leaveMock = `
-<div class="tm">
-  ${bar('goBetter Leave · approvals · Powai cluster · December', 'Live')}
-  <div class="tm-body">
-    <div class="tm-rows">
-      ${row('Anita P. · Powai · Sat 12 – Sun 13 Dec', 'Powai already has 9 of 102 off that weekend, above your 8% warning level · weekend demand peak', 'Peak date', 'r', 'hot')}
-      ${row('Farzana S. · Kanjurmarg · 17 Dec · casual leave', 'Balance 4 days · hub covered · approved by the team lead from her phone', 'Approved', 'g')}
-      ${row('Weekly offs · Powai · next week', 'Rotated so no day has more than 15% off · experts see their off day in the app', 'Published', 'b')}
-      ${row('Lakshmi V. · Chandivali · maternity leave', '26 weeks from 4 Jan · payroll and roster updated · return date on the calendar', 'Approved', 'g')}
-    </div>
-    <div class="note"><b>Peak-date guard</b> The team lead sees a warning when a hub crosses your leave threshold on a busy day. The team lead still decides.</div>
-  </div>
-</div>`
-
-const noticeMock = `
-<div class="tm">
-  ${bar('goBetter Separation · resignations and notice period · Mumbai', 'Live')}
-  <div class="tm-body">
-    <div class="tm-rows">
-      ${row('Shabana Q. · Powai · resigned 1 Dec', 'Notice 30 days · last working day 31 Dec · team lead and HR approved · replacement hiring opened', 'In notice', 'b')}
-      ${row('Divya N. · Ghatkopar · requested early release on 15 Dec', 'Notice shortfall 16 days · waiver requested by the city head · HR to decide', 'Waiver?', 'y', 'warn')}
-      ${row('Rohit G. · Ops Manager, head office · 60-day notice', 'Handover plan with 4 items · laptop return booked for the last day', 'Day 22 of 60', 'b')}
-      ${row('Relieving and experience letters', 'Generated after clearance and F&amp;F · sent to her phone and email', 'Auto', 'g')}
-    </div>
-    <div class="note"><b>One record</b> Notice days, shortfall recovery and leave encashment flow into the full and final. Nobody re-types them.</div>
-  </div>
-</div>`
-
-const assetMock = `
-<div class="tm">
-  ${bar('goBetter Assets · issued to people · Mumbai', 'We build', true)}
-  <div class="tm-body">
-    <div class="sn-hub">
-      <div><div class="n">186</div><div class="l">Laptops issued</div></div>
-      <div><div class="n">1,240</div><div class="l">Expert kits issued</div></div>
-      <div><div class="n">42</div><div class="l">Phones · team leads</div></div>
-      <div><div class="n hot">9</div><div class="l">Overdue returns</div></div>
-    </div>
-    <div class="tm-rows">
-      ${row('Rohit G. · MacBook Air SNB-LT-0412', 'Issued Mar 2025 · return booked for last day 16 Jan · IT access removed the same day', 'Return due', 'b')}
-      ${row('Team lead phone SNB-PH-0137 · Arjun M.', 'Issued with SIM and MDM profile · condition checked at the 6-month audit', 'In use', 'g')}
-      ${row('9 leavers · items not returned', 'Listed in exit clearance · recovery per the appointment letter · F&amp;F held until closed', 'Overdue', 'r', 'hot')}
-      ${row('Joining kit · new joiners this week', 'Issued at the training centre against the employee ID · signed on the phone', '38 issued', 'g')}
-    </div>
-  </div>
-</div>`
-
-const vendorMock = `
-<div class="tm">
-  ${bar('goBetter Vendors · November documents · 3 staffing partners', 'Live')}
-  <div class="tm-body">
-    <div class="tm-recon"><div><div class="n">3</div><div class="l">Partners</div></div><div><div class="n g">636</div><div class="l">PF and ESI matched</div></div><div><div class="n r">4</div><div class="l">Short or missing</div></div><div><div class="n r">3</div><div class="l">Salary UTRs missing</div></div></div>
-    <div class="tm-rows" style="margin-top:10px">
-      ${row('Partner A · invoice and challans', 'Invoice ₹ matches attendance · PF and ESI challans read by OCR · 318 of 320 people matched', '2 short', 'y', 'warn')}
-      ${row('Partner A · salary UTR file', '320 people paid on 7 Dec · 317 UTRs match the bank file · 3 missing, partner asked', '3 missing', 'r', 'hot')}
-      ${row('Partner B · group medical cover', 'Policy and endorsement uploaded · 12 November joiners added · cover dates match joining dates', 'Covered', 'g')}
-      ${row('Letters on each employee’s record', 'Offer, revision, experience and relieving letters, signed copies, searchable by employee ID', 'Per person', 'b')}
-    </div>
-  </div>
-</div>`
-
-const wageMock = `
-<div class="tm">
-  ${bar('goBetter Compliance · minimum-wage changes · example notice', 'Configured')}
-  <div class="tm-body">
-    <div class="tm-rows">
-      ${row('Example · a state revises its minimum wage', 'Notified 2 Dec · effective 1 Jan · rate table updated by our compliance team after review', 'New rate', 'b')}
-      ${row('Who it affects at Snabbit', '214 people in that state whose basic plus DA would fall below the new floor from 1 Jan', '214 people', 'r', 'hot')}
-      ${row('What it costs', '₹3.1 lakh more a month at current headcount, shown to HR and Finance before the change', 'Impact', 'y', 'warn')}
-      ${row('What happens next', 'HR approves the revised structure · revision letters generated · January payroll checks the new floor', 'Action', 'g')}
-    </div>
-    <div class="note"><b>The guardrail</b> Payroll will not compute a salary below the floor for the employee’s state and skill. The alert reaches HR once the notification is published and reviewed.</div>
-  </div>
-</div>`
-
-const dashMock = `
-<div class="tm">
-  ${bar('goBetter · City head view · Mumbai · Tue 8 Dec', 'Live')}
-  <div class="tm-body">
-    <div class="ih-dash" style="display:grid;grid-template-columns:1.1fr .9fr;gap:14px">
-      <div>
-        <div class="sn-hub">
-          <div><div class="n">1,240</div><div class="l">People</div></div>
-          <div><div class="n">94%</div><div class="l">Logged in today</div></div>
-          <div><div class="n">38</div><div class="l">Joined this week</div></div>
-          <div><div class="n hot">17</div><div class="l">Absconding cases</div></div>
-        </div>
-        <div class="tm-util wd" style="margin-top:0">
-          <div class="u"><span>Powai cluster</span><span class="b"><i style="--w:94%"></i></span><span class="v">386 / 412</span></div>
-          <div class="u"><span>Andheri cluster</span><span class="b"><i style="--w:95%;--d:.5s"></i></span><span class="v">352 / 371</span></div>
-          <div class="u"><span>Bandra cluster</span><span class="b"><i style="--w:91%;--d:.6s;--bc:#FF9518"></i></span><span class="v">241 / 265</span></div>
-          <div class="u"><span>Thane cluster</span><span class="b"><i style="--w:94%;--d:.7s"></i></span><span class="v">180 / 192</span></div>
-        </div>
-      </div>
-      <div class="tm-rows">
-        ${row('Approvals waiting for you', '4 terminations · 2 notice waivers · 1 incentive rule change', '7', 'r', 'hot')}
-        ${row('November payroll', 'Checker approved · bank file released 7 Dec', 'Done', 'g')}
-        ${row('Staffing partners', '3 salary UTRs missing and 2 PF entries short at Partner A', 'Chase', 'y', 'warn')}
-        ${row('PIPs open', '6 team leads · 2 decisions due this week', '6', 'b')}
-        ${row('30-day attrition · Bandra', 'Highest of the four clusters · exit reasons attached', 'Watch', 'y', 'warn')}
-      </div>
-    </div>
-  </div>
-</div>`
-
-const makerMock = `
-<div class="tm">
-  ${bar('goBetter Payroll · November · Mumbai · approval trail', 'Live')}
-  <div class="tm-body">
-    <div class="sn-mc">
-      <div class="s done" style="--d:.1s"><div class="r">Maker</div><b>Payroll executive</b><small>Prepared the run · 4 Dec, 18:40</small></div>
-      <div class="s done" style="--d:.2s"><div class="r">Checker</div><b>Payroll manager</b><small>Approved 6 Dec · cannot be the maker</small></div>
-      <div class="s on" style="--d:.3s"><div class="r">Approver</div><b>Finance controller</b><small>Released the bank file · 7 Dec</small></div>
-      <div class="s wait" style="--d:.4s"><div class="r">Locked</div><b>Period closed</b><small>Changes after this need a new approval</small></div>
-    </div>
-    <div class="tm-rows">
-      ${row('23 people · net pay changed by more than 20% from October', 'Each listed with the reason: joiners, leavers, incentive jumps, recoveries', 'Review', 'y', 'warn')}
-      ${row('Sent back once · 5 Dec', 'Checker comment: “Joining bonus missing for 4 Ghatkopar joiners” · maker fixed, re-submitted', 'Fixed', 'g')}
-      ${row('Every change on the trail', 'Who changed what, before and after values, time, and the approval it went through', 'Audit', 'b')}
-    </div>
-  </div>
-</div>`
-
-
 const appHd = (t: string, sub: string, pill = '') => `<div class="hd"><div>${t}<small>${sub}</small></div>${pill ? `<span class="pill">${pill}</span>` : ''}</div>`
 const mobilePhones = `
 <div class="wa-row">
@@ -480,7 +249,7 @@ const statMock = `
 
 /* ---------------- slides ---------------- */
 
-const SLIDE = { req: 5, onb: 6, att: 7, mob: 8, pay: 9, stat: 10, inc: 11, abs: 12, pip: 13, lv: 14, ntc: 15, ast: 16, ven: 17, wage: 18, dash: 19, mc: 20, demo: 21, int: 22, impl: 23, com: 24, sup: 25 }
+const SLIDE = { req: 5, home: 6, onb: 7, att: 8, mob: 9, pay: 10, stat: 11, real: 12, inc: 13, abs: 14, pip: 15, lv: 16, ntc: 17, ast: 18, ven: 19, wage: 20, dash: 21, mc: 22, demo: 23, int: 24, impl: 25, com: 26, sup: 27 }
 
 type Req = { c: string; name: string; how: string; st: 'Live' | 'Configured' | 'We build'; s: number | string }
 const REQS: { g: string; items: Req[] }[] = [
@@ -633,6 +402,26 @@ export const snabbitSlides: SlideDef[] = [
   },
 
   {
+    ...plainSlide('sn5h', 'light', 'Snabbit on goBetter',
+      'What your team opens every morning · the HR admin’s home',
+      'One sidebar for every module, <em>and what needs you today on the first screen.</em>',
+      `<div class="sn-two" style="grid-template-columns:1.55fr .45fr;align-items:start">
+        ${shot('assets/product/snabbit/home.jpg', 'goBetter · Snabbit · HR admin home', 'Snabbit prototype · sample data', { h: '405px' })}
+        <div class="sn-side">
+          <div class="lbl">On this screen</div>
+          <div class="it"><b>Every module, one sidebar</b>Counts show where something is waiting: 17 absconding cases, 9 overdue returns.</div>
+          <div class="it"><b>Approve from home</b>Leave and waivers in one click, with undo. Rejecting needs a reason.</div>
+          <div class="it"><b>A home for each role</b>HR admin, city head, payroll admin and hub manager each open to their own widgets.</div>
+          <div class="it"><b>Try it</b><a href="https://www.betterplace.co.in/studio/snabbit" target="_blank" rel="noopener">betterplace.co.in/studio/snabbit</a></div>
+        </div>
+      </div>`),
+    notes: n([
+      'Open the prototype here if the room wants to see it move: click a task, approve, undo.',
+      'Say it once: “This is a Snabbit set-up with sample data, built on the goBetter design.”',
+    ]),
+  },
+
+  {
     ...problemSlide({
       id: 'sn6', theme: 'dark', title: '1.1 Onboarding', rail, step: 1, demo: 'Live · joining on WhatsApp',
       kick: 'Requirement 1.1 · employee onboarding',
@@ -666,7 +455,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.check, b: 'Corrections with a reason.', t: 'A missed login is fixed from the phone with a reason, approved by the team lead, and kept on the trail.' },
       ],
       proof: { n: '967', p: 'Zepto sites on goBetter attendance with spoof detection, across 22 cities.' },
-      vis: attendMock, flip: true,
+      vis: shot('assets/product/snabbit/attend_summary.jpg', 'goBetter Attend · log summary · all cities', 'Snabbit prototype · sample data', { h: '405px' }), flip: true,
       foot: 'Face and geo attendance, rosters, regularisation and live counts are live. The feed from your expert app is set up in implementation (API). Sample data, not Snabbit figures.',
     }),
     notes: n([
@@ -711,7 +500,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.doc, b: 'Payslips, bank file, registers.', t: 'Payslip on the expert’s phone, bank file for your bank, and statutory registers from the same data.' },
       ],
       proof: { n: '−90%', p: 'payroll leakage reported by Reliance once pay ran from verified attendance (client-reported).' },
-      vis: payMock,
+      vis: shot('assets/product/snabbit/payroll_run.jpg', 'goBetter Payroll · November run', 'Snabbit prototype · sample data', { h: '405px' }),
       foot: 'Payroll, statutory computation, payslips, bank files and full and final are live. Pay rules are configured to your structures. Sample data, not Snabbit figures.',
     }),
     notes: n([
@@ -740,6 +529,22 @@ export const snabbitSlides: SlideDef[] = [
   },
 
   {
+    ...plainSlide('sn8r', 'light', 'In the product today',
+      'Requirements 1.2 and 1.3 · screens from the goBetter product today',
+      'The rules behind attendance and payroll, <em>as they look in the product your team will use.</em>',
+      `<div class="grid2-real" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        ${shot('assets/product/clms/policy-engine.jpg', 'Attendance rules · set once per organisation', 'Real screen · demo org', { h: '172px' })}
+        ${shot('assets/product/clms/wage-guardrail.jpg', 'A salary below the floor is refused', 'Real screen · demo org', { h: '172px' })}
+        ${shot('assets/product/clms/pongal-bonus-component.jpg', 'One-time bonus with PF, ESI, PT and tax switches', 'Real screen · demo org', { h: '172px' })}
+        ${shot('assets/product/snabbit/real-recon.jpg', 'Partner PF and ESI reconciliation by period', 'Real screen · demo org', { h: '172px' })}
+      </div>`),
+    notes: n([
+      'These four are real product screens from our demo organisation, not the prototype.',
+      'Use them to answer “is this real?”: attendance rules, the wage floor guardrail, a one-time bonus with statutory switches, and partner reconciliation.',
+    ]),
+  },
+
+  {
     ...problemSlide({
       id: 'sn9', theme: 'light', title: '1.4 Mid-month incentives', rail, step: 1, demo: 'Demo · incentive view',
       kick: 'Requirement 1.4 · mid-month incentive tracking',
@@ -751,7 +556,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.chart, b: 'Forecast for finance.', t: 'Payout so far and the projected cycle cost by hub and city, before the cycle closes. The closed cycle goes to payroll.' },
       ],
       proof: { n: '1', p: 'engine for every scheme, with maker–checker approval and a locked period before payout.' },
-      vis: incMock, wide: true,
+      vis: shot('assets/product/snabbit/incentives_cycle.jpg', 'goBetter Incentives · 1–15 Dec cycle', 'Snabbit prototype · sample data', { h: '405px' }), wide: true,
       foot: 'The incentive engine, employee earnings view and approvals are live. Your schemes and the job and rating feed from your app are configured in implementation. Sample data, not Snabbit figures.',
     }),
     notes: n([
@@ -773,7 +578,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.card, b: 'Into full and final.', t: 'Earned pay, open items and the settlement handled in the next run, under your policy.' },
       ],
       proof: { n: 'Day 2', p: 'is when the first follow-up starts, instead of at month-end attendance review.' },
-      vis: exitMock, flip: true,
+      vis: shot('assets/product/snabbit/separation_absconding_ABS-0931.jpg', 'goBetter Separation · absconding case, day 5', 'Snabbit prototype · sample data', { h: '400px' }), flip: true,
       foot: 'Separation, termination with approvals and letters are live. Your absconding timeline and notices are configured as rules. Names illustrative. Policy and legal wording stay with you.',
     }),
     notes: n([
@@ -795,7 +600,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.check, b: 'A dated outcome.', t: 'Close, extend, or move to separation, signed off by the levels you choose. It links straight to 1.5 if needed.' },
       ],
       proof: { n: '30', p: 'days, 60 or 90: the plan length, goals and sign-off levels are yours to set per role.' },
-      vis: pipMock,
+      vis: shot('assets/product/snabbit/performance_pip_PIP-0412.jpg', 'goBetter Performance · improvement plan', 'Snabbit prototype · sample data', { h: '405px' }),
       foot: 'Improvement plans are live: goals, weekly check-ins, acknowledgement on the app, outcome and sign-offs. Plan length and sign-off levels follow your policy. Names illustrative.',
     }),
     notes: n([
@@ -816,7 +621,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.warn, b: 'Peak-day warning.', t: 'When a hub crosses your threshold on a busy day, the approver sees it first. The approver still decides.' },
       ],
       proof: { n: '1', p: 'calendar for roster, leave and payroll, so approved leave is never rostered and always paid right.' },
-      vis: leaveMock, flip: true,
+      vis: shot('assets/product/snabbit/attend_leave.jpg', 'goBetter Attend · leave approvals', 'Snabbit prototype · sample data', { h: '405px' }), flip: true,
       foot: 'Leave policies, holidays, weekly offs and approvals are live. The peak-day threshold is set from your demand calendar. Names illustrative.',
     }),
     notes: n([
@@ -837,7 +642,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.doc, b: 'Letters at the end.', t: 'Relieving and experience letters generated after clearance, and kept on the record.' },
       ],
       proof: { n: '0', p: 'retyping between resignation, clearance and full and final. One record carries the dates.' },
-      vis: noticeMock,
+      vis: shot('assets/product/snabbit/separation_notice.jpg', 'goBetter Separation · resignations and notice', 'Snabbit prototype · sample data', { h: '405px' }),
       foot: 'Resignation, approvals, notice period and full and final are live. Notice rules by role and letter templates are set up with you. Names illustrative.',
     }),
     notes: n([
@@ -858,7 +663,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.lock, b: 'Device tracking.', t: 'Phones and laptops check in, show by hub, and lock when someone leaves. Unreturned items go to full and final.' },
       ],
       proof: { n: '1', p: 'list of who holds what, for HR, IT and finance, instead of three sheets.' },
-      vis: assetMock, flip: true,
+      vis: shot('assets/product/snabbit/assets_register.jpg', 'goBetter Assets · register (built for Snabbit)', 'Snabbit prototype · sample data', { h: '405px' }), flip: true,
       foot: 'Exit clearance is live. Asset and device tracking is built for Snabbit to this requirement, in the implementation plan and scoped in the proposal. Sample data, not Snabbit figures.',
     }),
     notes: n([
@@ -878,7 +683,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.warn, b: 'Gaps flagged to you.', t: 'Short PF, a missing UTR or a joiner without cover is flagged with evidence. You decide whether to hold the invoice.' },
       ],
       proof: { n: '−80%', p: 'vendor non-compliance reported by Reliance across 3,000+ vendors (client-reported).' },
-      vis: vendorMock,
+      vis: shot('assets/product/snabbit/vendors_partners.jpg', 'goBetter Vendors · staffing partner documents', 'Snabbit prototype · sample data', { h: '405px' }),
       foot: 'Partner portal, document management with expiry alerts, challan OCR and matching are live. UTR and medical-cover checks are configured on the same portal. Partner names withheld; sample data.',
     }),
     notes: n([
@@ -900,7 +705,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.chart, b: 'What it costs.', t: 'The monthly cost of the change for HR and finance, then revision letters and the next payroll check the new floor.' },
       ],
       proof: { n: '6', p: 'states behind your five cities today (Delhi NCR alone spans three), with new ones added as you open cities.' },
-      vis: wageMock, flip: true,
+      vis: shot('assets/product/snabbit/compliance_wages.jpg', 'goBetter Compliance · wage changes', 'Snabbit prototype · sample data', { h: '355px' }), flip: true,
       foot: 'Minimum-wage tables and the payroll floor check are live. The alert with affected people and cost is configured for Snabbit. The notice shown is an example. Interpretation stays with you and your advisors.',
     }),
     notes: n([
@@ -922,7 +727,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.check, b: 'Approvals by level.', t: 'Leave, terminations, waivers, incentive rule changes and payroll, each with the chain you define and a time limit.' },
       ],
       proof: { n: '5', p: 'levels by default, team lead to head office, each seeing only its own part.' },
-      vis: dashMock, wide: true,
+      vis: shot('assets/product/snabbit/reports_dashboards.jpg', 'goBetter Reports · by level and function', 'Snabbit prototype · sample data', { h: '410px' }), wide: true,
       foot: 'Role-based dashboards, embedded analytics and multi-level approvals are live. Live counts sit on operational screens; analytics refresh on a short cycle. Sample data, not Snabbit figures.',
     }),
     notes: n([
@@ -943,7 +748,7 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.lock, b: 'Locked after approval.', t: 'A closed period needs a fresh approval to change. Before and after values, who and when, kept for audit.' },
       ],
       proof: { n: '3', p: 'levels by default; add a city-level checker or a finance sign-off above a set amount.' },
-      vis: makerMock, wide: true,
+      vis: shot('assets/product/snabbit/payroll_trail.jpg', 'goBetter Payroll · maker–checker trail', 'Snabbit prototype · sample data', { h: '405px' }), wide: true,
       foot: 'Role-based payroll approval, period lock and audit trail are live. Role names, variance thresholds and levels are set to your policy. Sample data.',
     }),
     notes: n([
