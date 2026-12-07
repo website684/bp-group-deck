@@ -42,6 +42,7 @@ export const snCss = `<style>
 .sn-req .st span { font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
 .sn-req .st .live { background: rgba(61,190,123,.18); color: #1a8f52; }
 .sn-req .st .cfg { background: rgba(33,66,185,.12); color: var(--navy); }
+.sn-req .st .bld { background: rgba(109,63,217,.12); color: #5b34c4; }
 .sn-req .sl { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink); justify-content: center; }
 .sn-inc { display: grid; grid-template-columns: .9fr 1.1fr; gap: 14px; }
 .sn-inc .card { background: #181F1F; color: #fff; border-radius: 16px; padding: 14px 16px; }
@@ -259,7 +260,7 @@ const exitMock = `
 
 const pipMock = `
 <div class="tm">
-  ${bar('goBetter Performance · PIP · Arjun M., Team Lead, Andheri hub', 'Configured')}
+  ${bar('goBetter Performance · PIP · Arjun M., Team Lead, Andheri hub', 'Live')}
   <div class="tm-body">
     <div class="sn-hub">
       <div><div class="n">30</div><div class="l">Day plan · from 16 Nov</div></div>
@@ -306,7 +307,7 @@ const noticeMock = `
 
 const assetMock = `
 <div class="tm">
-  ${bar('goBetter Assets · issued to people · Mumbai', 'Configured')}
+  ${bar('goBetter Assets · issued to people · Mumbai', 'We build', true)}
   <div class="tm-body">
     <div class="sn-hub">
       <div><div class="n">186</div><div class="l">Laptops issued</div></div>
@@ -481,7 +482,7 @@ const statMock = `
 
 const SLIDE = { req: 5, onb: 6, att: 7, mob: 8, pay: 9, stat: 10, inc: 11, abs: 12, pip: 13, lv: 14, ntc: 15, ast: 16, ven: 17, wage: 18, dash: 19, mc: 20, demo: 21, int: 22, impl: 23, com: 24, sup: 25 }
 
-type Req = { c: string; name: string; how: string; st: 'Live' | 'Configured'; s: number | string }
+type Req = { c: string; name: string; how: string; st: 'Live' | 'Configured' | 'We build'; s: number | string }
 const REQS: { g: string; items: Req[] }[] = [
   { g: '1 · Core HRMS modules', items: [
     { c: '1.1', name: 'Employee onboarding, with Aadhaar, PAN and bank verification', how: 'Joining on WhatsApp or app; Aadhaar OTP via a licensed partner, PAN check, ₹1 bank check', st: 'Live', s: SLIDE.onb },
@@ -489,10 +490,10 @@ const REQS: { g: string; items: Req[] }[] = [
     { c: '1.3', name: 'Payroll management', how: 'From attendance: guaranteed pay, incentives, EPF, ESI, PT, LWF, payslips, F&amp;F', st: 'Live', s: `${SLIDE.pay}–${SLIDE.stat}` },
     { c: '1.4', name: 'Mid-month incentive tracking', how: 'Your rules on our engine; earnings so far on her phone; closed cycle feeds payroll', st: 'Configured', s: SLIDE.inc },
     { c: '1.5', name: 'Absconding and termination', how: 'Termination with approvals is live; your absconding steps are set up as rules', st: 'Configured', s: SLIDE.abs },
-    { c: '1.6', name: 'Performance improvement plans', how: 'Goals, weekly check-ins and a dated outcome, on the performance module', st: 'Configured', s: SLIDE.pip },
+    { c: '1.6', name: 'Performance improvement plans', how: 'Goals from real data, weekly check-ins, a dated outcome with sign-offs', st: 'Live', s: SLIDE.pip },
     { c: '1.7', name: 'Leave tracker', how: 'Apply and approve on the phone; balances, holidays by state, weekly offs', st: 'Live', s: `${SLIDE.mob},${SLIDE.lv}` },
     { c: '1.8', name: 'Notice period tracking', how: 'Resignation, notice days, last working day, shortfall into F&amp;F', st: 'Live', s: SLIDE.ntc },
-    { c: '1.9', name: 'IT asset tracking', how: 'Items issued against the employee record; returns in exit clearance', st: 'Configured', s: SLIDE.ast },
+    { c: '1.9', name: 'IT asset tracking', how: 'Asset register, device tracking and lock on exit, built to your requirement', st: 'We build', s: SLIDE.ast },
   ] },
   { g: '2 · Vendor management', items: [
     { c: '2.1', name: 'Vendor documentation and records', how: 'Partner portal: invoices, challans matched per person, salary UTRs, GMC, letters', st: 'Live', s: SLIDE.ven },
@@ -509,7 +510,7 @@ const REQS: { g: string; items: Req[] }[] = [
 const reqTable = `
 <div class="sn-req">
   <div class="h">No.</div><div class="h">Your requirement</div><div class="h">How goBetter meets it</div><div class="h">Status</div><div class="h">Slide</div>
-  ${REQS.map((g) => `<div class="g">${g.g}</div>${g.items.map((r) => `<div class="c">${r.c}</div><div class="m">${r.name}</div><div>${r.how}</div><div class="st"><span class="${r.st === 'Live' ? 'live' : 'cfg'}">${r.st}</span></div><div class="sl">${r.s}</div>`).join('')}`).join('')}
+  ${REQS.map((g) => `<div class="g">${g.g}</div>${g.items.map((r) => `<div class="c">${r.c}</div><div class="m">${r.name}</div><div>${r.how}</div><div class="st"><span class="${r.st === 'Live' ? 'live' : r.st === 'We build' ? 'bld' : 'cfg'}">${r.st}</span></div><div class="sl">${r.s}</div>`).join('')}`).join('')}
 </div>`
 
 export const snabbitSlides: SlideDef[] = [
@@ -546,8 +547,8 @@ export const snabbitSlides: SlideDef[] = [
       `<div class="sn-idx">
         <div class="col">
           <div class="lbl">Your six questions</div>
-          <div class="q" style="--d:.1s"><span class="k">1</span><span><b>Module-wise coverage of our requirements</b>All 13 covered: 8 live today, 5 configured on live modules.</span><span class="s">${SLIDE.req}</span></div>
-          <div class="q" style="--d:.15s"><span class="k">2</span><span><b>Available features versus customisation</b>No custom product code; integrations are scoped separately. The status sits on each slide.</span><span class="s">${SLIDE.req}</span></div>
+          <div class="q" style="--d:.1s"><span class="k">1</span><span><b>Module-wise coverage of our requirements</b>All 13 covered: 9 live today, 3 configured, 1 built for you.</span><span class="s">${SLIDE.req}</span></div>
+          <div class="q" style="--d:.15s"><span class="k">2</span><span><b>Available features versus customisation</b>One build: asset and device tracking. Everything else is live or configured.</span><span class="s">${SLIDE.req}</span></div>
           <div class="q" style="--d:.2s"><span class="k">3</span><span><b>Integrations with existing systems</b>Your expert app, Darwinbox if you keep it, bank, accounts and partners.</span><span class="s">${SLIDE.int}</span></div>
           <div class="q" style="--d:.25s"><span class="k">4</span><span><b>Implementation approach and timelines</b>Mumbai live in about 10 weeks, all five cities by about week 18.</span><span class="s">${SLIDE.impl}</span></div>
           <div class="q" style="--d:.3s"><span class="k">5</span><span><b>Commercial proposal</b>How pricing works here; the detailed proposal is a separate document.</span><span class="s">${SLIDE.com}</span></div>
@@ -619,10 +620,10 @@ export const snabbitSlides: SlideDef[] = [
   {
     ...plainSlide('sn5', 'light', 'Your requirements, mapped',
       'Your questions 1 and 2 · module-wise coverage, and what is live versus configured',
-      'All 13 requirements are covered. <em>8 run today as they are; 5 we configure for Snabbit.</em>',
+      'All 13 requirements are covered. <em>9 run today, 3 we configure, 1 we build for Snabbit.</em>',
       `<div>
         ${reqTable}
-        <div class="foot" style="margin-top:8px"><b>Live</b>: in the product today, switched on for you. <b>Configured</b>: built from live modules during implementation (your rules, letters, approval levels, data from your app), included in the plan, no custom product code.</div>
+        <div class="foot" style="margin-top:8px"><b>Live</b>: in the product today, switched on for you. <b>Configured</b>: built from live modules during implementation (your rules, letters, approval levels, data from your app), included in the plan. <b>We build</b>: new for Snabbit, scoped and priced in the proposal.</div>
       </div>`),
     notes: n([
       'This answers questions 1 and 2 together. Read the five “Configured” rows aloud yourself.',
@@ -784,7 +785,7 @@ export const snabbitSlides: SlideDef[] = [
 
   {
     ...problemSlide({
-      id: 'sn11', theme: 'light', title: '1.6 PIP', rail, step: 1, demo: 'Demo · performance',
+      id: 'sn11', theme: 'light', title: '1.6 PIP', rail, step: 1, demo: 'Live · performance',
       kick: 'Requirement 1.6 · performance improvement plan (PIP) management',
       h2: 'A PIP with clear goals, weekly check-ins and a dated decision, <em>written down from day one.</em>',
       qLabel: Q, quote: 'PIPs live in emails. Goals change midway, check-ins are skipped, and the outcome is hard to defend later.',
@@ -795,7 +796,7 @@ export const snabbitSlides: SlideDef[] = [
       ],
       proof: { n: '30', p: 'days, 60 or 90: the plan length, goals and sign-off levels are yours to set per role.' },
       vis: pipMock,
-      foot: 'Goals, reviews and approvals are live on the performance module. The PIP template, durations and sign-offs are configured for Snabbit. Names illustrative.',
+      foot: 'Improvement plans are live: goals, weekly check-ins, acknowledgement on the app, outcome and sign-offs. Plan length and sign-off levels follow your policy. Names illustrative.',
     }),
     notes: n([
       'Keep this short unless they lean in.',
@@ -847,21 +848,21 @@ export const snabbitSlides: SlideDef[] = [
 
   {
     ...problemSlide({
-      id: 'sn14', theme: 'light', title: '1.9 IT assets', rail, step: 1, demo: 'Demo · assets on the record',
+      id: 'sn14', theme: 'light', title: '1.9 IT assets', rail, step: 1, demo: 'We build · asset tracking',
       kick: 'Requirement 1.9 · IT asset tracking',
       h2: 'Every laptop, phone and kit is issued against a person, <em>and returned before the last day closes.</em>',
       qLabel: Q, quote: 'Assets are tracked by IT in a sheet that HR never sees. Items are still out when the full and final has already been paid.',
       changes: [
         { ic: icons.layers, b: 'Issued against the employee ID.', t: 'Laptops, team-lead phones and expert kits, with serial number, date and condition, signed on the phone.' },
         { ic: icons.repeat, b: 'Returns in exit clearance.', t: 'Open items show up on resignation, absconding or termination, and IT removes access on the last day.' },
-        { ic: icons.card, b: 'Recovery under your policy.', t: 'Unreturned items are listed in the full and final per the appointment letter.' },
+        { ic: icons.lock, b: 'Device tracking.', t: 'Phones and laptops check in, show by hub, and lock when someone leaves. Unreturned items go to full and final.' },
       ],
       proof: { n: '1', p: 'list of who holds what, for HR, IT and finance, instead of three sheets.' },
       vis: assetMock, flip: true,
-      foot: 'Exit clearance is live. The asset register and categories are configured on the employee record for Snabbit. Sample data, not Snabbit figures.',
+      foot: 'Exit clearance is live. Asset and device tracking is built for Snabbit to this requirement, in the implementation plan and scoped in the proposal. Sample data, not Snabbit figures.',
     }),
     notes: n([
-      'Say plainly: this is an asset register on the employee record plus exit clearance, not a full IT asset-management suite. If they need procurement, warranty or depreciation, that stays in their IT tool and we can link to it.',
+      'Say plainly: we build this for Snabbit. Register on the employee record, device tracking (last check-in, location by hub, lock on exit) and returns in exit clearance. Procurement, warranty and depreciation stay in their IT tool. Show it in the prototype: /studio/snabbit#/assets/register.',
     ]),
   },
 
@@ -960,6 +961,7 @@ export const snabbitSlides: SlideDef[] = [
           <div style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)">In the product</div>
           <p style="margin:10px 0 0;font-size:.9rem;line-height:1.55;color:rgba(255,255,255,.85)">goBetter, logged in as a Snabbit HR admin on a demo organisation set up as Mumbai, with hubs, shifts, pay structures and two staffing partners.</p>
           <p style="margin:10px 0 0;font-size:.9rem;line-height:1.55;color:rgba(255,255,255,.85)">Sample data, not Snabbit figures. We will set up your own sandbox with your rules after today.</p>
+          <p style="margin:14px 0 0;font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.75)">Snabbit prototype, including asset tracking:</p><div style="font-family:var(--mono);font-size:13px;color:var(--yellow);margin-top:4px">betterplace.co.in/studio/snabbit</div><a href="https://www.betterplace.co.in/studio/snabbit" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-family:var(--disp);font-weight:700;font-size:.86rem;color:var(--ink);background:var(--yellow);border-radius:10px;padding:8px 14px;text-decoration:none">Open the prototype →</a>
         </div>
         <ol class="sn-steps" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
           ${[
@@ -1021,7 +1023,7 @@ export const snabbitSlides: SlideDef[] = [
       `<div>
         <div class="tel-phase4">
           <div class="ph4" style="--d:.15s"><div class="w">Weeks 1 to 2</div><h4>Design</h4><p>Your policies, pay structures, incentive schemes, absconding and PIP rules, approval levels, letters, partner list.</p><div class="who">Joint</div></div>
-          <div class="ph4" style="--d:.3s"><div class="w">Weeks 3 to 6</div><h4>Set up and connect</h4><p>Data loaded, rules configured, expert-app and bank integrations built, partners onboarded to the portal.</p><div class="who">BetterPlace</div></div>
+          <div class="ph4" style="--d:.3s"><div class="w">Weeks 3 to 6</div><h4>Set up and connect</h4><p>Data loaded, rules configured, expert-app and bank integrations built, asset tracking built, partners onboarded.</p><div class="who">BetterPlace</div></div>
           <div class="ph4" style="--d:.45s"><div class="w">Weeks 7 to 10</div><h4>Test and go live in Mumbai</h4><p>Your team tests with real cases, one payroll in parallel with today’s process, then Mumbai cuts over.</p><div class="who">Joint</div></div>
           <div class="ph4" style="--d:.6s"><div class="w">Weeks 11 to 18</div><h4>Other cities</h4><p>Delhi NCR and Pune, then Bengaluru and Hyderabad, each after one parallel payroll, with hypercare.</p><div class="who">Staged</div></div>
         </div>
@@ -1053,7 +1055,7 @@ export const snabbitSlides: SlideDef[] = [
         <div class="sn-com">
           <div class="x on" style="--d:.1s"><div class="t">Recurring</div><h4>Per active employee, per month</h4><p>Covers all 13 requirements in this deck. You pay for people active in the month, so seasonal and churned headcount is not billed.</p></div>
           <div class="x" style="--d:.2s"><div class="t">One time</div><h4>Implementation</h4><p>Design, set-up of your rules, data migration, partner onboarding and the parallel payroll run.</p></div>
-          <div class="x" style="--d:.3s"><div class="t">As scoped</div><h4>Integrations</h4><p>Your expert app, bank and accounts connections, priced by person-days in the proposal.</p></div>
+          <div class="x" style="--d:.3s"><div class="t">As scoped</div><h4>Integrations and build</h4><p>Your expert app, bank and accounts connections, and the asset-tracking build, priced in the proposal.</p></div>
           <div class="x" style="--d:.4s"><div class="t">Optional</div><h4>Premium support</h4><p>24/7 cover with faster response times; recommended while cities go live.</p></div>
         </div>
         <div class="tel-band light" style="margin-top:14px"><span class="bl">The detailed proposal</span><p>Rates, options for a monthly or annual commitment, and terms come in a <b>separate commercial proposal</b>, shared with your team after this session. It uses the same scope as slide ${SLIDE.req}.</p></div>
