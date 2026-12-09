@@ -129,6 +129,17 @@ export const rvCss = `<style>
 .rv-supp .pr div { display: grid; grid-template-columns: 64px 1fr; gap: 2px 10px; font-size: 13.5px; }
 .rv-supp .pr b { font-family: var(--disp); color: #FFC401; grid-row: span 2; }
 .rv-supp .pr span { color: rgba(255,255,255,.85); } .rv-supp .pr em { font-style: normal; font-family: var(--mono); font-size: 11.5px; color: rgba(255,255,255,.55); }
+.rv-trk .rv-grid.sm .r > * { padding: 16px 0; font-size: 17px; line-height: 1.45; }
+.rv-trk .rv-grid.sm .r > b { font-size: 18.5px; }
+.rv:has(.rv-trk) h2 { font-size: 38px !important; }
+/* slide 3 (what runs today, from ejadah-v2.ts): boardroom-size type */
+.tel:has(.v3-ent) h2 { font-size: 34px; line-height: 1.15; }
+.tel:has(.v3-ent) .kick { font-size: 13px; }
+.v3-ent .e h4 { font-size: 1.35rem !important; } .v3-ent .e p { font-size: .95rem !important; } .v3-ent .e .k { font-size: 11.5px !important; }
+.v3-ent .e { padding: 16px 18px !important; }
+.v3-mod { margin-top: 14px !important; gap: 10px !important; } .v3-mod .m { padding: 14px 14px !important; }
+.v3-mod .m h5 { font-size: 1.08rem !important; } .v3-mod .m p { font-size: .9rem !important; } .v3-mod .m .ap { font-size: 11.5px !important; }
+.tel:has(.v3-ent) .tel-band p { font-size: 1.02rem; line-height: 1.5; }
 /* challenges */
 .rv-chain { display: grid; grid-template-columns: repeat(3, 1fr) 1.05fr; gap: 14px; align-items: stretch; }
 .rv-chain .c { position: relative; background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; animation: telpop .5s var(--ease) both; animation-delay: var(--d); }
@@ -411,10 +422,10 @@ export const rvChallenges = slide('rv3', 'light', 'Open challenges',
   ])
 
 export const rvTrack = slide('rv4', 'light', 'Risks and support',
-  'Part 1 · risks, actions and support',
-  'What could slow us down, what each side does, <em>and how fast we fix issues.</em>',
-  `<div class="rv-trk">
-    <div class="rv-grid sm" style="grid-template-columns:1fr 1.25fr 1.25fr">
+  'Part 1 · risks and actions',
+  'What could slow us down, <em>and what each side does about it.</em>',
+  `<div class="rv-trk" style="grid-template-columns:1fr">
+    <div class="rv-grid sm" style="grid-template-columns:1fr 1.3fr 1.3fr">
       <div class="h rv-lab">Risk</div><div class="h rv-lab">What we do</div><div class="h rv-lab ej">What we need from you</div>
       ${[
         ['UAT sign-off slips', 'Daily joint triage to close open UAT defects.', `A committed UAT sign-off date: ${B}`],
@@ -423,21 +434,11 @@ export const rvTrack = slide('rv4', 'light', 'Risks and support',
         ['Day-to-day issues build up', 'A weekly review of open issues with your team.', 'One point of contact at each company.'],
       ].map(([a, b, c], i) => `<div class="r"><b style="--d:${0.08 + i * 0.06}s">${a}</b><span style="--d:${0.08 + i * 0.06}s">${b}</span><span class="ej" style="--d:${0.08 + i * 0.06}s">${c}</span></div>`).join('')}
     </div>
-    <div class="rv-supp rv-in" style="--d:.3s">
-      <div class="rv-lab">Support since go-live</div>
-      <div class="g">
-        ${['Issues raised', 'Resolved', 'Average first response', 'Average time to fix'].map((l) => `<div><b>${B}</b><small>${l}</small></div>`).join('')}
-      </div>
-      <div class="pr">
-        ${[['Critical', 'Payroll feed or sign-in down'], ['High', 'One site or report affected'], ['Normal', 'Display or how-to question']].map(([p, e]) => `<div><b>${p}</b><span>${e}</span><em>target ${B} · actual ${B}</em></div>`).join('')}
-      </div>
-    </div>
   </div>
   <div class="rv-foot" style="margin-top:12px">We send a short status note every week until the legacy system is switched off.</div>`,
   [
-    '“Here is what could slow us down, what each side does about it, and how support has run since go-live.”',
+    '“Here is what could slow us down, and what each side does about it.”',
     'Ask for the dates and names in the third column in the room.',
-    'Fill the support figures from the tracker before the meeting. If a priority missed its target, say so and what changed.',
   ])
 
 export const rvRequests = slide('rv6', 'light', 'New requests',

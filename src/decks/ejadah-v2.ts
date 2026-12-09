@@ -200,7 +200,7 @@ const css2 = `<style>
 
 const liveToday: SlideDef = {
   ...plainSlide('ev2a', 'light', 'What runs today',
-    'Backup · what Ejadah runs on goBetter today',
+    'Part 1 · the current engagement · what Ejadah runs on goBetter today',
     'Three Ejadah companies already run their frontline staff <em>on goBetter.</em>',
     `${css2}<div>
       <div class="v3-ent">
@@ -310,7 +310,7 @@ const demo: SlideDef = {
 
 const skilling = problemSlide({
   id: 'ev5', theme: 'dark', title: 'Skilling', demo: 'Ready to switch on · first step',
-  kick: 'Backup · Skilling · where we start',
+  kick: 'Part 2 · Skilling · how it works',
   h2: 'Workers complete assigned training in a supported language. <em>Supervisors can see the result.</em>',
   qLabel: 'Today', quote: 'Many workers read Hindi, Urdu or Bengali before English. Safety training has to reach guards who cannot leave their post, and completion is tracked on paper.',
   changes: [
@@ -432,7 +432,7 @@ const platform: SlideDef = {
 // Presented: the leadership review from the 4 Dec meeting (ejadah-review.ts), demo after Hire.
 // Backup behind the close: what runs today in detail, the seven-step fit, Hire and Skilling depth, JLL, value map, AI.
 export const ejadahV2Slides: SlideDef[] = [
-  rvCover, rvStatus, rvAdoption, rvChallenges, rvTrack,
-  rvDivider, rvHiringMap, rvProcess, fit, rvHire, demo, rvSkilling, rvGroup, rvClose,
-  liveToday, hire, skilling, deploy, platform, valueMap, ai,
+  rvCover, rvStatus, liveToday, rvAdoption, rvChallenges, rvTrack,
+  rvDivider, rvHiringMap, rvProcess, fit, rvHire, demo, rvSkilling, skilling, rvGroup, rvClose,
+  hire, deploy, platform, valueMap, ai,
 ]
