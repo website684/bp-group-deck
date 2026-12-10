@@ -19,6 +19,8 @@ import { nkStorySlides } from './nk-story'
 import { nkRichStorySlides } from './nk-rich-story'
 import { saelSlides } from './sael'
 import { pwcClmsSlides } from './pwc-clms'
+import { clmsV2Slides } from './clms-v2'
+import { skillbetterV2Slides } from './skillbetter-v2'
 import { clmsSlides } from './clms'
 import { jllSlides } from './jll'
 import { jllCapgeminiSlides } from './jll-capgemini'
@@ -178,6 +180,11 @@ export const decks: DeckDef[] = [
     slides: gobetterSlides,
   },
   {
+    id: 'skillbetter-v2', title: 'skillBetter LMS v2', group: 'product',
+    tagline: 'Follow a learner through a course, then prepare and review a cohort as the training manager.',
+    slides: skillbetterV2Slides,
+  },
+  {
     id: 'skillbetter', next: 'hire-onboard', title: 'skillBetter · LMS', group: 'product',
     tagline: '88% completion vs 25% industry — translation in 15 minutes, reels, gamification, proctored assessments, admin console.',
     slides: skillbetterSlides,
@@ -191,6 +198,11 @@ export const decks: DeckDef[] = [
     id: 'verify', next: 'clms', title: 'verifyBetter · BGV', group: 'product',
     tagline: 'India’s first digital frontline BGV — 50K cases/day, <24hr TAT, red/yellow/green portfolio view.',
     slides: verifySlides,
+  },
+  {
+    id: 'clms-v2', title: 'goBetter CLMS v2', group: 'product',
+    tagline: 'Follow one contractor from work order and gate clearance through payroll and invoice review.',
+    slides: clmsV2Slides,
   },
   {
     id: 'clms', next: 'attendance', title: 'goBetter CLMS · Contract Labour', group: 'product',
