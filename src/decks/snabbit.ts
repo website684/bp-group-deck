@@ -249,7 +249,7 @@ const statMock = `
 
 /* ---------------- slides ---------------- */
 
-const SLIDE = { req: 5, home: 6, daily: 7, onb: 8, att: 9, mob: 10, pay: 11, inc: 12, abs: 13, pip: 14, lv: 15, ntc: 16, ast: 17, ven: 18, wage: 19, dash: 20, mc: 21, demo: 22, int: 23, impl: 24, com: 25, sup: 26, stat: 29, real: 30 }
+const SLIDE = { req: 5, home: 6, daily: 7, onb: 8, att: 9, mob: 10, pay: 11, inc: 12, abs: 13, goal: 14, track: 15, pip: 16, lv: 17, ntc: 18, ast: 19, ven: 20, wage: 21, dash: 22, mc: 23, demo: 24, int: 25, impl: 26, com: 27, sup: 28, stat: 31, real: 32 }
 
 type Req = { c: string; name: string; how: string; st: 'Live' | 'Configured' | 'We build'; s: number | string }
 const REQS: { g: string; items: Req[] }[] = [
@@ -259,7 +259,7 @@ const REQS: { g: string; items: Req[] }[] = [
     { c: '1.3', name: 'Payroll management', how: 'From attendance: guaranteed pay, incentives, EPF, ESI, PT, LWF, payslips, F&amp;F', st: 'Live', s: `${SLIDE.pay}, ${SLIDE.stat}` },
     { c: '1.4', name: 'Mid-month incentive tracking', how: 'Your rules on our engine; earnings so far on her phone; closed cycle feeds payroll', st: 'Configured', s: SLIDE.inc },
     { c: '1.5', name: 'Absconding and termination', how: 'Termination with approvals is live; your absconding steps are set up as rules', st: 'Configured', s: SLIDE.abs },
-    { c: '1.6', name: 'Performance improvement plans', how: 'Goals from real data, weekly check-ins, a dated outcome with sign-offs', st: 'Live', s: SLIDE.pip },
+    { c: '1.6', name: 'Performance improvement plans', how: 'Goals by role tracked from real data; PIPs with weekly check-ins and a dated outcome', st: 'Live', s: `${SLIDE.goal}–${SLIDE.pip}` },
     { c: '1.7', name: 'Leave tracker', how: 'Apply and approve on the phone; balances, holidays by state, weekly offs', st: 'Live', s: `${SLIDE.mob},${SLIDE.lv}` },
     { c: '1.8', name: 'Notice period tracking', how: 'Resignation, notice days, last working day, shortfall into F&amp;F', st: 'Live', s: SLIDE.ntc },
     { c: '1.9', name: 'IT asset tracking', how: 'Asset register, device tracking and lock on exit, built to your requirement', st: 'We build', s: SLIDE.ast },
@@ -334,7 +334,7 @@ const baseSlides: SlideDef[] = [
       </div>`),
     notes: n([
       'This is the question index. Say: “If you’re scoring us, each of your six questions has a slide number on the left.”',
-      `Confirm timing with them: if they have less than an hour, skip slides ${SLIDE.pip} and ${SLIDE.ast} and go to the demo sooner.`,
+      `Confirm timing with them: if they have less than an hour, skip slides ${SLIDE.goal}–${SLIDE.pip} and ${SLIDE.ast} and go to the demo sooner.`,
       'Invite interruptions at any requirement.',
     ]),
   },
@@ -601,6 +601,49 @@ const baseSlides: SlideDef[] = [
       'Point at the four-day strip: it is their policy, not ours. They set the days.',
       'Meena’s row matters: if she returns, the case closes with a reason. The system never terminates by itself; HR confirms.',
       '<b>Ask:</b> “What is your current absconding rule, in days?”',
+    ]),
+  },
+
+  {
+    ...problemSlide({
+      id: 'sn11g', theme: 'dark', title: 'Goals', rail, step: 1, demo: 'Live · goals',
+      kick: 'Performance · goal setting for every role',
+      h2: 'Goals set once a quarter by role, <em>measured from data you already have.</em>',
+      qLabel: Q, quote: 'Goals sit in a spreadsheet nobody opens. Experts don’t know what good looks like, and managers score from memory.',
+      changes: [
+        { ic: icons.doc, b: 'Goals by role.', t: 'A Home Expert, a team lead and a hub manager each get a short set, with weights that add up to 100%.' },
+        { ic: icons.repeat, b: 'Filled in automatically.', t: 'Ratings and jobs from your app, punctuality from attendance, modules from training. Nobody types a number.' },
+        { ic: icons.check, b: 'Seen on her phone.', t: 'She acknowledges her goals on day one and sees today’s values in her language.' },
+      ],
+      proof: { n: '4', p: 'goals per role is the norm here. You choose the goals, targets, weights and whether the cycle is monthly or quarterly.' },
+      vis: shot('assets/product/snabbit/performance_goals_roles.jpg', 'goBetter Performance · goals by role', 'Snabbit demo instance', { h: '405px' }),
+      foot: 'Goal setting is live: role templates, weights, automatic values from connected sources, acknowledgement on the app. The goals shown are a starting point for your team to change.',
+    }),
+    notes: n([
+      'Not in their list, but a young HR team will ask “what comes before a PIP?” This is the answer.',
+      'Line: “Every number on this screen comes from a system. Nobody fills in a form.”',
+      '<b>Ask:</b> “Do your experts have any goals today beyond rating?”',
+    ]),
+  },
+
+  {
+    ...problemSlide({
+      id: 'sn11t', theme: 'light', title: 'Goal tracking', rail, step: 1, demo: 'Live · goals',
+      kick: 'Performance · tracking through the month',
+      h2: 'Who is on track, who needs help, <em>visible on day 10, not at the year-end review.</em>',
+      qLabel: Q, quote: 'We find out someone was struggling when they resign or stop showing up. By then it is too late to help.',
+      changes: [
+        { ic: icons.check, b: 'On pace, not just totals.', t: 'Jobs and training are judged against days gone, so day 10 shows a fair picture.' },
+        { ic: icons.repeat, b: 'Monthly check-ins.', t: 'A short note from the manager, acknowledged on the app. Missed check-ins are flagged to the city head.' },
+        { ic: icons.doc, b: 'One click to act.', t: 'Behind: start an improvement plan with these goals filled in. Ahead: send recognition. City heads calibrate before scores lock.' },
+      ],
+      proof: { n: '3', p: `states per person (on track, watch, behind), by hub, city and role, on the same dashboards as slide ${SLIDE.dash}.` },
+      vis: shot('assets/product/snabbit/performance_goals.jpg', 'goBetter Performance · team progress', 'Snabbit demo instance', { h: '405px' }),
+      foot: 'Goal tracking is live: daily values, on-pace scores, monthly check-ins, calibration and a link to improvement plans. Thresholds for on track, watch and behind are yours to set.',
+    }),
+    notes: n([
+      'Click Meena in the demo: four goals, where each value comes from, and the button to start a plan.',
+      'Bridge: “And when someone stays behind, this is what the improvement plan looks like.” Next slide.',
     ]),
   },
 
