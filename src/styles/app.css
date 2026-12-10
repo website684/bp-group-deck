@@ -1448,3 +1448,6 @@ body { overflow: auto; background: #05081f; }
 .speaker-notes .sn-k { display: block; font: 600 10.5px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #FFC401; margin-bottom: 8px; }
 .speaker-notes p { margin: 0 0 6px; } .speaker-notes ul { margin: 0; padding-left: 18px; } .speaker-notes li { margin: 0 0 4px; }
 @media print { .speaker-notes { display: none; } }
+
+/* ?clean=1 hides player chrome, for PDF export by screenshot */
+.player.clean > .nav, .player.clean .ai-toggle, .player.clean .notes-panel { display: none !important; }

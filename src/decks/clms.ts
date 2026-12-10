@@ -875,6 +875,17 @@ export const clmsSlides: SlideDef[] = [
       </div>
     </div>`),
 
+  plainSlide('cm20b', 'light', 'From the live product',
+    'From the live product · goBetter today, demo organisation',
+    'The screens your HR and payroll teams work in, <em>from the live product today.</em>',
+    `<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      ${shot('assets/product/clms/live-associates.jpg', 'Associates · every worker, one card each', 'Real screen · demo org', { h: '178px' })}
+      ${shot('assets/product/clms/live-leave-approval.jpg', 'Approvals · leave, regularisation, overtime', 'Real screen · demo org', { h: '178px' })}
+      ${shot('assets/product/clms/live-run-payroll.jpg', 'Run payroll · month by month, locked when done', 'Real screen · demo org', { h: '178px' })}
+      ${shot('assets/product/clms/live-salary-templates.jpg', 'Salary structures · templates assigned in bulk', 'Real screen · demo org', { h: '178px' })}
+    </div>
+    <div class="foot" style="margin-top:8px">Captured from goBetter in a demo organisation, December 2026. Names are demo data.</div>`),
+
   plainSlide('cm21', 'dark', 'What is live',
     'The honest table · what runs today, what we configure, what we do not do',
     'Most of the lifecycle runs at clients today. <em>Here is exactly what runs, and what does not.</em>',
