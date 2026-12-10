@@ -917,12 +917,12 @@ const baseSlides: SlideDef[] = [
       'One price per active employee per month, <em>with implementation and support shown as their own lines.</em>',
       `<div>
         <div class="sn-com">
-          <div class="x on" style="--d:.1s"><div class="t">Recurring</div><h4>Per active employee, per month</h4><p>Covers all 13 requirements in this deck. You pay for people active in the month, so seasonal and churned headcount is not billed.</p></div>
+          <div class="x on" style="--d:.1s"><div class="t">Recurring</div><h4>Per active employee, per month</h4><p>Covers the requirements in the first order. Above an agreed minimum, you pay only for people active in the month.</p></div>
           <div class="x" style="--d:.2s"><div class="t">One time</div><h4>Implementation</h4><p>Design, set-up of your rules, data migration, partner onboarding and the parallel payroll run.</p></div>
-          <div class="x" style="--d:.3s"><div class="t">As scoped</div><h4>Integrations and build</h4><p>Your expert app, bank and accounts connections, and the asset-tracking build, priced in the proposal.</p></div>
+          <div class="x" style="--d:.3s"><div class="t">As scoped</div><h4>Integrations and add-ons</h4><p>Your expert app, bank file and partner portal are set up in implementation. Other systems and later modules are quoted separately.</p></div>
           <div class="x" style="--d:.4s"><div class="t">Optional</div><h4>Premium support</h4><p>24/7 cover with faster response times; recommended while cities go live.</p></div>
         </div>
-        <div class="tel-band light" style="margin-top:14px"><span class="bl">The detailed proposal</span><p>Rates, options for a monthly or annual commitment, and terms come in a <b>separate commercial proposal</b>, shared with your team after this session. It uses the same scope as slide ${SLIDE.req}.</p></div>
+        <div class="tel-band light" style="margin-top:14px"><span class="bl">The detailed proposal</span><p>Rates, the minimum commitment, the implementation fee and terms come in a <b>separate commercial proposal</b>, shared with your team after this session. It lists which requirements from slide ${SLIDE.req} are in the first order.</p></div>
       </div>`),
     notes: n([
       'No numbers in the room unless Anuj has approved them. If pressed: “It’s per active employee per month; the proposal comes this week.”',
