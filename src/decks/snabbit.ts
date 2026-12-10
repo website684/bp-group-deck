@@ -175,7 +175,7 @@ const mobilePhones = `
 <div class="wa-row">
   <div class="wa sn-app" style="--d:.1s">
     <div class="scr">
-      ${appHd('Check in', 'Rekha S. · Powai hub · 8:00–16:00', '8 Dec')}
+      ${appHd('Check in', 'Rekha S. · Powai hub · 8:00–16:00', 'Today')}
       <div class="bd">
         <div class="map"><span class="fence"></span><span class="pin"></span><span class="lb">Inside Powai hub geofence</span></div>
         <div class="card" style="--d:.5s"><b>Location verified</b><br/>38 m from the hub centre · accuracy 9 m · stamped on the record</div>
@@ -190,7 +190,7 @@ const mobilePhones = `
       ${appHd('My attendance', 'December · Powai hub', '6 of 7')}
       <div class="bd">
         <div class="tiles"><div><b>6</b>Present</div><div><b>1</b>Week off</div><div><b>0</b>Late</div><div><b>1</b>Leave</div></div>
-        <div class="day" style="--d:.4s"><b>Tue 8 Dec</b><span class="ok">On shift</span><span>In 7:58 AM · Powai hub</span><span>—</span></div>
+        <div class="day" style="--d:.4s"><b>Today</b><span class="ok">On shift</span><span>In 7:58 AM · Powai hub</span><span>—</span></div>
         <div class="day"><b>Mon 7 Dec</b><span>8h 06m</span><span>7:56 AM – 4:02 PM</span><span class="ok">Present</span></div>
         <div class="day"><b>Sat 5 Dec</b><span>—</span><span>Casual leave · approved</span><span>Leave</span></div>
         <div class="day"><b>Thu 3 Dec</b><span>—</span><span>Check-out missing</span><span class="warn">Fix</span></div>
@@ -249,14 +249,14 @@ const statMock = `
 
 /* ---------------- slides ---------------- */
 
-const SLIDE = { req: 5, home: 6, onb: 7, att: 8, mob: 9, pay: 10, stat: 11, real: 12, inc: 13, abs: 14, pip: 15, lv: 16, ntc: 17, ast: 18, ven: 19, wage: 20, dash: 21, mc: 22, demo: 23, int: 24, impl: 25, com: 26, sup: 27 }
+const SLIDE = { req: 5, home: 6, daily: 7, onb: 8, att: 9, mob: 10, pay: 11, inc: 12, abs: 13, pip: 14, lv: 15, ntc: 16, ast: 17, ven: 18, wage: 19, dash: 20, mc: 21, demo: 22, int: 23, impl: 24, com: 25, sup: 26, stat: 29, real: 30 }
 
 type Req = { c: string; name: string; how: string; st: 'Live' | 'Configured' | 'We build'; s: number | string }
 const REQS: { g: string; items: Req[] }[] = [
   { g: '1 · Core HRMS modules', items: [
     { c: '1.1', name: 'Employee onboarding, with identity, PAN and bank verification', how: 'Joining on WhatsApp or app; photo ID with a live selfie, PAN check, ₹1 bank check', st: 'Live', s: SLIDE.onb },
     { c: '1.2', name: 'Attendance tracking', how: 'Geo-tagged check-in with face on the phone, or hours from your app; live count by hub', st: 'Live', s: `${SLIDE.att}–${SLIDE.mob}` },
-    { c: '1.3', name: 'Payroll management', how: 'From attendance: guaranteed pay, incentives, EPF, ESI, PT, LWF, payslips, F&amp;F', st: 'Live', s: `${SLIDE.pay}–${SLIDE.stat}` },
+    { c: '1.3', name: 'Payroll management', how: 'From attendance: guaranteed pay, incentives, EPF, ESI, PT, LWF, payslips, F&amp;F', st: 'Live', s: `${SLIDE.pay}, ${SLIDE.stat}` },
     { c: '1.4', name: 'Mid-month incentive tracking', how: 'Your rules on our engine; earnings so far on her phone; closed cycle feeds payroll', st: 'Configured', s: SLIDE.inc },
     { c: '1.5', name: 'Absconding and termination', how: 'Termination with approvals is live; your absconding steps are set up as rules', st: 'Configured', s: SLIDE.abs },
     { c: '1.6', name: 'Performance improvement plans', how: 'Goals from real data, weekly check-ins, a dated outcome with sign-offs', st: 'Live', s: SLIDE.pip },
@@ -282,7 +282,7 @@ const reqTable = `
   ${REQS.map((g) => `<div class="g">${g.g}</div>${g.items.map((r) => `<div class="c">${r.c}</div><div class="m">${r.name}</div><div>${r.how}</div><div class="st"><span class="${r.st === 'Live' ? 'live' : r.st === 'We build' ? 'bld' : 'cfg'}">${r.st}</span></div><div class="sl">${r.s}</div>`).join('')}`).join('')}
 </div>`
 
-export const snabbitSlides: SlideDef[] = [
+const baseSlides: SlideDef[] = [
   {
     id: 'sn1', theme: 'darker', title: 'Cover',
     notes: n([
@@ -295,13 +295,13 @@ export const snabbitSlides: SlideDef[] = [
     <div class="tel center" style="padding-top:0">
       <div class="tel-coverwrap">
         <div class="tel-covertext">
-          <span class="kick">BetterPlace × Snabbit · HRMS demonstration · 8 December 2026</span>
+          <span class="kick">BetterPlace × Snabbit · HRMS · December 2026</span>
           <h1>Every Snabbit expert, from joining day to relieving letter, <em>on one record.</em></h1>
-          <p>Onboarding, attendance, leave, payroll with maker–checker, mid-month incentives, PIPs, notice periods, absconding, assets, staffing-partner documents and wage-change alerts. One system for HR, ops and finance, inside the expert app she already uses, or ours.</p>
+          <p>Onboarding, attendance, leave, payroll with maker–checker, mid-month incentives, PIPs, notice periods, absconding, assets, staffing-partner documents and wage-change alerts. One system for HR, ops and finance. Experts use it inside your app or ours.</p>
           <div class="tel-nums" style="margin-top:24px">
             <div><div class="n">13</div><div class="l">Of your requirements, each shown in the product</div></div>
-            <div><div class="n">15,000</div><div class="l">Zepto frontline workers on goBetter attendance</div></div>
-            <div><div class="n">500K</div><div class="l">Workers a month on one record at Reliance</div></div>
+            <div><div class="n">967</div><div class="l">Zepto sites on goBetter attendance</div></div>
+            <div><div class="n">50M</div><div class="l">Attendance check-ins a month on goBetter</div></div>
           </div>
         </div>
         ${coverRing(['Join', 'Attend', 'Leave', 'Incentive', 'Pay', 'Perform', 'Assets', 'Exit'], ['one', 'expert record'], false)}
@@ -312,7 +312,7 @@ export const snabbitSlides: SlideDef[] = [
   {
     ...plainSlide('sn2', 'light', 'Agenda and your questions',
       'Today · your agenda, and where each of your six questions is answered',
-      'We follow your requirement document in its own order, <em>then answer your six questions one by one.</em>',
+      'We’ll go through your 13 requirements in your order, <em>then your six questions.</em>',
       `<div class="sn-idx">
         <div class="col">
           <div class="lbl">Your six questions</div>
@@ -327,9 +327,9 @@ export const snabbitSlides: SlideDef[] = [
           <div class="lbl">The next hour</div>
           <div class="ag" style="--d:.15s"><span class="t">5 min</span><span><b>Who we are</b> and what we understand about Snabbit’s workforce.</span></div>
           <div class="ag" style="--d:.2s"><span class="t">30 min</span><span><b>Your 13 requirements</b>, in your numbering, each with the product on screen. The ▶ chip marks where we switch to the live product.</span></div>
-          <div class="ag" style="--d:.25s"><span class="t">10 min</span><span><b>Live walkthrough</b>: one expert from joining to exit, then the payroll approval trail.</span></div>
+          <div class="ag" style="--d:.25s"><span class="t">10 min</span><span><b>Live walkthrough</b>: one HR admin’s day in the Snabbit demo instance.</span></div>
           <div class="ag" style="--d:.3s"><span class="t">15 min</span><span><b>Your questions 3 to 6</b>: integrations, plan, commercials, support. Then Q&amp;A.</span></div>
-          <div class="tel-band light" style="margin-top:10px"><span class="bl">About the screens</span><p>Product views use a fictional Mumbai set-up. <b>Sample data, not Snabbit figures.</b></p></div>
+          <div class="tel-band light" style="margin-top:10px"><span class="bl">About the screens</span><p>Every product screen comes from <b>a Snabbit demo instance</b> we set up for today: your cities, hubs and roles, with demo figures.</p></div>
         </div>
       </div>`),
     notes: n([
@@ -361,7 +361,7 @@ export const snabbitSlides: SlideDef[] = [
         </div>
         <div class="tel-time">
           <div class="ev" style="--d:.2s"><b>Zepto</b><span>Quick commerce. 15,000 frontline workers across 967 sites in 22 cities, geo attendance with spoof detection and a live dashboard. 40% cost saving, client-reported.</span></div>
-          <div class="ev" style="--d:.3s"><b>Reliance</b><span>500,000+ workers a month across 3,000+ staffing vendors on one record: onboarding, attendance, payroll and vendor PF and ESI checks.</span></div>
+          <div class="ev" style="--d:.3s"><b>Reliance</b><span>500,000+ people a month on one record: onboarding, attendance, payroll and learning, in 14 languages.</span></div>
           <div class="ev" style="--d:.4s"><b>Verification</b><span>20M+ candidates verified. Identity, PAN and bank checks run inside the same record.</span></div>
           <div class="ev" style="--d:.5s"><b>2026</b><span>AI agents for joining, reminders and employee questions, inside the same platform.</span></div>
         </div>
@@ -389,13 +389,13 @@ export const snabbitSlides: SlideDef[] = [
   {
     ...plainSlide('sn5', 'light', 'Your requirements, mapped',
       'Your questions 1 and 2 · module-wise coverage, and what is live versus configured',
-      'All 13 requirements are covered. <em>9 run today, 3 we configure, 1 we build for Snabbit.</em>',
+      'All 13 are covered: <em>9 work today, 3 we set up for you, 1 we build.</em>',
       `<div>
         ${reqTable}
         <div class="foot" style="margin-top:8px"><b>Live</b>: in the product today, switched on for you. <b>Configured</b>: built from live modules during implementation (your rules, letters, approval levels, data from your app), included in the plan. <b>We build</b>: new for Snabbit, scoped and priced in the proposal.</div>
       </div>`),
     notes: n([
-      'This answers questions 1 and 2 together. Read the five “Configured” rows aloud yourself.',
+      'This answers questions 1 and 2 together. Read the three “Configured” rows and the “We build” row aloud yourself.',
       '“Configured” is not unfinished software: it means we set it up to Snabbit’s rules during implementation.',
       'If they ask for something not on this list, write it down and answer in the follow-up. Do not promise on the spot.',
     ]),
@@ -406,7 +406,7 @@ export const snabbitSlides: SlideDef[] = [
       'What your team opens every morning · the HR admin’s home',
       'One sidebar for every module, <em>and what needs you today on the first screen.</em>',
       `<div class="sn-two" style="grid-template-columns:1.55fr .45fr;align-items:start">
-        ${shot('assets/product/snabbit/home.jpg', 'goBetter · Snabbit · HR admin home', 'Snabbit prototype · sample data', { h: '405px' })}
+        ${shot('assets/product/snabbit/home.jpg', 'goBetter · Snabbit · HR admin home', 'Snabbit demo instance', { h: '405px' })}
         <div class="sn-side">
           <div class="lbl">On this screen</div>
           <div class="it"><b>Every module, one sidebar</b>Counts show where something is waiting: 17 absconding cases, 9 overdue returns.</div>
@@ -416,8 +416,25 @@ export const snabbitSlides: SlideDef[] = [
         </div>
       </div>`),
     notes: n([
-      'Open the prototype here if the room wants to see it move: click a task, approve, undo.',
-      'Say it once: “This is a Snabbit set-up with sample data, built on the goBetter design.”',
+      'Open the demo instance here if the room wants to see it move: click a task, approve, undo.',
+      'Say it once: “This is a Snabbit demo instance with demo figures.”',
+    ]),
+  },
+
+  {
+    ...plainSlide('sn5d', 'light', 'Everyday HR',
+      'Everyday HR · the work your team does every week, in one place',
+      'Rosters, letters, approvals and people, <em>without a spreadsheet or an email chain.</em>',
+      `<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        ${shot('assets/product/snabbit/attend_roster.jpg', 'Rosters · publish the week, experts see it on the app', 'Snabbit demo instance', { h: '178px' })}
+        ${shot('assets/product/snabbit/onboard_letters.jpg', 'Letters · offer to relieving, signed on the phone', 'Snabbit demo instance', { h: '178px' })}
+        ${shot('assets/product/snabbit/settings_approvals.jpg', 'Approval chains · set once, with time limits', 'Snabbit demo instance', { h: '178px' })}
+        ${shot('assets/product/snabbit/employees_SNB-MUM-11206.jpg', 'Every person · one profile from joining to exit', 'Snabbit demo instance', { h: '178px' })}
+      </div>
+      <div class="foot" style="margin-top:8px">Your HR admins change rosters, letters, approval chains and policies themselves, with an audit log. No ticket to us.</div>`),
+    notes: n([
+      'This slide is for the HR team’s daily life, not compliance. Click any of these in the demo instance if they want to see it.',
+      'If they ask “can we change it ourselves?”: rosters, letters, approval chains and policies are settings their HR admins edit, with an audit log.',
     ]),
   },
 
@@ -426,7 +443,7 @@ export const snabbitSlides: SlideDef[] = [
       id: 'sn6', theme: 'dark', title: '1.1 Onboarding', rail, step: 1, demo: 'Live · joining on WhatsApp',
       kick: 'Requirement 1.1 · employee onboarding',
       h2: 'ID, PAN and bank verified on her phone, <em>before her first shift at the hub.</em>',
-      qLabel: Q, quote: 'Joining at volume runs on photocopies and spreadsheets. A wrong bank account shows up only when salary bounces.',
+      qLabel: Q, quote: 'With thousands of joiners a quarter, documents arrive on WhatsApp and in sheets. One wrong bank account means a bounced salary.',
       changes: [
         { ic: icons.shield, b: 'Identity check.', t: 'A photo ID and a live selfie, matched to each other. Document numbers are masked on screen.' },
         { ic: icons.card, b: 'PAN and bank checked.', t: 'PAN validated and name-matched; bank account verified with a ₹1 deposit and a name-match score before payroll uses it.' },
@@ -434,7 +451,7 @@ export const snabbitSlides: SlideDef[] = [
       ],
       proof: { n: '20M+', p: 'candidates verified on BetterPlace, with identity checks returning in minutes.' },
       vis: onboardPhones, wide: true,
-      foot: 'WhatsApp and app onboarding, identity check with a live selfie, PAN and bank verification are live. Letter templates are set up with you. Names illustrative.',
+      foot: 'WhatsApp and app onboarding, identity check with a live selfie, PAN and bank verification are live. Letter templates are set up with you.',
     }),
     notes: n([
       'Let the phones animate first. Then: “Rekha consents in Hindi, uploads her ID with a selfie, PAN and bank are checked, she signs her letter. HR touches nothing unless something fails.”',
@@ -455,8 +472,8 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.check, b: 'Corrections with a reason.', t: 'A missed login is fixed from the phone with a reason, approved by the team lead, and kept on the trail.' },
       ],
       proof: { n: '967', p: 'Zepto sites on goBetter attendance with spoof detection, across 22 cities.' },
-      vis: shot('assets/product/snabbit/attend_summary.jpg', 'goBetter Attend · log summary · all cities', 'Snabbit prototype · sample data', { h: '405px' }), flip: true,
-      foot: 'Face and geo attendance, rosters, regularisation and live counts are live. The feed from your expert app is set up in implementation (API). Sample data, not Snabbit figures.',
+      vis: shot('assets/product/snabbit/attend_summary.jpg', 'goBetter Attend · log summary · all cities', 'Snabbit demo instance', { h: '405px' }), flip: true,
+      foot: 'Face and geo attendance, rosters, regularisation and live counts are live. The feed from your expert app is set up in implementation (API). Figures from the Snabbit demo instance.',
     }),
     notes: n([
       'Point at Vikhroli: 7 not logged in, follow-up already running.',
@@ -471,15 +488,15 @@ export const snabbitSlides: SlideDef[] = [
       id: 'sn7m', theme: 'dark', title: '1.2 Attendance and leave on the phone', rail, step: 1, demo: 'Live · expert app',
       kick: 'Requirement 1.2 and 1.7 · on the expert’s phone',
       h2: 'She checks in at the hub with location and face, <em>and applies for leave from the same app.</em>',
-      qLabel: Q, quote: 'Attendance is marked on paper or a register at the hub. Leave is asked for on a call, and nobody can show where or when a shift began.',
+      qLabel: Q, quote: 'Leave is asked for on a call or WhatsApp, and the expert can’t see her own month. Nobody can show where or when a shift began.',
       changes: [
         { ic: icons.map, b: 'Geo-tagged check-in.', t: 'Check-in works only inside the hub’s geofence. Location, time and a live face photo are stamped on the record.' },
         { ic: icons.clock, b: 'Her own month.', t: 'Days present, week offs, leave and late marks on her phone. A missed check-out is fixed with a reason, within your monthly limit.' },
-        { ic: icons.check, b: 'Leave in two taps.', t: 'She sees her balances, applies, and gets the team lead’s answer on the phone. The roster updates itself.' },
+        { ic: icons.check, b: 'Leave, payslips and letters in one app.', t: 'She applies for leave in two taps, downloads her payslip and letters, in her language. The roster updates itself.' },
       ],
       proof: { n: '50M', p: 'attendance check-ins a month run on BetterPlace across 5,000 sites.' },
       vis: mobilePhones, wide: true,
-      foot: 'Geo-fenced face check-in, attendance history, regularisation and mobile leave are live in the goBetter app, which can carry your brand. Screens drawn to match the app; names illustrative.',
+      foot: 'Geo-fenced face check-in, attendance history, regularisation and mobile leave are live in the goBetter app, which can carry your brand. Screens drawn to match the app.',
     }),
     notes: n([
       'Let the phones animate. “Rekha checks in at 7:58 inside the Powai geofence, with a live face check. Her month is on her phone, and leave is two taps.”',
@@ -500,8 +517,8 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.doc, b: 'Payslips, bank file, registers.', t: 'Payslip on the expert’s phone, bank file for your bank, and statutory registers from the same data.' },
       ],
       proof: { n: '−90%', p: 'payroll leakage reported by Reliance once pay ran from verified attendance (client-reported).' },
-      vis: shot('assets/product/snabbit/payroll_run.jpg', 'goBetter Payroll · November run', 'Snabbit prototype · sample data', { h: '405px' }),
-      foot: 'Payroll, statutory computation, payslips, bank files and full and final are live. Pay rules are configured to your structures. Sample data, not Snabbit figures.',
+      vis: shot('assets/product/snabbit/payroll_run.jpg', 'goBetter Payroll · November run', 'Snabbit demo instance', { h: '405px' }),
+      foot: 'Payroll, statutory computation, payslips, bank files and full and final are live. Pay rules are configured to your structures. Figures from the Snabbit demo instance.',
     }),
     notes: n([
       'Key line: “Payroll is only as good as attendance. Here they are one record.”',
@@ -518,7 +535,7 @@ export const snabbitSlides: SlideDef[] = [
       'Set the labour-law rules once for each state. <em>EPF and ESI are worked out in every pay run.</em>',
       `<div>
         ${statMock}
-        <div class="foot" style="margin-top:10px">EPF, ESI, PT and LWF computation, minimum-wage checks, statutory registers and wage slips are live. Return files follow the EPFO and ESIC portal formats; filing stays with your payroll team. Rule interpretation stays with you and your advisors. Sample data, not Snabbit figures.</div>
+        <div class="foot" style="margin-top:10px">EPF, ESI, PT and LWF computation, minimum-wage checks, statutory registers and wage slips are live. Return files follow the EPFO and ESIC portal formats; filing stays with your payroll team. Rule interpretation stays with you and your advisors. Figures from the Snabbit demo instance.</div>
       </div>`, { demo: 'Live · statutory set-up' }),
     notes: n([
       'Walk left to right: rules set once per state, then EPF, then ESI.',
@@ -532,14 +549,13 @@ export const snabbitSlides: SlideDef[] = [
     ...plainSlide('sn8r', 'light', 'In the product today',
       'Requirements 1.2 and 1.3 · screens from the goBetter product today',
       'The rules behind attendance and payroll, <em>as they look in the product your team will use.</em>',
-      `<div class="grid2-real" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-        ${shot('assets/product/clms/policy-engine.jpg', 'Attendance rules · set once per organisation', 'Real screen · demo org', { h: '172px' })}
-        ${shot('assets/product/clms/wage-guardrail.jpg', 'A salary below the floor is refused', 'Real screen · demo org', { h: '172px' })}
-        ${shot('assets/product/clms/pongal-bonus-component.jpg', 'One-time bonus with PF, ESI, PT and tax switches', 'Real screen · demo org', { h: '172px' })}
-        ${shot('assets/product/snabbit/real-recon.jpg', 'Partner PF and ESI reconciliation by period', 'Real screen · demo org', { h: '172px' })}
+      `<div class="grid2-real" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+        ${shot('assets/product/clms/policy-engine.jpg', 'Attendance rules · set once per organisation', 'Real screen · demo org', { h: '330px' })}
+        ${shot('assets/product/clms/wage-guardrail.jpg', 'Salary below the floor is refused', 'Real screen · demo org', { h: '330px' })}
+        ${shot('assets/product/clms/pongal-bonus-component.jpg', 'One-time bonus with statutory switches', 'Real screen · demo org', { h: '330px' })}
       </div>`),
     notes: n([
-      'These four are real product screens from our demo organisation, not the prototype.',
+      'These three are screens from our live demo organisation. Keep for the question “show me the platform today”.',
       'Use them to answer “is this real?”: attendance rules, the wage floor guardrail, a one-time bonus with statutory switches, and partner reconciliation.',
     ]),
   },
@@ -556,8 +572,8 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.chart, b: 'Forecast for finance.', t: 'Payout so far and the projected cycle cost by hub and city, before the cycle closes. The closed cycle goes to payroll.' },
       ],
       proof: { n: '1', p: 'engine for every scheme, with maker–checker approval and a locked period before payout.' },
-      vis: shot('assets/product/snabbit/incentives_cycle.jpg', 'goBetter Incentives · 1–15 Dec cycle', 'Snabbit prototype · sample data', { h: '405px' }), wide: true,
-      foot: 'The incentive engine, employee earnings view and approvals are live. Your schemes and the job and rating feed from your app are configured in implementation. Sample data, not Snabbit figures.',
+      vis: shot('assets/product/snabbit/incentives_cycle.jpg', 'goBetter Incentives · 1–15 Dec cycle', 'Snabbit demo instance', { h: '405px' }), wide: true,
+      foot: 'The incentive engine, employee earnings view and approvals are live. Your schemes and the job and rating feed from your app are configured in implementation. Figures from the Snabbit demo instance.',
     }),
     notes: n([
       'This is likely the most interesting slide for ops. Point at the card: ₹1,920 earned, 16 jobs to the next ₹600.',
@@ -578,8 +594,8 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.card, b: 'Into full and final.', t: 'Earned pay, open items and the settlement handled in the next run, under your policy.' },
       ],
       proof: { n: 'Day 2', p: 'is when the first follow-up starts, instead of at month-end attendance review.' },
-      vis: shot('assets/product/snabbit/separation_absconding_ABS-0931.jpg', 'goBetter Separation · absconding case, day 5', 'Snabbit prototype · sample data', { h: '400px' }), flip: true,
-      foot: 'Separation, termination with approvals and letters are live. Your absconding timeline and notices are configured as rules. Names illustrative. Policy and legal wording stay with you.',
+      vis: shot('assets/product/snabbit/separation_absconding_ABS-0931.jpg', 'goBetter Separation · absconding case, day 5', 'Snabbit demo instance', { h: '400px' }), flip: true,
+      foot: 'Separation, termination with approvals and letters are live. Your absconding timeline and notices are configured as rules. Policy and legal wording stay with you.',
     }),
     notes: n([
       'Point at the four-day strip: it is their policy, not ours. They set the days.',
@@ -600,8 +616,8 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.check, b: 'A dated outcome.', t: 'Close, extend, or move to separation, signed off by the levels you choose. It links straight to 1.5 if needed.' },
       ],
       proof: { n: '30', p: 'days, 60 or 90: the plan length, goals and sign-off levels are yours to set per role.' },
-      vis: shot('assets/product/snabbit/performance_pip_PIP-0412.jpg', 'goBetter Performance · improvement plan', 'Snabbit prototype · sample data', { h: '405px' }),
-      foot: 'Improvement plans are live: goals, weekly check-ins, acknowledgement on the app, outcome and sign-offs. Plan length and sign-off levels follow your policy. Names illustrative.',
+      vis: shot('assets/product/snabbit/performance_pip_PIP-0412.jpg', 'goBetter Performance · improvement plan', 'Snabbit demo instance', { h: '405px' }),
+      foot: 'Improvement plans are live: goals, weekly check-ins, acknowledgement on the app, outcome and sign-offs. Plan length and sign-off levels follow your policy.',
     }),
     notes: n([
       'Keep this short unless they lean in.',
@@ -621,8 +637,8 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.warn, b: 'Peak-day warning.', t: 'When a hub crosses your threshold on a busy day, the approver sees it first. The approver still decides.' },
       ],
       proof: { n: '1', p: 'calendar for roster, leave and payroll, so approved leave is never rostered and always paid right.' },
-      vis: shot('assets/product/snabbit/attend_leave.jpg', 'goBetter Attend · leave approvals', 'Snabbit prototype · sample data', { h: '405px' }), flip: true,
-      foot: 'Leave policies, holidays, weekly offs and approvals are live. The peak-day threshold is set from your demand calendar. Names illustrative.',
+      vis: shot('assets/product/snabbit/attend_leave.jpg', 'goBetter Attend · leave approvals', 'Snabbit demo instance', { h: '405px' }), flip: true,
+      foot: 'Leave policies, holidays, weekly offs and approvals are live. The peak-day threshold is set from your demand calendar.',
     }),
     notes: n([
       'Read the red row: weekend leave above the 8% warning level at Powai.',
@@ -642,8 +658,8 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.doc, b: 'Letters at the end.', t: 'Relieving and experience letters generated after clearance, and kept on the record.' },
       ],
       proof: { n: '0', p: 'retyping between resignation, clearance and full and final. One record carries the dates.' },
-      vis: shot('assets/product/snabbit/separation_notice.jpg', 'goBetter Separation · resignations and notice', 'Snabbit prototype · sample data', { h: '405px' }),
-      foot: 'Resignation, approvals, notice period and full and final are live. Notice rules by role and letter templates are set up with you. Names illustrative.',
+      vis: shot('assets/product/snabbit/separation_notice.jpg', 'goBetter Separation · resignations and notice', 'Snabbit demo instance', { h: '405px' }),
+      foot: 'Resignation, approvals, notice period and full and final are live. Notice rules by role and letter templates are set up with you.',
     }),
     notes: n([
       'Point at the waiver row: the city head asks, HR decides.',
@@ -663,28 +679,28 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.lock, b: 'Device tracking.', t: 'Phones and laptops check in, show by hub, and lock when someone leaves. Unreturned items go to full and final.' },
       ],
       proof: { n: '1', p: 'list of who holds what, for HR, IT and finance, instead of three sheets.' },
-      vis: shot('assets/product/snabbit/assets_register.jpg', 'goBetter Assets · register (built for Snabbit)', 'Snabbit prototype · sample data', { h: '405px' }), flip: true,
-      foot: 'Exit clearance is live. Asset and device tracking is built for Snabbit to this requirement, in the implementation plan and scoped in the proposal. Sample data, not Snabbit figures.',
+      vis: shot('assets/product/snabbit/assets_register.jpg', 'goBetter Assets · register (built for Snabbit)', 'Snabbit demo instance', { h: '405px' }), flip: true,
+      foot: 'Exit clearance is live. Asset and device tracking is built for Snabbit to this requirement, in the implementation plan and scoped in the proposal. Figures from the Snabbit demo instance.',
     }),
     notes: n([
-      'Say plainly: we build this for Snabbit. Register on the employee record, device tracking (last check-in, location by hub, lock on exit) and returns in exit clearance. Procurement, warranty and depreciation stay in their IT tool. Show it in the prototype: /studio/snabbit#/assets/register.',
+      'Say plainly: we build this for Snabbit. Register on the employee record, device tracking (last check-in, location by hub, lock on exit) and returns in exit clearance. Procurement, warranty and depreciation stay in their IT tool. Show it in the demo instance: /studio/snabbit#/assets/register.',
     ]),
   },
 
   {
     ...problemSlide({
-      id: 'sn15', theme: 'darker', title: '2.1 Vendor documentation', rail, step: 2, demo: 'Live · partner portal',
+      id: 'sn15', theme: 'light', title: '2.1 Vendor documentation', rail, step: 2, demo: 'Live · partner portal',
       kick: 'Requirement 2.1 · vendor documentation and records',
-      h2: 'A challan upload proves nothing until it is matched, <em>person by person, every month.</em>',
+      h2: 'Every partner’s invoices, challans, UTRs and letters in one place, <em>checked each month.</em>',
       qLabel: Q, quote: 'Partners send invoices, challans and payment proofs by email. Nobody checks that every person was actually paid and covered.',
       changes: [
         { ic: icons.doc, b: 'One portal per partner.', t: 'Invoices, PF and ESI challans, salary UTRs, group medical cover, and offer, experience, relieving and revision letters, each with a due date.' },
         { ic: icons.search, b: 'Matched to each person.', t: 'Challans are read by OCR and matched to each person; UTRs to the salary file; medical cover to joining dates.' },
         { ic: icons.warn, b: 'Gaps flagged to you.', t: 'Short PF, a missing UTR or a joiner without cover is flagged with evidence. You decide whether to hold the invoice.' },
       ],
-      proof: { n: '−80%', p: 'vendor non-compliance reported by Reliance across 3,000+ vendors (client-reported).' },
-      vis: shot('assets/product/snabbit/vendors_partners.jpg', 'goBetter Vendors · staffing partner documents', 'Snabbit prototype · sample data', { h: '405px' }),
-      foot: 'Partner portal, document management with expiry alerts, challan OCR and matching are live. UTR and medical-cover checks are configured on the same portal. Partner names withheld; sample data.',
+      proof: { n: '1', p: 'portal per partner, with each document matched to the people it covers.' },
+      vis: shot('assets/product/snabbit/vendors_partners.jpg', 'goBetter Vendors · staffing partner documents', 'Snabbit demo instance', { h: '405px' }),
+      foot: 'Partner portal, document management with expiry alerts, challan OCR and matching are live. UTR and medical-cover checks run on the same portal, set up for your partners. Partner names withheld.',
     }),
     notes: n([
       'Key line: “If a partner short-pays PF, the liability can come back to you. We show it in the same month.”',
@@ -705,8 +721,8 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.chart, b: 'What it costs.', t: 'The monthly cost of the change for HR and finance, then revision letters and the next payroll check the new floor.' },
       ],
       proof: { n: '6', p: 'states behind your five cities today (Delhi NCR alone spans three), with new ones added as you open cities.' },
-      vis: shot('assets/product/snabbit/compliance_wages.jpg', 'goBetter Compliance · wage changes', 'Snabbit prototype · sample data', { h: '355px' }), flip: true,
-      foot: 'Minimum-wage tables and the payroll floor check are live. The alert with affected people and cost is configured for Snabbit. The notice shown is an example. Interpretation stays with you and your advisors.',
+      vis: shot('assets/product/snabbit/compliance_wages.jpg', 'goBetter Compliance · wage changes', 'Snabbit demo instance', { h: '355px' }), flip: true,
+      foot: 'Minimum-wage tables and the payroll floor check are live. The alert with affected people and cost is configured for Snabbit. Interpretation stays with you and your advisors.',
     }),
     notes: n([
       'The notice on screen is an example, not a real notification. Say so if asked.',
@@ -727,8 +743,8 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.check, b: 'Approvals by level.', t: 'Leave, terminations, waivers, incentive rule changes and payroll, each with the chain you define and a time limit.' },
       ],
       proof: { n: '5', p: 'levels by default, team lead to head office, each seeing only its own part.' },
-      vis: shot('assets/product/snabbit/reports_dashboards.jpg', 'goBetter Reports · by level and function', 'Snabbit prototype · sample data', { h: '410px' }), wide: true,
-      foot: 'Role-based dashboards, embedded analytics and multi-level approvals are live. Live counts sit on operational screens; analytics refresh on a short cycle. Sample data, not Snabbit figures.',
+      vis: shot('assets/product/snabbit/reports_dashboards.jpg', 'goBetter Reports · by level and function', 'Snabbit demo instance', { h: '410px' }), wide: true,
+      foot: 'Role-based dashboards, embedded analytics and multi-level approvals are live. Live counts sit on operational screens; analytics refresh on a short cycle. Figures from the Snabbit demo instance.',
     }),
     notes: n([
       'This is the climax: the earlier slides show up here. Read two items: 7 approvals waiting, Partner A missing UTRs.',
@@ -748,8 +764,8 @@ export const snabbitSlides: SlideDef[] = [
         { ic: icons.lock, b: 'Locked after approval.', t: 'A closed period needs a fresh approval to change. Before and after values, who and when, kept for audit.' },
       ],
       proof: { n: '3', p: 'levels by default; add a city-level checker or a finance sign-off above a set amount.' },
-      vis: shot('assets/product/snabbit/payroll_trail.jpg', 'goBetter Payroll · maker–checker trail', 'Snabbit prototype · sample data', { h: '405px' }), wide: true,
-      foot: 'Role-based payroll approval, period lock and audit trail are live. Role names, variance thresholds and levels are set to your policy. Sample data.',
+      vis: shot('assets/product/snabbit/payroll_trail.jpg', 'goBetter Payroll · maker–checker trail', 'Snabbit demo instance', { h: '405px' }), wide: true,
+      foot: 'Role-based payroll approval, period lock and audit trail are live. Role names, variance thresholds and levels are set to your policy.',
     }),
     notes: n([
       'Point at the “sent back once” row: the checker caught 4 missing joining bonuses. That is maker–checker working.',
@@ -759,30 +775,30 @@ export const snabbitSlides: SlideDef[] = [
 
   {
     ...plainSlide('sn19', 'darker', 'Live walkthrough',
-      'Live walkthrough · one expert, joining to exit, then the payroll trail',
-      'Now the same flow in the product. <em>One expert, start to finish, in ten minutes.</em>',
+      'Live walkthrough · the Snabbit demo instance',
+      'Now the same flow, live. <em>One HR admin’s day, start to finish, in ten minutes.</em>',
       `<div class="ih-demo" style="display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start">
         <div class="go" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px 24px">
-          <div style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)">In the product</div>
-          <p style="margin:10px 0 0;font-size:.9rem;line-height:1.55;color:rgba(255,255,255,.85)">goBetter, logged in as a Snabbit HR admin on a demo organisation set up as Mumbai, with hubs, shifts, pay structures and two staffing partners.</p>
-          <p style="margin:10px 0 0;font-size:.9rem;line-height:1.55;color:rgba(255,255,255,.85)">Sample data, not Snabbit figures. We will set up your own sandbox with your rules after today.</p>
-          <p style="margin:14px 0 0;font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.75)">Snabbit prototype, including asset tracking:</p><div style="font-family:var(--mono);font-size:13px;color:var(--yellow);margin-top:4px">betterplace.co.in/studio/snabbit</div><a href="https://www.betterplace.co.in/studio/snabbit" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-family:var(--disp);font-weight:700;font-size:.86rem;color:var(--ink);background:var(--yellow);border-radius:10px;padding:8px 14px;text-decoration:none">Open the prototype →</a>
+          <div style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)">Snabbit demo instance</div>
+          <p style="margin:10px 0 0;font-size:.9rem;line-height:1.55;color:rgba(255,255,255,.85)">Logged in as a Snabbit HR admin, with your five cities, hubs, shifts, pay structures and two staffing partners set up. Switch role to see a city head, payroll admin or hub manager.</p>
+          <p style="margin:10px 0 0;font-size:.9rem;line-height:1.55;color:rgba(255,255,255,.85)">Demo figures. After today we set up a sandbox with your own rules and a month of your data.</p>
+          <div style="font-family:var(--mono);font-size:13px;color:var(--yellow);margin-top:4px">betterplace.co.in/studio/snabbit</div><a href="https://www.betterplace.co.in/studio/snabbit" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-family:var(--disp);font-weight:700;font-size:.86rem;color:var(--ink);background:var(--yellow);border-radius:10px;padding:8px 14px;text-decoration:none">Open the demo instance →</a>
         </div>
         <ol class="sn-steps" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
           ${[
-            ['Join', 'Rekha joins on her phone: ID and selfie, PAN, bank, signed letter (1.1).'],
-            ['Attend and leave', 'Her shift hours at Powai, a missed login fixed, a leave request approved (1.2, 1.7).'],
-            ['Incentive', 'Her earnings so far this cycle and the next slab (1.4).'],
-            ['Payroll', 'The November run: maker submits, checker sends back, approver releases (1.3, 4.2).'],
-            ['Partners', 'A partner’s challan matched per person, a missing UTR flagged (2.1).'],
-            ['Exit', 'A resignation with notice, asset return and full and final; then an absconding case (1.8, 1.9, 1.5).'],
+            ['Home', 'Tasks approved with undo, today’s attendance, search anything with Ctrl K (4.1).'],
+            ['Join and attend', 'A joiner’s ID, PAN and bank checks, the Powai roster, a leave request (1.1, 1.2, 1.7).'],
+            ['Pay', 'Mid-month incentives, then the November run: checker approves, approver releases, a payslip (1.3, 1.4, 4.2).'],
+            ['Perform', 'Sneha’s improvement plan: goals from data, check-ins, record the outcome (1.6).'],
+            ['Exit', 'A notice waiver, the asset register, an absconding case from safety check to notice (1.5, 1.8, 1.9).'],
+            ['Partners and rules', 'A partner’s missing UTRs, the Maharashtra wage change and its 214 people (2.1, 3.1).'],
           ].map(([b, t], i) => `<li style="--d:${(0.1 + i * 0.08).toFixed(2)}s;display:grid;grid-template-columns:30px 1fr;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;font-size:.86rem;line-height:1.45;color:rgba(255,255,255,.85);animation:telpop .45s var(--ease) both;animation-delay:var(--d)"><span style="font-family:var(--disp);font-weight:800;color:var(--yellow);font-size:1.15rem">${i + 1}</span><span><b style="color:#fff">${b}.</b> ${t}</span></li>`).join('')}
         </ol>
       </div>`),
     notes: n([
-      '<b>10 minutes.</b> Follow the six steps; do not explore beyond them.',
-      'Before the meeting: check the demo org is logged in, the Mumbai hubs and two partners exist, and no other client’s name appears anywhere on screen.',
-      'If a screen is not set up in the demo org (PIP, assets), show it on the slide instead and say it is configured in implementation.',
+      '<b>10 minutes.</b> Open betterplace.co.in/studio/snabbit in a fresh tab. Follow the six steps.',
+      'Call it a demo instance. Every button works, downloads give real files, and approvals can be undone, so you can click freely.',
+      'Refresh the page to reset everything before the next run.',
     ]),
   },
 
@@ -811,7 +827,7 @@ export const snabbitSlides: SlideDef[] = [
           <div class="it"><b>REST APIs and webhooks</b>Through our API gateway, authenticated and rate-limited, over TLS 1.2+.</div>
           <div class="it"><b>Files and SFTP</b>For bank files, accounts journals and bulk loads.</div>
           <div class="it"><b>Live connectors</b>SAP, Oracle, SAP SuccessFactors, Darwinbox; Azure AD and any SAML 2.0 sign-in.</div>
-          <div class="it"><b>Anything else</b>Our integration team builds it in implementation, scoped by person-days in the proposal.</div>
+          <div class="it"><b>Anything else</b>A sandbox for your tech team from week 1; anything new is built in implementation and scoped in the proposal.</div>
         </div>
       </div>`),
     notes: n([
@@ -918,4 +934,17 @@ export const snabbitSlides: SlideDef[] = [
       'End: “I’ll send this deck link today.”',
     ]),
   },
+]
+
+const APPX = ['sn8s', 'sn8r']
+export const snabbitSlides: SlideDef[] = [
+  ...baseSlides.filter((x) => !APPX.includes(x.id)),
+  {
+    ...plainSlide('snappx', 'darker', 'Appendix',
+      'Appendix · for questions',
+      'Statutory detail and screens from the live platform, <em>if the room asks.</em>',
+      `<div class="tel-band" style="margin-top:10px"><p style="color:rgba(255,255,255,.8);font-size:1rem">EPF, ESI, PT, LWF and labour-law set-up (slide ${SLIDE.stat}) · screens from the live platform today (slide ${SLIDE.real})</p></div>`),
+    notes: n(['Only go here if payroll or compliance questions come up.']),
+  },
+  ...APPX.map((id) => baseSlides.find((x) => x.id === id)!),
 ]
