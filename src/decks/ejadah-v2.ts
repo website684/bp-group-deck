@@ -2,7 +2,7 @@ import type { SlideDef } from '../lib/types'
 import { icons } from './html'
 import { bar, row, problemSlide, plainSlide, phoneShots, shot } from './story-kit'
 import { ejadahSlides } from './ejadah'
-import { rvCover, rvStatus, rvAdoption, rvChallenges, rvTrack, rvDivider, rvHiringMap, rvProcess, rvHire, rvSkilling, rvGroup, rvClose } from './ejadah-review'
+import { rvCover, rvStatus, rvAdoption, rvChallenges, rvTrack, rvDivider, rvHiringMap, rvAgencyQs, rvProcess, rvHire, rvSkilling, rvGroup, rvClose } from './ejadah-review'
 
 // EJADAH V2 · status-first cut (4 Dec 2026 review, presented by Pravin): what is live, what is pending, your
 // requests, then Hire and Skilling. Earlier: founder-presented cut (Dec 2026). Nine live slides + one optional Dubai Holding slide,
@@ -433,6 +433,6 @@ const platform: SlideDef = {
 // Backup behind the close: what runs today in detail, the seven-step fit, Hire and Skilling depth, JLL, value map, AI.
 export const ejadahV2Slides: SlideDef[] = [
   rvCover, rvStatus, liveToday, rvAdoption, rvChallenges, rvTrack,
-  rvDivider, rvHiringMap, rvProcess, fit, rvHire, demo, rvSkilling, skilling, rvGroup, rvClose,
+  rvDivider, rvHiringMap, rvAgencyQs, rvProcess, fit, rvHire, demo, rvSkilling, skilling, rvGroup, rvClose,
   hire, deploy, platform, valueMap, ai,
 ]
