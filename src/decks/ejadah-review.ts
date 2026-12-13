@@ -419,15 +419,15 @@ export const rvChallenges = slide('rv3', 'light', 'Open challenges',
     ${[
       ['01', 'Costing API integrations', 'Ready · waiting for UAT sign-off', 'The costing, employee-creation and overtime APIs are built and ready. They are waiting for sign-off in user acceptance testing.', 'Costing cannot run from goBetter yet. The legacy system stays on until both systems have run one month side by side.',
         ['Agree a UAT sign-off date with your team', 'Close open UAT defects together, every day', 'Run one month in both systems and reconcile the costing output', 'Switch off the legacy system once the reconciliation is signed off']],
-      ['02', 'Ethical Hiring', 'Overseas flow received · direct-hire requirements next', 'We have your workflow for overseas hires. The requirements for direct hires have not been shared yet.', 'The direct-hire part cannot be built yet, so the Ethical Hiring change cannot be delivered in full.',
-        ['A requirements workshop with your HR team on direct hires', 'Build the overseas flow now, in parallel', 'Freeze the direct-hire requirements and sign off the solution document', 'Deliver the direct-hire flow in the next sprint after sign-off']],
+      ['02', 'Ethical Hiring', 'Overseas flow received · HR workshop set for 10 Dec', 'We have your workflow for overseas hires. The direct-hire requirements workshop with your HR team is scheduled for 10 December.', 'The direct-hire part cannot be built yet, so the Ethical Hiring change cannot be delivered in full.',
+        ['Hold the direct-hire requirements workshop with HR (10 Dec)', 'Build the overseas flow now, in parallel', 'Freeze the direct-hire requirements and sign off the solution document', 'Deliver the direct-hire flow in the next sprint after sign-off']],
     ].map(([no, h, st, status, impact, plan], i) => `<div class="cd" style="--d:${0.1 + i * 0.15}s">
       <div class="hd"><span class="no">${no}</span><div><h4>${h}</h4><em class="rv-chip wip">${st}</em></div></div>
       <div class="si"><div><b>Where it stands</b><span>${status}</span></div><div><b>What it holds up</b><span>${impact}</span></div></div>
       <div class="pl"><b class="rv-lab">Plan</b><ol>${(plan as string[]).map((x) => `<li>${x}</li>`).join('')}</ol></div>
     </div>`).join('')}
   </div>
-  <div class="rv-askbar rv-in" style="--d:.5s"><b>What we ask today</b><span>Committed dates for the costing API UAT sign-off and for the direct-hire requirements.</span></div>`,
+  <div class="rv-askbar rv-in" style="--d:.5s"><b>What we ask today</b><span>Committed dates for the costing API UAT sign-off and for freezing the direct-hire requirements.</span></div>`,
   [
     'Say it plainly: “Time and attendance is live. Two things stand between us and switching off the old system, and we finish both together.”',
     'Costing APIs: the costing, employee-creation and overtime integrations are ready on our side. The step left is UAT sign-off with Noman’s team, then one month run in both systems. Say “costing API”, not payroll: goBetter does not run Ejadah’s payroll.',
@@ -444,7 +444,7 @@ export const rvTrack = slide('rv4', 'light', 'Risks and support',
       ${[
         ['UAT sign-off slips', 'Daily joint triage to close open UAT defects.', `A committed UAT sign-off date: ${B}`],
         ['Costing output differs between systems', 'Reconcile both systems line by line; fix gaps the same week.', 'Finance sign-off on the reconciliation.'],
-        ['Direct-hire requirements arrive late', 'Build the overseas flow now, so only direct hire waits.', `A requirements workshop with HR: ${B}`],
+        ['Direct-hire requirements arrive late', 'Build the overseas flow now, so only direct hire waits.', 'Attend the 10 Dec workshop and freeze the requirements.'],
         ['Day-to-day issues build up', 'A weekly review of open issues with your team.', 'One point of contact at each company.'],
       ].map(([a, b, c], i) => `<div class="r"><b style="--d:${0.08 + i * 0.06}s">${a}</b><span style="--d:${0.08 + i * 0.06}s">${b}</span><span class="ej" style="--d:${0.08 + i * 0.06}s">${c}</span></div>`).join('')}
     </div>
@@ -525,7 +525,7 @@ export const rvHiringMap = slide('rv8', 'darker', 'Where your workforce comes fr
       <div style="--d:.5s"><b>48<em>%</em></b><small>are cleaners or security guards</small></div>
     </div>
   </div>
-  <div class="rv-foot" style="margin-top:4px">2,520 workers in the goBetter upload of 4 Dec 2026, by nationality; plus Sri Lanka, Nigeria, Egypt and 19 more.</div>`,
+  <div class="rv-foot" style="margin-top:4px">2,520 workers in the goBetter upload of 4 Dec 2026, by nationality; plus Sri Lanka, Nigeria, Egypt and 19 more. goBetter records each worker from arrival; agency selection and pre-hiring run offline, so agencies per country are not yet tracked.</div>`,
   [
     '“goBetter records where every worker comes from. In this group of 2,520, almost everyone came from outside the UAE.”',
     'The point for Part 2: recent joiners are mostly recruited abroad (83% of September–November joiners), so interviews, waiting and induction all happen far from the site.',
@@ -687,7 +687,7 @@ export const rvClose: SlideDef = {
           <h4>Two dates, then the people to meet them</h4>
           <ul>
             <li>A date for the costing API UAT sign-off</li>
-            <li>A date for the direct-hire requirements workshop</li>
+            <li>A date to freeze the direct-hire requirements after the 10 Dec workshop</li>
             <li>Finance owners to sign off the reconciliation</li>
             <li>A point of contact for day-to-day issues</li>
           </ul>
