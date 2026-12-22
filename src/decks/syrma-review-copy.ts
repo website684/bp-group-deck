@@ -5,6 +5,7 @@ export const PLAIN: Record<string, [string, string][]> = {
     ['Vendors on one rule engine', 'Contractors managed for Reliance'],
   ],
   'sy2': [
+    ['Auditors and customers will ask why. The answer has to be per worker, per contractor, per month.', 'goBetter can show which workers should be covered and which ones are.'],
     ['About 98% of the people on your lines come through contractors, and the number grew by a quarter in one year.', 'So 98% of the people on your lines come through a contractor.'],
     ['55% of them, 60% of contract women. Every state wage revision under the Code on Wages changes their pay overnight.', 'That is 55% of them. When a state revises its minimum wage, their pay has to change with it.'],
     ['Night-shift consent, transport, maternity and POSH, recorded for every woman on every shift.', 'Night shifts need written consent and safe transport, and customers ask to see both.'],
@@ -140,5 +141,10 @@ export const PLAIN: Record<string, [string, string][]> = {
     ['(41)', '(64)'],
     ['of 41', 'of 64'],
     ['(4)', '(14)'],
+  ],
+  'cmD': [
+    ['The rules your records must prove · the new labour codes and state rules', 'Labour codes · in force since 21 November 2025'],
+    ['every challan matched to every worker, every month.', 'PF and ESI challans matched to each worker, each month.'],
+    ['any register, any day, signed off by the contractor.', 'registers when you need them, signed off by the contractor.'],
   ],
 }

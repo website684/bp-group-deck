@@ -152,6 +152,28 @@ const plan = plainSlide('syr-plan', 'darker', 'Rollout',
   </div></div>`, { glow: true })
 plan.notes = '2 min. Leave with the first plant and an owner’s name.'
 
+const CHECKS: [string, string, string][] = [
+  ['Before the gate pass', 'Contractor licence and headcount', 'If the contractor is over its licence or the licence has lapsed, the pass is not issued.'],
+  ['Before the shift', 'Hours, weekly off and night consent', 'The roster refuses a shift that breaks the daily or weekly limit, or puts a woman on nights without consent.'],
+  ['Before overtime', 'Consent, approval and the quarterly cap', 'Supervisors get a warning near the cap. Overtime is paid at twice the rate.'],
+  ['Before wages', 'Minimum wage by state and skill', 'A rate below the minimum cannot be saved.'],
+  ['Before the vendor bill', 'PF and ESI for each worker', 'Challans are matched to workers. You can hold the bill until the gap is closed.'],
+  ['Before an audit', 'Registers and the annual return', 'Muster roll, wage, overtime and contractor registers come from the same data.'],
+]
+const compliance = plainSlide('syr-100', 'darker', '100% compliance check',
+  '100% compliance check · all workers, all contractors, each month',
+  'We check 100% of your contract workers, <em>not a sample.</em>',
+  `<style>
+  .syr-chk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .syr-chk .c{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--yellow);border-radius:14px;padding:16px 18px}
+  .syr-chk .w{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--yellow)}
+  .syr-chk h4{margin:6px 0;font-family:var(--disp);font-size:17px;color:#fff}
+  .syr-chk p{margin:0;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.82)}</style>
+  <div><div class="syr-chk">${CHECKS.map(([w, h, t]) => `<div class="c"><div class="w">${w}</div><h4>${h}</h4><p>${t}</p></div>`).join('')}</div>
+  <div class="tel-band ghost" style="margin-top:14px"><span class="bl">Why it matters</span><p>If a contractor does not pay wages, PF or ESI, the liability comes to Syrma as the principal employer. These checks show you the gap while you can still act on it.</p></div>
+  <div class="foot" style="margin-top:8px">Limits and consent rules are set for each state with your team. Legal interpretation stays with you and your advisors.</div></div>`, { glow: true })
+compliance.notes = '2 min. The key slide on compliance. Say “we check 100%”, not “we guarantee 100% compliance”.'
+
 export const syrmaReviewSlides: SlideDef[] = [
   take('sy1', '1 min. Who is in the room, and what they want from the 20 minutes.', undefined, (h) => h
     .replace(/<span class="kick">[\s\S]*?<\/span>/, '<span class="kick">goBetter CLMS · Syrma SGS leadership review · December 2026</span>')
@@ -161,6 +183,11 @@ export const syrmaReviewSlides: SlideDef[] = [
   asks,
   reliance,
   bpcl,
+  take('sy2', '1 min. Their own published numbers. Ask how many more workers the new plants will add.',
+    'About 8,250 contract workers run your lines. <em>That is a quarter more than last year.</em>'),
+  take('cmD', '2 min. The four Labour Codes have been in force since 21 November 2025. Pick two cards, not all six.',
+    'The new labour codes, <em>and how goBetter handles each one.</em>'),
+  compliance,
   modules,
   take('cm4', '1 min.', 'Contractor licences and papers, <em>with a warning before they expire.</em>'),
   take('cm6d', '1.5 min. Tie it to their 300 to 400 joiners a day.', 'Onboard 300 to 400 people a day <em>from one upload.</em>'),
