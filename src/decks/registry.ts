@@ -69,7 +69,7 @@ export const decks: DeckDef[] = [
   },
   {
     id: 'syrma-review', title: 'Syrma SGS · leadership review', group: 'story',
-    tagline: '20-minute leadership cut (22 Dec 2026): their numbers, all modules on one slide, key capabilities, three IT slides, next step. Presenter cues on N. Link-only.',
+    tagline: 'Leadership cut (22 Dec 2026) built on the 16 Nov meeting: their eight asks with status, modules one by one, three IT slides, South then North rollout. Presenter cues on N. Link-only.',
     slides: syrmaReviewSlides,
   },
   {
