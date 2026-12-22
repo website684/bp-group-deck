@@ -35,6 +35,7 @@ import { snabbitSlides } from './snabbit'
 import { ejadahSlides } from './ejadah'
 import { ejadahV2Slides } from './ejadah-v2'
 import { syrmaSlides } from './syrma'
+import { syrmaReviewSlides } from './syrma-review'
 import { dtssLmsSlides } from './dtss-story'
 import { smcLmsSlides } from './smc-story'
 import { edelweissSlides } from './edelweiss'
@@ -65,6 +66,11 @@ export const decks: DeckDef[] = [
     id: 'itc-hotels', title: 'ITC Hotels · goBetter for one property', group: 'story',
     tagline: 'One hotel, the full associate journey: hire, verify, onboard, learn (grooming, food and fire safety), rosters with break shifts, attendance, leave, payroll, exit; GM dashboard, AI, Royal Orchid proof, one-property pilot. Presenter cues on N. Link-only.',
     slides: itcHotelsSlides,
+  },
+  {
+    id: 'syrma-review', title: 'Syrma SGS · leadership review', group: 'story',
+    tagline: '20-minute leadership cut (22 Dec 2026): their numbers, all modules on one slide, key capabilities, three IT slides, next step. Presenter cues on N. Link-only.',
+    slides: syrmaReviewSlides,
   },
   {
     id: 'syrma', title: 'Syrma SGS · goBetter CLMS', group: 'story',
