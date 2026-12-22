@@ -127,6 +127,22 @@ const auditUI = `
   ].map(([c, h, k, l, g], i) => `<div class="a" style="--ac:${c};--d:${0.1 + i * 0.1}s"><div class="k">${k}</div><h4>${h}</h4><ul>${(l as string[]).map((x) => `<li>${x}</li>`).join('')}</ul><div class="g">✓ ${g}</div></div>`).join('')}
 </div>`
 
+// Technology overview slides: public/syrma-tech.html, one slide per #hash, framed full-bleed.
+const TECH: [string, 'light' | 'dark' | 'darker', string][] = [
+  ['cloud', 'dark', 'Tech · Cloud, residency, encryption'],
+  ['security', 'light', 'Tech · IT security'],
+  ['dpdp', 'dark', 'Tech · DPDP Act readiness'],
+  ['recovery', 'darker', 'Tech · Business continuity'],
+  ['integrations', 'light', 'Tech · Integrations'],
+  ['nocode', 'dark', 'Tech · Workflows'],
+  ['architecture', 'light', 'Tech · Product architecture'],
+  ['support', 'dark', 'Tech · Support plans'],
+]
+const techSlides: SlideDef[] = TECH.map(([hash, theme, title]) => ({
+  id: `syt-${hash}`, theme, title,
+  html: `<iframe class="tech-frame" src="syrma-tech.html#${hash}" title="${title}" loading="lazy" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent"></iframe>`,
+}))
+
 export const syrmaSlides: SlideDef[] = [
   {
     id: 'sy1', theme: 'darker', title: 'Cover',
@@ -267,6 +283,9 @@ export const syrmaSlides: SlideDef[] = [
 
   pick('cm8b'),
   pick('cm18'), pick('cm19'), pick('cm20'), pick('cm21'),
+
+  // Technology overview for the IT review (from the Uno Minda IT deck, relabelled), one iframe per slide
+  ...techSlides,
 
   plainSlide('sy7', 'darker', 'How this starts',
     'How this starts · one plant now, the new plants next',
