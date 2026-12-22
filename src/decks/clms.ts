@@ -1,6 +1,6 @@
 import type { SlideDef } from '../lib/types'
 import { icons } from './html'
-import { svg, makeRail, bar, row, problemSlide, plainSlide, coverRing, phoneShots, type ProblemSlide } from './story-kit'
+import { svg, makeRail, bar, row, shot, problemSlide, plainSlide, coverRing, phoneShots, type ProblemSlide } from './story-kit'
 import { type PlantCfg, rosterUI, headcountMock } from './attend-kit'
 import {
   clmsSlides as baseSlides, PL as BASE_PL, gateMock, otMock, payrunMock, invoiceMock, regMock, biMock, archMock,
@@ -59,9 +59,38 @@ const tidy = (h: string) => h
 
 // An empty proof number drops the box: use a client number once, not on slide after slide.
 const NONE = { n: '', p: '' }
+/** The smaller features inside each module, shown as a strip under the screen. Sources: knowledge/02, 03, 04, 08 and the live screens. */
+const FEATURES: Record<string, string[]> = {
+  'cl-contractors': ['Contractor login', 'Document approval', 'Expiry reminders', 'Nine contract types', 'Bulk upload', 'Allowed sites', 'Rate cards', 'Licence headcount'],
+  'cl-orders': ['Approval steps', 'Headcount by skill', 'Position codes', 'Cost centres', 'Rate upload in Excel', 'Minimum wage check', 'Validity dates', 'Block or flag'],
+  'cl-hire': ['Openings', 'QR codes', 'WhatsApp apply', 'Screening questions', 'Interviews', 'Offer letters', 'Hiring stages', 'Time to fill'],
+  'cl-bulk': ['Aadhaar', 'PAN', 'UAN', 'Bank account', 'Age check', 'Duplicate check', 'e-Sign', 'Error file', 'Face enrolment', 'Rehire'],
+  'cl-wa': ['No app needed', 'Phone OTP', 'Aadhaar reading', 'UAN fetch', 'Consent', 'Switch language', 'Resume later', 'Voice call for help'],
+  'cl-verify': ['Aadhaar, PAN, licence, passport', 'Address', 'Past jobs and UAN', 'Education', 'Court records', 'Police check', 'Fitness certificate', 'Start in bulk', 'PDF report'],
+  'cl-gate': ['Pass by contract type', 'Renewal', 'Auto-stop', 'Temporary pass', 'Visitor pass', 'Safety video', 'Test', 'PPE photo', 'Insurance check'],
+  'cl-attend': ['Spoof check', 'Location limit', 'Gate devices', 'Offline punches', 'Corrections', 'Approve in bulk', 'Muster roll', 'Attendance report', 'Alerts'],
+  'cl-midnight': ['Shift templates', 'Grace time', 'Half-day rule', 'Late and early marks', 'First and last punch', 'Breaks', 'Week-off work', 'Edit limit', 'Alerts'],
+  'cl-roster': ['Weekly grid', 'Excel upload', 'Weekly offs', 'Leave', 'State holidays', 'Optional holidays', 'Bulk changes', 'Publish'],
+  'cl-women': ['Written consent', 'Withdraw consent', 'Group size', 'State rules', 'POSH training', 'Checked before publishing'],
+  'cl-app': ['Calendar', 'Leave balance', 'Apply for leave', 'Holidays', 'Corrections', 'Payslips', 'Training', 'Grievances', 'AI help'],
+  'cl-ask': ['Payslip', 'Deductions', 'Payment status', 'PF number', 'Leave balance', 'Shift timing', 'Tax declaration', 'Raise a ticket'],
+  'cl-ot': ['Approval before work', 'Approve on phone', 'Worker consent', 'Caps', 'Alerts', 'Pay items that count', 'Overtime register', 'No punch, no overtime'],
+  'cl-wages': ['Salary templates', 'Bulk rate change', 'Arrears', 'Bonus and one-time pay', 'Upload in Excel', 'Payslips', 'Bank file', 'Final settlement', 'Month lock'],
+  'cl-tax': ['PF', 'ESI', 'Professional tax', 'Labour welfare fund', 'Income tax declaration', 'Perquisites', 'Loans', 'Arrears', 'Reimbursements'],
+  'cl-pf': ['Contractor upload', 'Challan reading', 'UAN match', 'ESI match', 'Short payment', 'Late deposit', 'Wage register upload', 'Upload history', 'Notices'],
+  'cl-bills': ['Shifts billed', 'Shifts worked', 'Rate check', 'Headcount check', 'Service charge by vendor code', 'Bill on hold', 'Raise invoice', 'Send to SAP'],
+  'cl-registers': ['Contractors', 'Workers', 'Muster roll', 'Wages', 'Overtime', 'Wage slips', 'Annual return', 'Contractor sign-off', 'Change log'],
+  'cl-dash': ['By plant', 'By contractor', 'By month', 'Open the detail', 'Due dates', 'Bills on hold', 'Export'],
+  'cl-score': ['Attendance', 'Attrition', 'Time to fill', 'PF and ESI record', 'Plant rating', 'Approval', 'Monthly report'],
+  'cl-train': ['Short videos', 'Quizzes', 'Certificates', 'Expiry and refreshers', 'Reminders', 'AI tutor', 'Translation', 'Who is due'],
+  'cl-bi': ['Filter by state, plant, shift', 'Absence', 'Headcount against plan', 'Overtime near cap', 'Contractor comparison', 'Download', 'Daily data feed'],
+}
+const strip = (id: string) => FEATURES[id] ? `<div class="cl-more"><span class="t">In this module</span>${FEATURES[id].map((f) => `<span class="f">${f}</span>`).join('')}</div>` : ''
+const withStrip = (s: SlideDef): SlideDef => ({ ...s, html: s.html.replace('<div class="foot">', () => `${strip(s.id)}<div class="foot">`) })
+
 const ps = (p: ProblemSlide, notes: string): SlideDef => {
   const s = problemSlide({ rail, qLabel: 'The problem', ...p, vis: tidy(p.vis) })
-  return { ...s, notes, html: s.html.replace('<div class="proof"><div class="n"></div><p></p></div>', '') }
+  return withStrip({ ...s, notes, html: s.html.replace('<div class="proof"><div class="n"></div><p></p></div>', '') })
 }
 const note = (s: SlideDef, notes: string): SlideDef => ({ ...s, notes })
 
@@ -70,7 +99,7 @@ const note = (s: SlideDef, notes: string): SlideDef => ({ ...s, notes })
 const cover: SlideDef = {
   id: 'cl-cover', theme: 'darker', title: 'Cover', notes: 'Ask how many contract workers, contractors and plants they have before you move on.',
   html: `
-  <style>[id^="cl-"] .tel:not(.norail) > .tel-body{grid-template-rows:minmax(0,auto) auto;align-content:start}[id^="cl-"] .tel .foot{opacity:1}[id^="cl-"] .tm-hc .split i{animation:none;transform:none;flex:none;margin:0}[id^="cl-"] .ui-tip::after{left:auto;right:26px}</style>
+  <style>[id^="cl-"] .tel:not(.norail) > .tel-body{grid-template-rows:minmax(0,auto) auto auto;align-content:start;row-gap:14px}.cl-more{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--border)}.cl-more .t{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-right:6px}.cl-more .f{font-size:12.5px;font-weight:600;line-height:1;color:var(--navy);background:#eef2fe;border-radius:99px;padding:6px 11px}.dark .cl-more,.darker .cl-more{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}.dark .cl-more .t,.darker .cl-more .t{color:rgba(255,255,255,.65)}.dark .cl-more .f,.darker .cl-more .f{color:#fff;background:rgba(255,255,255,.12)}[id^="cl-"] .tel .foot{opacity:1}[id^="cl-"] .tm-hc .split{display:block;grid-template-columns:none;gap:0}[id^="cl-"] .tm-hc .split i{animation:none;transform:none;margin:0;float:left;border-radius:0}#cl-modules .tel.norail{padding-top:96px}#cl-train .tm-fan{zoom:.86}#cl-bulk .ui,#cl-roster .ui{zoom:.93}[id^="cl-"] .ui-tip::after{left:auto;right:26px}</style>
   <div class="glow"></div>
   <div class="tel center" style="padding-top:0">
     <div class="tel-coverwrap">
@@ -140,22 +169,27 @@ const compliance = note({ ...c100, html: c100.html
   .replace('Before the vendor bill', 'Before you pay the contractor')
   .replace('Limits and consent rules are set for each state with your team.', 'Limits, caps and consent checks are set up for each state with your team.') }, 'Say “we check 100% of workers”. Do not say “we guarantee 100% compliance”.')
 
-const MODULES: [string, string, string, string][] = [
-  ['Before they join', 'Contractors and work orders', 'Licences, insurance, rates and headcount for each contractor.', 'A gate pass is blocked when a contractor is over its licence.'],
-  ['Joining', 'Hiring and onboarding', 'Bulk upload or WhatsApp, with Aadhaar, bank and UAN checks.', 'Duplicates across contractors are caught.'],
-  ['Joining', 'Verification and gate pass', 'Background checks by role, induction with a test, then the pass.', 'It stops working when a document expires.'],
-  ['On shift', 'Attendance and roster', 'Face, phone or gate devices, with your shifts and weekly offs.', 'You see tomorrow’s gaps today.'],
-  ['On shift', 'Overtime', 'Taken from punches and approved by the supervisor.', 'You see who is close to the cap.'],
-  ['On shift', 'Worker app', 'Attendance, leave, payslips and corrections on the phone.', 'Fewer queues at the time office.'],
-  ['Month end', 'Wages', 'Payroll from approved attendance, with each state’s minimum wage.', 'Rates below the state minimum are caught early.'],
-  ['Month end', 'PF, ESI and contractor bills', 'Challans matched to workers, and bills to attendance.', 'You see a short payment before you pay the bill.'],
-  ['All year', 'Registers and training', 'Statutory registers, safety courses and certificates.', 'You can pull the records when an auditor asks.'],
+const MAP: [string, string, string, string[]][] = [
+  ['Before they join', 'Contractors and orders', 'Who can send workers, how many, and at what rate.', ['Licences and insurance', 'Expiry reminders', 'Headcount limits', 'Rate cards', 'Contractor login', 'Scorecard']],
+  ['Joining', 'Hiring and onboarding', 'From a name on a list to a complete worker file.', ['QR and WhatsApp apply', 'Bulk upload', 'Aadhaar, PAN, UAN, bank', 'Duplicate and age check', 'e-Sign', 'Rehire']],
+  ['Joining', 'Checks and gate pass', 'Who is cleared to enter the plant.', ['Address, court, police', 'Fitness certificate', 'Safety test', 'PPE photo', 'Auto-stop on expiry', 'Visitors']],
+  ['On shift', 'Attendance and roster', 'Who is here, who is missing, and who can fill in.', ['Face and location', 'Gate devices', 'Midnight shifts', 'Leave and holidays', 'Weekly offs', 'Corrections']],
+  ['On shift', 'Overtime', 'Hours past the shift, with approval.', ['Approval on phone', 'Worker consent', 'Caps and alerts', 'Night shift rules', 'Overtime register']],
+  ['On shift', 'Worker app and AI help', 'Workers check for themselves and ask questions.', ['Attendance and leave', 'Payslips', 'AI chatbot for pay questions', 'Training', 'Grievances', '12 languages']],
+  ['Month end', 'Payroll and tax', 'Right pay and right deductions, state by state.', ['Minimum wage', 'PF, ESI, professional tax', 'Labour welfare fund', 'Income tax declaration', 'Loans and arrears', 'Final settlement']],
+  ['Month end', 'PF, ESI and bills', 'What the contractor paid, before you pay them.', ['Challan reading', 'Match for each worker', 'Short and late payment', 'Bill against punches', 'Rate check', 'SAP']],
+  ['All year', 'Registers and training', 'Records you can show an inspector or a customer.', ['Muster roll', 'Wage and overtime registers', 'Annual return', 'Change log', 'Safety courses', 'Certificates']],
 ]
 const modules = note(plainSlide('cl-modules', 'light', 'What it covers',
-  'The nine modules', 'What goBetter CLMS does, <em>from hiring to month end.</em>',
-  `<div><div class="tel-codes">${MODULES.map(([k, h, p, w], i) => `<div class="cd" style="--d:${(0.08 + i * 0.05).toFixed(2)}s"><span class="law">${k}</span><h4>${h}</h4><p>${p}</p><div class="we">${w}</div></div>`).join('')}</div>
-  <div class="foot" style="margin-top:10px">Rules and approvals are set up for each plant. The “what is ready” slide near the end shows the status of each part.</div></div>`),
-  'Ask which two hurt most, and spend your time there.')
+  'Nine modules', 'What goBetter CLMS does, <em>and what is inside each module.</em>',
+  `<style>.cl-map{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+  .cl-map .m{background:#fff;border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:14px;padding:12px 15px 13px;animation:telpop .45s var(--ease) both;animation-delay:var(--d)}
+  .cl-map .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--navy)}
+  .cl-map h4{margin:2px 0 2px;font-family:var(--disp);font-size:16.5px;color:var(--ink)}
+  .cl-map p{margin:0 0 8px;font-size:13px;line-height:1.4;color:var(--text)}
+  .cl-map .fs{display:flex;flex-wrap:wrap;gap:5px}.cl-map .fs span{font-size:11.5px;font-weight:600;line-height:1;color:var(--navy);background:#eef2fe;border-radius:99px;padding:5px 9px}</style>
+  <div class="cl-map">${MAP.map(([k, h, p, f], i) => `<div class="m" style="--d:${(0.06 + i * 0.05).toFixed(2)}s"><div class="k">${k}</div><h4>${h}</h4><p>${p}</p><div class="fs">${f.map((x) => `<span>${x}</span>`).join('')}</div></div>`).join('')}</div>`),
+  'The map of the whole product. Ask which two boxes hurt most, and spend your time there.')
 
 /* ---------- modules ---------- */
 
@@ -225,7 +259,7 @@ const bulk = ps({
 }, 'Ask how many people join on their busiest day.')
 
 const phoneSlide = (id: string, title: string, step: number, demo: string, kick: string, h2: string, quote: string,
-  changes: { ic: string; b: string; t: string }[], n: string, p: string, vis: string, foot: string, notes: string, cols = ''): SlideDef => ({
+  changes: { ic: string; b: string; t: string }[], n: string, p: string, vis: string, foot: string, notes: string, cols = ''): SlideDef => withStrip({
   id, theme: 'dark', title, notes,
   html: `<div class="tel">${rail(step, demo)}
     <div class="tel-head"><div><span class="kick">${kick}</span><h2>${h2}</h2></div></div>
@@ -251,7 +285,7 @@ const whatsapp = phoneSlide('cl-wa', 'WhatsApp onboarding', 4, 'Live · WhatsApp
     { src: 'assets/product/mobile/gb-wa-apply-1-en.webp', swap: 'assets/product/mobile/gb-wa-apply-1-hi.webp', badge: 'EN · हिन्दी', cap: '1 · Scan the QR, pick the role' },
     { src: 'assets/product/mobile/gb-wa-apply-2.webp', cap: '2 · Upload Aadhaar' },
     { src: 'assets/product/mobile/gb-wa-apply-3.webp', cap: '3 · Interview, then gate pass' },
-  ], 184),
+  ], 158),
   'WhatsApp onboarding, Aadhaar reading, UAN fetch and the calling agent are live. Sample screens and a specimen document.',
   'The first phone switches between English and Hindi.', 'minmax(0,.3fr) minmax(0,.7fr)')
 
@@ -389,6 +423,52 @@ const wages = ps({
   foot: 'Payroll and the minimum-wage check are live. Numbers are samples.',
 }, 'Ask who runs contractor payroll today: the contractor, or them.')
 
+// Sample payslip: 22 days at 930 plus 6 h of overtime at twice the rate = 21,855. PF 1,800, ESI 0.75% = 164, professional tax 200, canteen 450.
+const ask = ps({
+  id: 'cl-ask', theme: 'dark', title: 'Pay questions', step: 9, demo: 'Live · AI help',
+  kick: 'Pay questions · AI chatbot', h2: 'Workers ask why money was deducted, <em>and get an answer on the phone.</em>',
+  quote: 'After payday, HR and the contractor answer the same questions all week: why is my pay less, when will it come, what is this deduction?',
+  changes: [
+    { ic: icons.mic, b: 'They ask in their own words.', t: 'The chatbot answers from their own payslip, attendance and payment record.' },
+    { ic: icons.card, b: 'Each deduction is explained.', t: 'PF, ESI, professional tax, canteen or a loan, with the amount and the reason.' },
+    { ic: icons.users, b: 'It hands over when needed.', t: 'If it cannot answer, it raises a ticket for your HR team.' },
+  ],
+  proof: NONE,
+  vis: `<style>.cl-chat{display:flex;flex-direction:column;gap:8px}.cl-chat .q,.cl-chat .a{max-width:88%;padding:9px 13px;border-radius:14px;font-size:13px;line-height:1.45}
+    .cl-chat .q{align-self:flex-end;background:#1b2d93;color:#fff;border-bottom-right-radius:4px}.cl-chat .a{align-self:flex-start;background:#eef2fe;color:#1f2937;border-bottom-left-radius:4px}
+    .cl-slip{font-size:13px;color:#1f2937}.cl-slip div{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #e5e7eb}.cl-slip .t{font-weight:700}.cl-slip .n{border:0;font-family:var(--disp);font-weight:800;font-size:16px;color:#146c3e}</style>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:start">
+    <div class="tm">${bar('AI help · Ravi S.', 'Sample chat')}<div class="tm-body"><div class="cl-chat">
+      <div class="q">मेरी सैलरी से ₹2,614 क्यों कटे?</div>
+      <div class="a">सितंबर में ये कटौती हुई: PF ₹1,800, ESI ₹164, प्रोफेशनल टैक्स ₹200 और कैंटीन ₹450।</div>
+      <div class="q">When will I get my salary?</div>
+      <div class="a">₹19,241 was sent to your bank account on 7 October.</div>
+      <div class="q">How do I submit my tax declaration?</div>
+      <div class="a">Open Salary, then Tax declaration. I can take you there.</div>
+    </div></div></div>
+    <div class="tm">${bar('Payslip · September', 'Sample')}<div class="tm-body"><div class="cl-slip">
+      <div class="t"><span>Earned</span><span>₹21,855</span></div><div><span>PF</span><span>−₹1,800</span></div><div><span>ESI</span><span>−₹164</span></div><div><span>Professional tax</span><span>−₹200</span></div><div><span>Canteen</span><span>−₹450</span></div><div class="n"><span>Paid</span><span>₹19,241</span></div>
+    </div></div></div></div>`, wide: true,
+  foot: 'The worker support agent is live. The Hindi question asks why ₹2,614 was deducted. Names and amounts are samples.',
+}, 'Ask how many pay questions HR gets in the week after payday.')
+
+const tax = ps({
+  id: 'cl-tax', theme: 'light', title: 'Tax and deductions', step: 9, demo: 'Live · payroll',
+  kick: 'Tax and deductions', h2: 'Tax and deductions are worked out <em>inside payroll, state by state.</em>',
+  quote: 'Professional tax and labour welfare fund differ by state. Teams track them in separate sheets, and one is often missed.',
+  changes: [
+    { ic: icons.map, b: 'State deductions.', t: 'Professional tax and labour welfare fund follow the state where the person works.' },
+    { ic: icons.doc, b: 'Income tax.', t: 'Employees submit their tax declaration. You mark which pay items are taxable and record perquisites.' },
+    { ic: icons.card, b: 'Other deductions.', t: 'Canteen, loans and advances are taken from pay and shown on the payslip.' },
+  ],
+  proof: NONE,
+  vis: `${shot('assets/product/clms/live-salary-templates.jpg', 'goBetter · Payroll inputs', 'Real screen · demo data', { h: '215px' })}
+    <div class="tm" style="margin-top:12px">${bar('Where each deduction is handled', 'Payroll')}<div class="tm-body"><div class="tm-stats" style="--n:4;margin:0">
+      ${([['PF and ESI', 'Matched to the challan'], ['Professional tax', 'By state'], ['Welfare fund', 'By state and month'], ['Income tax', 'Declaration and perquisites']] as const).map(([h, l]) => `<div><div class="n" style="font-size:16px">${h}</div><div class="l">${l}</div></div>`).join('')}
+    </div></div></div>`, wide: true,
+  foot: 'Payroll, state deductions, tax declaration, perquisites, loans and arrears are in the product. The top screen is from a demo organisation, December 2026. Rates follow the rules you confirm.',
+}, 'The tabs across the top of the real screen are the proof: Arrear, IT Declaration, Loans, Perquisites. If they ask about TDS returns or Form 16, take it back to the payroll team before you commit.')
+
 const challan = ps({
   id: 'cl-pf', theme: 'darker', title: 'PF and ESI', step: 9, demo: 'Live · challan check',
   kick: 'PF and ESI challans', h2: 'Check each worker’s PF and ESI <em>before you pay the contractor.</em>',
@@ -472,7 +552,7 @@ const training = ps({
 }, 'If training matters to them, offer the separate learning deck.')
 
 const analytics = ps({
-  id: 'cl-bi', theme: 'dark', title: 'Dashboards', demo: 'Live · dashboards', rail: undefined,
+  id: 'cl-bi', theme: 'dark', title: 'Dashboards', demo: 'Live · dashboards', step: 10,
   kick: 'Dashboards', h2: 'See headcount and absence <em>by plant, contractor and worker.</em>',
   quote: 'A simple question about headcount turns into a week of emails between plants and contractors.',
   changes: [
@@ -493,7 +573,7 @@ const connect = note(plainSlide('cl-connect', 'dark', 'Integrations and AI',
     <div class="tel-vis">${archMock.replace('One record, six connections', 'What we connect to').replace('INDIA · ISO 27001 · SOC 2', 'HOSTED IN INDIA').replace('VERIFIED DAYS · OT OUT', 'DAYS · OVERTIME').replace('FACE · FINGER · PASS', 'FACE · FINGER')}</div>
     <div><div class="tel-agents" style="grid-template-columns:1fr 1fr">
       ${([['Rosters', 'Suggests who can fill a short shift.', 'Live'], ['Induction', 'Takes the worker through your safety steps and a test.', 'Live'],
-        ['Worker support', 'Answers questions on pay, leave and attendance.', 'Live'], ['Reminders and calls', 'Calls no-shows and chases expiring documents.', 'Live'],
+        ['Worker support', 'Answers questions on pay, deductions and leave.', 'Live'], ['Reminders and calls', 'Calls no-shows and chases expiring documents.', 'Live'],
         ['PF and ESI gaps', 'Follows up on gaps in the challan.', 'Beta'], ['Verification', 'Chases missing documents.', 'Beta']] as const)
         .map(([h, p, st], i) => `<div class="ag2" style="--d:${(0.2 + i * 0.08).toFixed(2)}s"><h4>${h} <span class="st2 ${st === 'Live' ? 'live' : 'beta'}">${st}</span></h4><p>${p}</p></div>`).join('')}
     </div><div class="foot" style="margin-top:12px">We use APIs, webhooks, file exchange and SFTP. We already work with SAP, Oracle, SuccessFactors and Darwinbox, and with Virdi, Gentec and Mantra devices.</div></div>
@@ -526,10 +606,10 @@ const STATUS: [string, string, string][] = [
   ['Onboarding and background checks', 'Bulk upload, WhatsApp, checks by role', 'Live'],
   ['Hiring by contractors', 'Live for store hiring. The contractor portal is set up for you', 'Set up for you'],
   ['Gate pass and induction', 'Used by BPCL and Reliance', 'Live'],
-  ['Attendance, rosters and worker app', 'Face, phone and gate devices', 'Live'],
+  ['Attendance, rosters, worker app and AI help', 'Face, phone and gate devices. Chatbot for pay questions', 'Live'],
   ['Overtime', 'The register is live. Caps and consent are set up for you', 'Live · part set up'],
   ['Night shift and midnight rules', 'Set up for each state and plant', 'Set up for you'],
-  ['Payroll and minimum wage', 'From approved attendance', 'Live'],
+  ['Payroll, tax and minimum wage', 'PF, ESI, professional tax, welfare fund, tax declaration', 'Live'],
   ['PF and ESI matching', 'Reading and matching is live. The follow-up agent is in beta', 'Live · agent in beta'],
   ['Contractor bills and registers', 'Bills checked against punches and rates', 'Live'],
   ['Compliance dashboard and custom views', 'All-plants view, attrition and others', 'Set up for you'],
@@ -571,13 +651,13 @@ const bpcl = note(fix(bpclSlide('cl-bpcl')), 'BPCL is the closest match for a pl
 export const clmsSlides: SlideDef[] = [
   cover, reliance, bpcl, problem, codes, compliance, modules,
   contractors, orders, hire, bulk, whatsapp, verify, gate,
-  attend, midnight, roster, women, app, overtime, wages, challan, bills, registers, dash, scorecard, training, analytics,
+  attend, midnight, roster, women, app, overtime, wages, tax, ask, challan, bills, registers, dash, scorecard, training, analytics,
   connect, security, statusSlide, who, start,
 ]
 
 /** For a 20-minute leadership call. */
 export const clmsShortSlides: SlideDef[] = [
   cover, reliance, bpcl, codes, compliance, modules,
-  bulk, gate, midnight, roster, challan, bills, dash,
+  bulk, gate, midnight, roster, tax, ask, challan, bills, dash,
   connect, security, statusSlide, start,
 ]

@@ -212,12 +212,12 @@ export const decks: DeckDef[] = [
   },
   {
     id: 'clms', next: 'attendance', title: 'goBetter CLMS · Contract Labour', group: 'product',
-    tagline: 'For companies with contract workers: Reliance and BPCL, the labour codes, the 100% compliance check, all nine modules, security, what is live and how to start.',
+    tagline: 'For companies with contract workers: Reliance and BPCL, the labour codes, the 100% compliance check, a feature map, each module with its smaller features, tax and pay questions, security, what is live and how to start.',
     slides: clmsSlides,
   },
   {
     id: 'clms-short', next: 'clms', title: 'goBetter CLMS · 20-minute version', group: 'product',
-    tagline: 'For a leadership call: 17 slides from the full CLMS deck. Press N for presenter cues.',
+    tagline: 'For a leadership call: 19 slides from the full CLMS deck. Press N for presenter cues.',
     slides: clmsShortSlides,
   },
   {
