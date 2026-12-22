@@ -160,7 +160,7 @@ export default function Hub({ client, shareMode = false, onOpen, onEditClient }:
       </section>
 
       <footer className="hub-foot">
-        <span>BetterPlace · 25M+ workers · 1,000+ enterprises · 8 markets across India, SEA & GCC</span>
+        <span>BetterPlace · 25M+ workers · 500+ organisations · 8 markets across India, SEA & GCC</span>
         <span>Anuj Saxena — Director, Product · anuj.saxena@betterplace.co.in</span>
       </footer>
     </div>

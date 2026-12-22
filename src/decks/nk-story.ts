@@ -28,7 +28,7 @@ export const nkStorySlides: SlideDef[] = [
       <p class="sub rise" style="animation-delay:.3s">Around 300 million Indians ride, lift, sell, guard, build and deliver for a living. This is the story of the platform they never had — told through one rider's first thirty days.</p>
       <div class="stats rise" style="animation-delay:.45s;margin-top:30px;">
         <div class="stat"><div class="n">30M+</div><div class="l">Worker profiles on the platform</div></div>
-        <div class="stat"><div class="n">1,100+</div><div class="l">Enterprises</div></div>
+        <div class="stat"><div class="n">500+</div><div class="l">Organisations</div></div>
         <div class="stat"><div class="n">500+</div><div class="l">Cities</div></div>
         <div class="stat"><div class="n">2015</div><div class="l">Building since</div></div>
       </div>
@@ -518,7 +518,7 @@ export const nkStorySlides: SlideDef[] = [
       <div class="rise" style="animation-delay:.22s;background:#fff;border-radius:18px;padding:20px 24px;box-shadow:0 18px 44px rgba(11,18,55,.1);border:1px solid rgba(11,18,55,.06);max-width:960px;margin:14px auto 0;">
         <img src="assets/product/client-logo-wall.jpg" alt="Enterprises running on BetterPlace" style="display:block;width:100%;height:auto;" loading="lazy"/>
       </div>
-      <div class="mockcap" style="margin-top:12px;">1,100+ enterprises · retail, e-commerce, quick commerce, BFSI, manufacturing, hospitality · <b>&gt;95% stay</b></div>
+      <div class="mockcap" style="margin-top:12px;">500+ organisations · retail, e-commerce, quick commerce, BFSI, manufacturing, hospitality · <b>&gt;95% stay</b></div>
     </div>`,
   },
   {
@@ -528,10 +528,10 @@ export const nkStorySlides: SlideDef[] = [
     <div class="slidebody">
       <span class="eyebrow rise">Why we exist</span>
       <h2 class="rise" style="animation-delay:.08s;color:#fff;max-width:32ch;">Ravi is one of <span style="color:var(--yellow)">30 million.</span></h2>
-      <p class="lede rise" style="animation-delay:.16s;margin-top:12px;max-width:96ch;">Ten years in: 30M+ worker profiles, 1,100+ enterprises, 500+ cities, 8 markets across India, Southeast Asia and the Gulf. And a real business underneath — the staffing arm alone does $105M+ in annual gross revenue.</p>
+      <p class="lede rise" style="animation-delay:.16s;margin-top:12px;max-width:96ch;">Ten years in: 30M+ worker profiles, 500+ organisations, 500+ cities, 8 markets across India, Southeast Asia and the Gulf. And a real business underneath — the staffing arm alone does $105M+ in annual gross revenue.</p>
       <div class="modelrow rise" style="animation-delay:.28s;margin-top:18px;">
         <div class="mstat"><div class="n">30M+</div><div class="l">Workers with a record of their own</div></div>
-        <div class="mstat"><div class="n">1,100+</div><div class="l">Enterprises on the platform</div></div>
+        <div class="mstat"><div class="n">500+</div><div class="l">Organisations on the platform</div></div>
         <div class="mstat"><div class="n">$105M+</div><div class="l">Annual gross revenue, staffing alone</div></div>
         <div class="mstat"><div class="n">2.35 cr</div><div class="l">Gig workers by 2030 — the wave underneath</div></div>
       </div>

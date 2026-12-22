@@ -236,7 +236,7 @@ export const dtssLmsSlides: SlideDef[] = [
     `<div>
       <div class="tel-stakes">
         <div class="st" style="--d:.1s"><div class="n">1M<em>+</em></div><div class="l">frontline users every month</div><p>Housekeepers, guards, store staff, delivery partners, drivers and plant workers, on their own phones.</p><div class="src">Monthly active users</div></div>
-        <div class="st" style="--d:.2s"><div class="n">1,000<em>+</em></div><div class="l">companies on the platform</div><p>Retail, energy, facility management, logistics, quick commerce, insurance and manufacturing.</p><div class="src">Enterprise clients</div></div>
+        <div class="st" style="--d:.2s"><div class="n">500<em>+</em></div><div class="l">organisations on the platform</div><p>Retail, energy, facility management, logistics, quick commerce, insurance and manufacturing.</p><div class="src">Enterprise clients</div></div>
         <div class="st" style="--d:.3s"><div class="n">1.2L</div><div class="l">monthly users at Meesho alone</div><p>Their entire delivery fleet trained on our app. <b>Bharat Petroleum:</b> about 45,000 people.</p><div class="src">Client deployments</div></div>
         <div class="st" style="--d:.4s"><div class="n">35<em>+</em></div><div class="l">Indian languages, voice and text</div><p>Every reel, quiz and screen in the language your people think in.</p><div class="src">On the platform today</div></div>
       </div>

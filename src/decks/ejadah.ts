@@ -384,7 +384,7 @@ export const ejadahSlides: SlideDef[] = [
         <div>
           <div class="tel-nums" style="grid-template-columns:repeat(3,1fr)">
             <div><div class="n">25M<em>+</em></div><div class="l">Worker profiles</div></div>
-            <div><div class="n">1,000<em>+</em></div><div class="l">Enterprises</div></div>
+            <div><div class="n">500<em>+</em></div><div class="l">Organisations</div></div>
             <div><div class="n">8</div><div class="l">Markets, incl. UAE and KSA</div></div>
           </div>
           <div class="ej-gap"><b>What we don’t have yet:</b> a GCC client running Skilling at Ejadah’s size. Ejadah would be the first, on the platform it already uses for attendance and onboarding.</div>

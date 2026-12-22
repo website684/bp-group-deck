@@ -353,7 +353,7 @@ const baseSlides: SlideDef[] = [
         <div>
           <div class="tel-nums">
             <div><div class="n">25M<em>+</em></div><div class="l">Worker profiles on the platform</div></div>
-            <div><div class="n">1,000<em>+</em></div><div class="l">Enterprises</div></div>
+            <div><div class="n">500<em>+</em></div><div class="l">Organisations</div></div>
             <div><div class="n">8</div><div class="l">Markets · India, Southeast Asia, UAE, KSA</div></div>
             <div><div class="n">50M</div><div class="l">Attendance check-ins a month</div></div>
           </div>

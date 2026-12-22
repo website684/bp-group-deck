@@ -22,7 +22,7 @@ export const gobetterSlides: SlideDef[] = [
       <div class="stats rise" style="animation-delay:.45s;margin-top:30px;">
         <div class="stat"><div class="n">8</div><div class="l">Modules, one record</div></div>
         <div class="stat"><div class="n"><em>25</em>M+</div><div class="l">Worker profiles</div></div>
-        <div class="stat"><div class="n">1,000+</div><div class="l">Enterprises powered</div></div>
+        <div class="stat"><div class="n">500+</div><div class="l">Organisations</div></div>
         <div class="stat"><div class="n">−90%</div><div class="l">Payroll leakage at Reliance</div></div>
       </div>
       <div class="mdcover ghost">go</div>
@@ -62,7 +62,7 @@ export const gobetterSlides: SlideDef[] = [
     { n: '0', what: 'Re-entry between systems', how: 'The record created at hiring is the one attendance tracks, payroll pays, incentives reward and training certifies — the export-import ritual between vendors ends.', proof: 'One worker record · 8 modules' },
     { n: 'Crores', what: 'Leakage and liability recovered', how: 'Face-verified attendance kills ghost payroll; challan OCR kills inherited PF/ESI exposure — the two silent costs of a contract workforce.', proof: 'Reliance: −90% leakage · −80% vendor risk' },
     { n: 'Weeks', what: 'Recovered on every hiring ramp', how: 'AI-screened funnels, 10-minute onboarding and <24hr BGV — sites open on schedule with workers who arrive trained.', proof: '−60% hiring lead-time' },
-    { n: '1', what: 'Vendor relationship, not five', how: 'One contract, one data view, one compliance standard, one support line — the integration project you never have to run.', proof: '1,000+ enterprises run it' },
+    { n: '1', what: 'Vendor relationship, not five', how: 'One contract, one data view, one compliance standard, one support line — the integration project you never have to run.', proof: '500+ organisations run it' },
   ], 'Start with the module that hurts most — the rest of the suite is already waiting behind the same login.'),
   pick(groupSlides, 's14', 'gb-proof', 'Customer outcomes'),
   {

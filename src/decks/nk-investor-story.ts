@@ -66,7 +66,7 @@ export const nkInvestorStorySlides: SlideDef[] = [
       <p class="rise" style="animation-delay:.24s;">One worker. One month. Three businesses sharing the same identity layer. This is the simplest way to understand BetterPlace.</p>
       <div class="nk-cover-proof rise" style="animation-delay:.38s;">
         <div><b>25M+</b><span>verified worker profiles</span></div>
-        <div><b>1,100+</b><span>enterprise relationships</span></div>
+        <div><b>500+</b><span>organisations</span></div>
         <div><b>500+</b><span>cities</span></div>
         <div><b>2015</b><span>year founded</span></div>
       </div>

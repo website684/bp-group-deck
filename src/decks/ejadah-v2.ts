@@ -415,7 +415,7 @@ const platform: SlideDef = {
         </div>
       </div>
       <div>
-        <div class="v3-nums v3-small"><div><b>25M<em>+</em></b><small>Worker profiles</small></div><div><b>1,000<em>+</em></b><small>Companies</small></div><div><b>8</b><small>Countries</small></div></div>
+        <div class="v3-nums v3-small"><div><b>25M<em>+</em></b><small>Worker profiles</small></div><div><b>500<em>+</em></b><small>Organisations</small></div><div><b>8</b><small>Countries</small></div></div>
         <div class="v3-prods">
           ${[['goBetter', 'Live at Ejadah', 'lv'], ['Hire', 'Ready to add', 'av'], ['Skilling', 'Ready to add', 'av'], ['AI Labs', 'Ready to add', 'av'], ['verifyBetter', 'Ready to add', 'av']].map(([b, st, c], i) => `<div class="p" style="--d:${0.15 + i * 0.05}s"><span><b>${b}</b></span><em class="${c}">${st}</em></div>`).join('')}
         </div>
@@ -425,7 +425,7 @@ const platform: SlideDef = {
     '“The closest example to you is JLL. They train vendor and subcontractor staff on safety across many client sites, on the same Skilling platform.”',
     'Quote no numbers for JLL. Offer a reference call only if Anuj has confirmed it.',
     '“And here is what we set up for you in the pilot.”',
-    'If asked about BetterPlace: 25 million worker profiles, more than 1,000 companies, 8 countries including the UAE and Saudi Arabia.',
+    'If asked about BetterPlace: 25 million worker profiles, more than 500 organisations, 8 countries including the UAE and Saudi Arabia.',
   ]),
 }
 

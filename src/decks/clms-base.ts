@@ -401,7 +401,7 @@ export const clmsSlides: SlideDef[] = [
         <div>
           <div class="tel-nums">
             <div><div class="n">25M<em>+</em></div><div class="l">Verified worker profiles</div></div>
-            <div><div class="n">1,000<em>+</em></div><div class="l">Enterprises on the platform</div></div>
+            <div><div class="n">500<em>+</em></div><div class="l">Organisations on the platform</div></div>
             <div><div class="n">8</div><div class="l">Markets · India, SEA, GCC</div></div>
             <div><div class="n">500K</div><div class="l">Contract workers a month at Reliance</div></div>
             <div><div class="n">₹1,000 Cr<em>+</em></div><div class="l">Group revenue · FY25 · incl. staffing</div></div>

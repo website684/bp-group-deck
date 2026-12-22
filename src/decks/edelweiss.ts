@@ -301,7 +301,7 @@ const story: SlideDef = {
   notes: n([
     '<b>For the new HOD.</b> “Your team has been evaluating us since mid-2025. Before showing anything, here is what they told us they need.”',
     'Read the six headings aloud, one line each. Then: “Everything after this is one of these six, shown in your own app.”',
-    'Who we are, if asked: BetterPlace runs frontline workforce software for 1,000+ enterprises in 8 markets, 25M+ worker profiles.',
+    'Who we are, if asked: BetterPlace runs frontline workforce software for 500+ organisations in 8 markets, 25M+ worker profiles.',
   ]),
 }
 

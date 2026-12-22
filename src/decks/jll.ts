@@ -22,7 +22,7 @@ export const jllSlides: SlideDef[] = [
       <p class="sub rise" style="animation-delay:.3s">The five things you asked about, and the platform underneath them: how a housekeeping associate, an MEP technician or a security guard is onboarded, inducted, permitted, signed in, rostered and paid, with the client able to see it live.</p>
       <div class="stats rise" style="animation-delay:.45s;margin-top:22px;">
         <div class="stat"><div class="n">15M+</div><div class="l">Verified frontline worker profiles</div></div>
-        <div class="stat"><div class="n">500+</div><div class="l">Enterprises live on the platform</div></div>
+        <div class="stat"><div class="n">500+</div><div class="l">Organisations on the platform</div></div>
         <div class="stat"><div class="n">500K</div><div class="l">Workers live at Reliance alone</div></div>
         <div class="stat"><div class="n">10 yrs</div><div class="l">Building for people who work on their feet</div></div>
       </div>

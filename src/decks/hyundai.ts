@@ -228,7 +228,7 @@ const baseSlides: SlideDef[] = [
         <div>
           <div class="tel-nums">
             <div><div class="n">25M<em>+</em></div><div class="l">Verified worker profiles</div></div>
-            <div><div class="n">1,000<em>+</em></div><div class="l">Enterprises on the platform</div></div>
+            <div><div class="n">500<em>+</em></div><div class="l">Organisations on the platform</div></div>
             <div><div class="n">8</div><div class="l">Markets · India, SEA, GCC</div></div>
             <div><div class="n">500K</div><div class="l">Contract workers a month at Reliance</div></div>
             <div><div class="n">₹1,000 Cr<em>+</em></div><div class="l">Group revenue · FY25 · incl. staffing</div></div>
@@ -952,7 +952,7 @@ Object.assign(extra, {
         <div class="c" style="--d:.26s"><div class="n">4,000<em>+</em></div><div class="l">sites: plants, refineries, stores, depots</div></div>
         <div class="c" style="--d:.32s"><div class="n">20,000<em>+</em></div><div class="l">contract workers at Bharat Petroleum</div></div>
         <div class="c" style="--d:.38s"><div class="n">15M<em>+</em></div><div class="l">worker profiles on BetterPlace</div></div>
-        <div class="c" style="--d:.44s"><div class="n">1,000<em>+</em></div><div class="l">enterprises on the platform</div></div>
+        <div class="c" style="--d:.44s"><div class="n">500<em>+</em></div><div class="l">organisations on the platform</div></div>
         <div class="c" style="--d:.5s"><div class="n">11 <em>yrs</em></div><div class="l">since 2015 · 4 markets · India, Malaysia, Singapore, Indonesia</div></div>
       </div>
     </div>
@@ -1009,7 +1009,7 @@ Object.assign(extra, {
 
   hcli: plainSlide('hcli', 'dark', 'Clients',
     'Who we are · clients across manufacturing, energy and commerce',
-    'Trusted by enterprises that run on frontline people. <em>1,000+ of them.</em>',
+    'Trusted by organisations that run on frontline people. <em>500+ of them.</em>',
     `<div class="hy-cli">
       ${[
         ['x-hindalco.png', 'Hindalco', 'Metals · Aditya Birla', '3× training coverage', 'Shop-floor training app, mandatory completion tracked, 1,000+ workers upskilled.'],

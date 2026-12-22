@@ -47,10 +47,10 @@ export const incentivesSlides: SlideDef[] = [
     <div class="slidebody">
       <span class="eyebrow rise">Who's behind it · BetterPlace</span>
       <h2 class="rise" style="animation-delay:.08s;max-width:24ch;">The frontline-workforce platform you already know — now with incentives.</h2>
-      <p class="lede rise" style="animation-delay:.16s;margin-top:12px;">BetterPlace already helps 1,000+ companies across Asia hire, onboard, train, manage and pay their frontline teams. <b style="color:var(--titan)">goBetter Incentives</b> is the newest part of that platform — made for large store and field-sales teams.</p>
+      <p class="lede rise" style="animation-delay:.16s;margin-top:12px;">BetterPlace already helps 500+ organisations across Asia hire, onboard, train, manage and pay their frontline teams. <b style="color:var(--titan)">goBetter Incentives</b> is the newest part of that platform — made for large store and field-sales teams.</p>
       <div class="stats rise" style="animation-delay:.24s;gap:20px 46px;margin-top:26px;">
         <div class="stat"><div class="n"><em>25</em>M+</div><div class="l">Worker profiles</div></div>
-        <div class="stat"><div class="n">1,000+</div><div class="l">Enterprises powered</div></div>
+        <div class="stat"><div class="n">500+</div><div class="l">Organisations</div></div>
         <div class="stat"><div class="n">500+</div><div class="l">Cities across Asia</div></div>
         <div class="stat"><div class="n">10+</div><div class="l">Years on the frontline</div></div>
       </div>
@@ -489,7 +489,7 @@ export const incentivesSlides: SlideDef[] = [
         </div>
         <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 22px;">
           <h4 style="font-family:var(--disp);font-weight:700;color:#fff;font-size:1.05rem;margin-bottom:10px;">The platform behind it</h4>
-          <p style="font-size:.86rem;line-height:1.6;color:rgba(255,255,255,.78);">goBetter Incentives rides the BetterPlace platform already trusted by 1,000+ enterprises across Asia — backed by Jungle Ventures, Macquarie &amp; BII, and a Microsoft cloud &amp; AI partner.</p>
+          <p style="font-size:.86rem;line-height:1.6;color:rgba(255,255,255,.78);">goBetter Incentives rides the BetterPlace platform already trusted by 500+ organisations across Asia — backed by Jungle Ventures, Macquarie &amp; BII, and a Microsoft cloud &amp; AI partner.</p>
           <div class="logowall" style="grid-template-columns:repeat(4,1fr);margin-top:14px;"><div class="lc"><img src="assets/logo/c-tata.png" alt="tata" loading="lazy"/></div><div class="lc"><img src="assets/logo/c-tcs.png" alt="tcs" loading="lazy"/></div><div class="lc"><img src="assets/logo/c-flipkart.png" alt="flipkart" loading="lazy"/></div><div class="lc"><img src="assets/logo/c-swiggy.png" alt="swiggy" loading="lazy"/></div><div class="lc"><img src="assets/logo/c-zomato.png" alt="zomato" loading="lazy"/></div><div class="lc"><img src="assets/logo/c-nykaa.png" alt="nykaa" loading="lazy"/></div><div class="lc"><img src="assets/logo/c-muthoot-finance.png" alt="muthoot-finance" loading="lazy"/></div><div class="lc"><img src="assets/logo/c-urbancompany.png" alt="urbancompany" loading="lazy"/></div></div>
         </div>
       </div>

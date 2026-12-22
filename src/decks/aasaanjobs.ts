@@ -33,7 +33,7 @@ export const aasaanjobsSlides: SlideDef[] = [
       </div>
       <div class="modelrow rise" style="animation-delay:.4s;margin-top:18px;">
         <div class="mstat"><div class="n">30M+</div><div class="l">Frontline workers served</div></div>
-        <div class="mstat"><div class="n">1,100+</div><div class="l">Enterprise partners</div></div>
+        <div class="mstat"><div class="n">500+</div><div class="l">Organisations</div></div>
         <div class="mstat"><div class="n">India &amp; SEA</div><div class="l">Geographic coverage</div></div>
         <div class="mstat"><div class="n">2015</div><div class="l">Founded · HQ Bengaluru</div></div>
       </div>
@@ -199,7 +199,7 @@ export const aasaanjobsSlides: SlideDef[] = [
     </div>`,
   },
   outcomeSlide('aj10', 'The numbers a staffing partner should be judged on.', [
-    { n: '>95%', what: 'Client retention', how: 'Clients who start with us stay with us — the only staffing metric that can’t be gamed, because it’s voted with renewals.', proof: 'Across 1,100+ enterprise relationships' },
+    { n: '>95%', what: 'Client retention', how: 'Clients who start with us stay with us — the only staffing metric that can’t be gamed, because it’s voted with renewals.', proof: 'Across 500+ organisations' },
     { n: '>60%', what: 'Vacancies filled', how: 'An industry-leading fill rate on ~4,600 offers generated a month — requirement to joining in 7–14 days.', proof: '~2,500 successful onboardings monthly' },
     { n: '94%', what: 'Grievances resolved in SLA', how: 'Ticket-based redressal on the MYHR app with a quick-response team — first response in 8h 35m, 78% resolved on the first attempt.', proof: '18-working-hour SLA, measured' },
     { n: '97%+', what: 'Compliance score', how: 'PF, ESIC, LWF and PT filed on schedule with real-time challans on your dashboard — 100% payroll automation underneath.', proof: 'Statutory audit trail, always current' },

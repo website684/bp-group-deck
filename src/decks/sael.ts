@@ -32,7 +32,7 @@ export const saelSlides: SlideDef[] = [
       <div class="modelrow rise" style="animation-delay:.26s;margin-top:14px;">
         <div class="mstat"><div class="n">2015</div><div class="l">Founded · HQ Bengaluru</div></div>
         <div class="mstat"><div class="n">30M+</div><div class="l">Verified worker profiles</div></div>
-        <div class="mstat"><div class="n">1,100+</div><div class="l">Enterprises · 500+ cities</div></div>
+        <div class="mstat"><div class="n">500+</div><div class="l">Organisations · 500+ cities</div></div>
         <div class="mstat"><div class="n">8</div><div class="l">Markets · India, SEA, GCC</div></div>
       </div>
       <div class="rise" style="animation-delay:.36s;background:#fff;border-radius:16px;padding:14px 18px;border:1px solid rgba(11,18,55,.07);box-shadow:0 12px 30px rgba(11,18,55,.07);max-width:1080px;margin:14px auto 0;">
@@ -366,7 +366,7 @@ export const saelSlides: SlideDef[] = [
           <div class="compcell" style="--cc:#3BE8B0;--d:.56s"><div class="act">Glass manufacturing</div><h4>AGI Glaspac</h4><p>Plant workforce running on the same attendance and compliance spine.</p><span class="who ok">Live</span></div>
           <div class="compcell" style="--cc:#8B7CFF;--d:.64s"><div class="act">Auto components</div><h4>Yokohama</h4><p>Plant operations, contract workforce managed on platform.</p><span class="who ok">Live</span></div>
         </div>
-        <div class="mockcap">Ten years · 1,100+ enterprises · 500+ cities. These compliance features exist because customers like these asked for them.</div>
+        <div class="mockcap">Ten years · 500+ organisations · 500+ cities. These compliance features exist because customers like these asked for them.</div>
       </div>
     </div>`,
   },
