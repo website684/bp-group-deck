@@ -99,7 +99,9 @@ export const PLAIN: Record<string, [string, string][]> = {
     ['Days from contractor request to a certified worker on the line, overtime paid right, challans matched, and audit requests answered the same day.', 'How many days it takes to get a certified worker on the line, how many PF challans match, and how long an audit request takes.'],
   ],
   'cm4': [
-    ['the vendor', 'Contractors'],
+    ['>the vendor<', '>Contractors<'],
+    ['Uploaded by the vendor in their own login', 'The contractor uploads them'],
+    ['Nothing goes live on the vendor’s word. Every approval is on the audit trail.', 'A document counts only after your team checks it.'],
     ['Expiry with teeth.', 'Alerts before expiry.'],
     ['A lapsed licence or policy holds new gate passes for that contractor until it is renewed.', 'If a licence lapses, new gate passes stop until it is renewed.'],
   ],
