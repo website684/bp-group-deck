@@ -17,9 +17,55 @@ const take = (id: string, notes: string, h2?: string, edit: (h: string) => strin
   return { ...s, id: `syr-${id}`, html, notes }
 }
 
+// Zepto, Amazon and Hindalco are no longer customers (user, 7 Dec 2026): never name them here.
+const proof = (n: string, p: string) => (h: string) => h
+  .replace(/<div class="proof"><div class="n">[\s\S]*?<\/div><p>[\s\S]*?<\/p><\/div>/, `<div class="proof"><div class="n">${n}</div><p>${p}</p></div>`)
+
+const caseCss = `<style>
+.syr-case{display:grid;grid-template-columns:330px 1fr;gap:16px}
+.syr-case .nums{display:grid;gap:10px}
+.syr-case .num{background:var(--navy);border-radius:14px;padding:14px 18px;color:#fff}
+.syr-case .num b{display:block;font-family:var(--disp);font-size:32px;line-height:1.1;color:var(--yellow)}
+.syr-case .num span{font-size:13px;line-height:1.4;color:rgba(255,255,255,.85)}
+.syr-case .did{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.syr-case .d{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.syr-case .d h4{margin:0 0 5px;font-family:var(--disp);font-size:15.5px;color:var(--ink)}
+.syr-case .d p{margin:0;font-size:13.5px;line-height:1.45;color:var(--text)}</style>`
+const caseSlide = (id: string, title: string, kick: string, h2: string, nums: [string, string][], did: [string, string][], band: string, foot: string) =>
+  plainSlide(id, 'light', title, kick, h2, `${caseCss}<div><div class="syr-case">
+    <div class="nums">${nums.map(([n, l]) => `<div class="num"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="did">${did.map(([h, t]) => `<div class="d"><h4>${h}</h4><p>${t}</p></div>`).join('')}</div></div>
+    <div class="tel-band light" style="margin-top:12px"><span class="bl">Results</span><p>${band}</p></div>
+    <div class="foot" style="margin-top:8px">${foot}</div></div>`)
+
+const reliance = caseSlide('syr-ril', 'Reliance', 'Who uses it · Reliance Retail, Jio and oil-to-chemicals',
+  'Reliance manages 5 lakh contract workers a month <em>on goBetter.</em>',
+  [['5,00,000+', 'contract workers active each month'], ['3,000+', 'vendors, with licences, work orders and challans'], ['4,000+', 'plants, stores and Jio locations']],
+  [['Gate passes', 'Issued only after licence, work order, verification and induction are done.'],
+   ['Face devices at the gate', 'They keep working offline and send the punches later.'],
+   ['Attendance to payroll', 'Punches go into shifts, overtime and the wage sheet. Nobody types them again.'],
+   ['PF and ESI checks', 'Challans are matched to each worker’s wage.'],
+   ['Absconding', 'No-shows are flagged after a set number of days, access is stopped and settlement starts.'],
+   ['Audit reports', 'Muster roll, wage, overtime and contractor registers for a site and period.']],
+  '<b>90% less payroll leakage, 80% less vendor non-compliance</b>, and rule changes that take a seventh of the time.',
+  'Results are reported by the client.')
+reliance.notes = '1.5 min. Point to absconding and PF checks: both were on Syrma’s list.'
+const bpcl = caseSlide('syr-bpcl', 'Bharat Petroleum', 'Who uses it · Bharat Petroleum refineries and plants',
+  'BPCL knows who is inside its refineries <em>at any moment.</em>',
+  [['20,000+', 'contract workers managed on goBetter'], ['3', 'BPCL refineries: Mumbai, Kochi and Bina*'], ['30 days', 'without a punch and the gate pass stops working']],
+  [['Live count', 'Contract workers, own employees and visitors, for each gate and unit.'],
+   ['Gate passes', 'Issued, renewed and closed in the system.'],
+   ['SAP is the master', 'Vendors, contracts and work orders come from SAP. No double entry.'],
+   ['Devices at the gate', 'Biometric entry tied to a valid pass. Works offline too.'],
+   ['Licences and insurance', 'Checked for each contract before anyone is deployed.'],
+   ['Visitors', 'Same gate, same count as the workforce.']],
+  'Safety, security and audit teams <b>all read the same count</b> of people on site.',
+  '*BPCL’s own published footprint, BRSR FY2024-25.')
+bpcl.notes = '1.5 min. A manufacturing-style site with gates, devices and SAP, so closest to Syrma.'
+
 const MODULES: [string, string, string, string][] = [
   ['Before they join', 'Contractors and work orders', 'Licences, insurance and headcount limits for each contractor.', 'A gate pass is blocked when a contractor is over its licence.'],
-  ['Joining', 'Onboarding and verification', 'Aadhaar, bank, UAN and background checks, on WhatsApp in the worker’s language.', 'About 45 minutes from documents to certificate.'],
+  ['Joining', 'Onboarding and verification', 'Aadhaar, bank, UAN and background checks, on WhatsApp in the worker’s language.', 'Documents, checks and consent are done on the phone.'],
   ['Joining', 'Gate pass and induction', 'A pass is issued after verification, induction and a short test.', 'It stops working when a document expires.'],
   ['On shift', 'Attendance and roster', 'Face, mobile or gate devices, with your shift and weekly-off rules.', 'Short shifts get filled from people who are certified and free.'],
   ['On shift', 'Overtime', 'Calculated from punches, approved by the supervisor, paid at twice the rate.', 'You see who is close to the limit before they cross it.'],
@@ -85,7 +131,7 @@ const midnight = problemSlide({
     { ic: icons.check, b: 'Actual and effective hours.', t: 'Both are shown. You set the first-punch rule, the grace time and the breaks.' },
     { ic: icons.card, b: 'Overtime and incentive stay apart.', t: 'Each has its own rule, approval and pay head, so the payslip is clear.' },
   ],
-  proof: { n: '967', p: 'sites run attendance on this system at <b>Zepto</b>, including night shifts.' },
+  proof: { n: '5 lakh', p: 'contract workers at <b>Reliance</b> have their shifts and overtime on this system each month.' },
   vis: midnightUI,
   foot: 'Shift, late-mark and overtime rules are configured for your plants. Names and times are samples.',
 })
@@ -109,16 +155,18 @@ plan.notes = '2 min. Leave with the first plant and an owner’s name.'
 export const syrmaReviewSlides: SlideDef[] = [
   take('sy1', '1 min. Who is in the room, and what they want from the 20 minutes.', undefined, (h) => h
     .replace(/<span class="kick">[\s\S]*?<\/span>/, '<span class="kick">goBetter CLMS · Syrma SGS leadership review · December 2026</span>')
+    .replace('45 min', '20,000+').replace('Average joiner onboarding on WhatsApp', 'Contract workers managed at Bharat Petroleum')
     .replace(/<h1>[\s\S]*?<\/h1>/, '<h1>One system for your contract workforce, <em>across all 14 plants.</em></h1>')
     .replace(/<\/h1>\s*<p>[\s\S]*?<\/p>/, '</h1><p>Contractors, joining, attendance, overtime, wages, PF and customer audits in one place. We will cover what it does, how it fits your IT, and where to start.</p>')),
   asks,
-  take('cmB', '1 min. Reliance for scale, BPCL for gates. Then move on.', 'Reliance runs 500,000 contract workers a month <em>on this platform.</em>'),
+  reliance,
+  bpcl,
   modules,
   take('cm4', '1 min.', 'Contractor licences and papers, <em>with a warning before they expire.</em>'),
   take('cm6d', '1.5 min. Tie it to their 300 to 400 joiners a day.', 'Onboard 300 to 400 people a day <em>from one upload.</em>'),
-  take('cm7', '1 min.', 'A worker can join on WhatsApp, <em>in their own language.</em>'),
+  take('cm7', '1 min.', 'A worker can join on WhatsApp, <em>in their own language.</em>', proof('35', 'languages, so a worker in Chennai and one in Manesar can each use their own.')),
   take('cm9', '1 min.', 'No gate pass <em>until the checks are done.</em>'),
-  take('cm10', '1 min.', 'Attendance by face, phone or gate device, <em>with a live headcount.</em>'),
+  take('cm10', '1 min.', 'Attendance by face, phone or gate device, <em>with a live headcount.</em>', proof('BPCL', 'knows how many people are inside its refineries from these gate punches.')),
   midnight,
   take('cm11', '1.5 min.', 'Find the gaps in tomorrow’s roster <em>before the shift starts.</em>'),
   take('cm13', '1 min.', 'Overtime comes from punches <em>and needs approval.</em>'),

@@ -2,7 +2,6 @@
 // [text in the full deck, text shown here]. If a source line changes, `take` leaves that slide's new text alone.
 export const PLAIN: Record<string, [string, string][]> = {
   'sy1': [
-    ['Average joiner onboarding on WhatsApp', 'Average onboarding time on WhatsApp'],
     ['Vendors on one rule engine', 'Contractors managed for Reliance'],
   ],
   'sy2': [
@@ -10,14 +9,6 @@ export const PLAIN: Record<string, [string, string][]> = {
     ['55% of them, 60% of contract women. Every state wage revision under the Code on Wages changes their pay overnight.', 'That is 55% of them. When a state revises its minimum wage, their pay has to change with it.'],
     ['Night-shift consent, transport, maternity and POSH, recorded for every woman on every shift.', 'Night shifts need written consent and safe transport, and customers ask to see both.'],
     ['goBetter turns that monthly paper check into a match, worker by worker, before every bill is released.', 'goBetter does that check for each worker, so you know before you release the bill.'],
-  ],
-  'cmB': [
-    ['Customer impact · whole contract workforces, run on BetterPlace', 'Who uses it today'],
-    ['Their entire contract workforce on one platform: 3,000+ vendors, work orders and position codes, onboarding and verification, attendance, payroll, PF and ESI challan reconciliation and registers, across 18,000+ stores, Jio sites and O2C plants.', 'They manage 3,000+ vendors with us across 18,000+ stores, Jio sites and O2C plants, from work orders and onboarding to payroll and PF and ESI checks.'],
-    ['BPCL’s contract workforce runs on our CLMS: vendors and work orders from SAP, labour licences and insurance per contract, gate pass issue, renewal and auto-termination, visitor management, and a live count of everyone inside the refinery.', 'Vendors and work orders come in from SAP. We issue and renew the gate passes, manage visitors, and show how many people are inside the refinery right now.'],
-    ['Every<small>contract worker at the gate</small>', 'Gate passes<small>for contract workers</small>'],
-    ['deployment gated on training.', 'they start work only after training.'],
-    ['no swipe → pass lapses', 'without a swipe, pass lapses'],
   ],
   'sy4': [
     ['Scale-up · staffing a new plant', 'Staffing a new plant'],
