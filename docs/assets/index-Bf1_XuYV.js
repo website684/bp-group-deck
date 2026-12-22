@@ -9246,6 +9246,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:800;text-wrap:balance}
 .slide.light{background:radial-gradient(120% 90% at 85% 0,#fff 0%,#eef1fb 60%,#e6eaf7 100%);color:var(--ink);color-scheme:light}
 /* safe area: content between 10% from the top and 20% from the bottom */
 .inner{height:100%;max-width:1200px;margin:0 auto;padding:10vh clamp(18px,4vw,48px) 20vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3vh,30px)}
+.inner>*{flex-shrink:0}
 .split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .split>*{min-width:0}
 .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);display:flex;align-items:center;gap:10px;margin-bottom:14px}
