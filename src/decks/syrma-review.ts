@@ -1,7 +1,7 @@
 import type { SlideDef } from '../lib/types'
 import { icons } from './html'
 import { plainSlide, problemSlide } from './story-kit'
-import { relianceSlide, bpclSlide, complianceSlide, midnightUI } from './clms-parts'
+import { relianceSlide, bpclSlide, clientsSlide, complianceSlide, midnightUI } from './clms-parts'
 import { syrmaSlides } from './syrma'
 import { PLAIN } from './syrma-review-copy'
 
@@ -13,7 +13,7 @@ import { PLAIN } from './syrma-review-copy'
 const take = (id: string, notes: string, h2?: string, edit: (h: string) => string = (h) => h): SlideDef => {
   const s = syrmaSlides.find((x) => x.id === id)
   if (!s) throw new Error(`syrma slide ${id} missing`)
-  let html = (PLAIN[id] || []).reduce((h, [a, b]) => h.replaceAll(a, b), edit(s.html))
+  let html = (PLAIN[id] || []).reduce((h, [a, b]) => h.replaceAll(a, b), edit(s.html)).replaceAll('3,000+', '4,000+')
   if (h2) html = html.replace(/<h2>[\s\S]*?<\/h2>/, `<h2>${h2}</h2>`)
   return { ...s, id: `syr-${id}`, html, notes }
 }
@@ -113,12 +113,13 @@ compliance.notes = '2 min. The key slide on compliance. Say “we check 100%”,
 export const syrmaReviewSlides: SlideDef[] = [
   take('sy1', '1 min. Who is in the room, and what they want from the 20 minutes.', undefined, (h) => h
     .replace(/<span class="kick">[\s\S]*?<\/span>/, '<span class="kick">goBetter CLMS · Syrma SGS leadership review · December 2026</span>')
-    .replace('45 min', '20,000+').replace('Average joiner onboarding on WhatsApp', 'Contract workers managed at Bharat Petroleum')
+    .replace('45 min', '20,000+').replace('3,000<em>+</em>', '4,000<em>+</em>').replace('Average joiner onboarding on WhatsApp', 'Contract workers managed at Bharat Petroleum')
     .replace(/<h1>[\s\S]*?<\/h1>/, '<h1>One system for your contract workforce, <em>across all 14 plants.</em></h1>')
     .replace(/<\/h1>\s*<p>[\s\S]*?<\/p>/, '</h1><p>Contractors, joining, attendance, overtime, wages, PF and customer audits in one place. We will cover what it does, how it fits your IT, and where to start.</p>')),
   asks,
   reliance,
   bpcl,
+  clientsSlide('syr-clients'),
   take('sy2', '1 min. Their own published numbers. Ask how many more workers the new plants will add.',
     'About 8,250 contract workers run your lines. <em>That is a quarter more than last year.</em>'),
   take('cmD', '2 min. The four Labour Codes have been in force since 21 November 2025. Pick two cards, not all six.',

@@ -6,7 +6,7 @@ import {
   clmsSlides as baseSlides, PL as BASE_PL, gateMock, otMock, payrunMock, invoiceMock, regMock, biMock, archMock,
   vendorUI, woUI, scoreUI, hireMock, verifyUI, bulkUI, challanUI,
 } from './clms-base'
-import { relianceSlide, bpclSlide, complianceSlide, midnightUI } from './clms-parts'
+import { relianceSlide, bpclSlide, clientsSlide, complianceSlide, midnightUI } from './clms-parts'
 
 // goBetter CLMS · the standard contract-labour deck. v4, 22 Dec 2026.
 // Rewritten after the Syrma leadership call: plain copy, Reliance and BPCL as the only named proof, labour codes and
@@ -109,7 +109,7 @@ const cover: SlideDef = {
         <p>Contractor licences, joining, gate passes, attendance, overtime, wages, PF and audits. Your HR, plant and finance teams all see the same numbers.</p>
         <div class="tel-nums" style="margin-top:24px">
           <div><div class="n">5 lakh</div><div class="l">Contract workers a month at Reliance</div></div>
-          <div><div class="n">3,000<em>+</em></div><div class="l">Contractors managed for Reliance</div></div>
+          <div><div class="n">4,000<em>+</em></div><div class="l">Contractors managed for Reliance</div></div>
           <div><div class="n">20,000<em>+</em></div><div class="l">Contract workers at Bharat Petroleum</div></div>
         </div>
       </div>
@@ -124,7 +124,7 @@ const who: SlideDef = {
   html: cred.html
     .replace('Credentials · 1 of 2', 'Who we are')
     .replace(/<h2>[\s\S]*?<\/h2>/, '<h2>We have worked with frontline workers <em>since 2015.</em></h2>')
-    .replace('Verified worker profiles', 'Worker profiles').replace('<div class="n">500K</div>', '<div class="n">5 lakh</div>').replace('500K contract workers', '5 lakh contract workers').replace('3,000+ vendors', '3,000+ contractors')
+    .replace('Verified worker profiles', 'Worker profiles').replace('<div class="n">500K</div>', '<div class="n">5 lakh</div>').replace('500K contract workers', '5 lakh contract workers').replace('3,000+ vendors', '4,000+ contractors')
     .replace('ISO 27001 · SOC 2 · DPDPA-aligned: data processing agreement, India residency, consent in 35 languages, retention schedule', 'ISO 27001 · SOC 2 Type II · Data for India hosted in Mumbai')
     .replace('Agents that onboard, induct, roster and reconcile, inside the same record.', 'AI agents that help with onboarding, induction, rosters and reminders.'),
 }
@@ -202,7 +202,7 @@ const contractors = ps({
     { ic: icons.clock, b: 'Alerts before expiry.', t: 'Reminders go out at 60 and 30 days. If a licence lapses, new gate passes stop until it is renewed.' },
     { ic: icons.check, b: 'A second person approves.', t: 'A document counts only after your team checks it. The approval is logged.' },
   ],
-  proof: { n: '3,000+', p: 'contractors at <b>Reliance</b> are managed this way.' },
+  proof: { n: '4,000+', p: 'contractors at <b>Reliance</b> are managed this way.' },
   vis: vendorUI, wide: true, foot: 'Contractor register, expiry alerts and the gate-pass hold are live. Names and numbers are samples.',
 }, 'Ask how many contractors they have and who tracks licence expiry today.')
 
@@ -640,16 +640,13 @@ const start = note(plainSlide('cl-start', 'darker', 'How to start',
     <div class="tel-contact"><div class="nm">Anuj Saxena</div><div class="rl">Director, Product · BetterPlace</div><a href="mailto:anuj.saxena@betterplace.co.in?subject=${encodeURIComponent('goBetter CLMS')}">anuj.saxena@betterplace.co.in</a></div>
   </div><div class="foot" style="margin-top:12px">Allow 3 to 4 months to finish the first plant. Timings are typical and we confirm yours at the start. You pay for each active worker, each month. Devices are separate.</div></div>`, { glow: true }), 'Leave with the name of the first plant and its owner.')
 
-const fix = (s: SlideDef): SlideDef => ({ ...s, html: s.html
-  .replace('vendors, with licences, work orders and challans', 'contractors, with licences, work orders and challans')
-  .replace('<b>90% less payroll leakage, 80% less vendor non-compliance</b>, and rule changes that take a seventh of the time.', '<b>90% fewer wrong or extra wage payments, 80% less contractor non-compliance</b>, and rule changes 7 times faster.')
-  .replace('Vendors, contracts and work orders come from SAP.', 'Contractors, contracts and work orders come from SAP.')
-  .replace('*BPCL’s own published footprint, BRSR FY2024-25.', '*Refineries BPCL runs, from its BRSR FY2024-25. This is not a count of goBetter sites.') })
-const reliance = note(fix(relianceSlide('cl-ril')), 'Reliance is the scale proof. Point to the row that matches their problem.')
-const bpcl = note(fix(bpclSlide('cl-bpcl')), 'BPCL is the closest match for a plant with gates, devices and SAP.')
+const reliance = note(relianceSlide('cl-ril'), 'Reliance is the scale proof. Point to the row that matches their problem.')
+const bpcl = note(bpclSlide('cl-bpcl'), 'BPCL is the closest match for a plant with gates, devices and SAP.')
+
+const clients = note(clientsSlide('cl-clients'), 'Pick the one closest to them. Yokohama is the manufacturing name, but we have no figure for it.')
 
 export const clmsSlides: SlideDef[] = [
-  cover, reliance, bpcl, problem, codes, compliance, modules,
+  cover, reliance, bpcl, clients, problem, codes, compliance, modules,
   contractors, orders, hire, bulk, whatsapp, verify, gate,
   attend, midnight, roster, women, app, overtime, wages, tax, ask, challan, bills, registers, dash, scorecard, training, analytics,
   connect, security, statusSlide, who, start,
