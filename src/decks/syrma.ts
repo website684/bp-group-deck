@@ -3,6 +3,7 @@ import { icons } from './html'
 import { makeRail, bar, row, problemSlide, plainSlide, coverRing } from './story-kit'
 import { clmsSlides } from './clms'
 import { skhCss } from './skh'
+import techHtml from './syrma-tech.html?raw'
 
 // Syrma SGS · goBetter CLMS (Nov 2026). Electronics manufacturer: ~8,250 non-permanent workers
 // of ~10,000 (FY26 BRSR), 14 plants across ~18 states plus Germany, 48% women, new plants coming
@@ -127,7 +128,9 @@ const auditUI = `
   ].map(([c, h, k, l, g], i) => `<div class="a" style="--ac:${c};--d:${0.1 + i * 0.1}s"><div class="k">${k}</div><h4>${h}</h4><ul>${(l as string[]).map((x) => `<li>${x}</li>`).join('')}</ul><div class="g">✓ ${g}</div></div>`).join('')}
 </div>`
 
-// Technology overview slides: public/syrma-tech.html, one slide per #hash, framed full-bleed.
+// Technology overview slides: syrma-tech.html inlined through srcdoc, one slide per frame. The website sends
+// X-Frame-Options, so a frame with a src URL renders blank on /studio.
+const techDoc = (id: string) => techHtml.replace("location.hash.slice(1)", `'${id}'`).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 const TECH: [string, 'light' | 'dark' | 'darker', string][] = [
   ['cloud', 'dark', 'Tech · Cloud, residency, encryption'],
   ['security', 'light', 'Tech · IT security'],
@@ -140,7 +143,7 @@ const TECH: [string, 'light' | 'dark' | 'darker', string][] = [
 ]
 const techSlides: SlideDef[] = TECH.map(([hash, theme, title]) => ({
   id: `syt-${hash}`, theme, title,
-  html: `<iframe class="tech-frame" src="syrma-tech.html#${hash}" title="${title}" loading="lazy" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent"></iframe>`,
+  html: `<iframe class="tech-frame" srcdoc="${techDoc(hash)}" title="${title}" tabindex="-1" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent"></iframe>`,
 }))
 
 export const syrmaSlides: SlideDef[] = [
