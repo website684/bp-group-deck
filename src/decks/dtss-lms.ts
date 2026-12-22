@@ -1,7 +1,7 @@
 import type { SlideDef } from '../lib/types'
 import { icons } from './html'
 import { svg, makeRail, bar, row, problemSlide, plainSlide, coverRing } from './story-kit'
-import { clmsSlides } from './clms'
+import { clmsSlides } from './clms-base'
 
 // DTSS (SIS Group) · skillBetter LMS, final call with leadership (Nov 2026).
 // Built on the CLMS story grammar. Order follows the DTSS requirement mail ("MOM & Next Steps"):

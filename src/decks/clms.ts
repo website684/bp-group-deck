@@ -1,923 +1,583 @@
 import type { SlideDef } from '../lib/types'
 import { icons } from './html'
-import { svg, makeRail, bar, row, shot, problemSlide, plainSlide, coverRing, phoneShots } from './story-kit'
-import { type PlantCfg, rosterUI, rulesUI, headcountMock, leaveMock } from './attend-kit'
+import { svg, makeRail, bar, row, problemSlide, plainSlide, coverRing, phoneShots, type ProblemSlide } from './story-kit'
+import { type PlantCfg, rosterUI, headcountMock } from './attend-kit'
+import {
+  clmsSlides as baseSlides, PL as BASE_PL, gateMock, otMock, payrunMock, invoiceMock, regMock, biMock, archMock,
+  vendorUI, woUI, scoreUI, hireMock, verifyUI, bulkUI, challanUI,
+} from './clms-base'
+import { relianceSlide, bpclSlide, complianceSlide, midnightUI } from './clms-parts'
 
-// goBetter CLMS · the general contract-labour deck for a principal employer (plant, refinery,
-// facility). v3, Oct 2026: rebuilt on the shared story grammar after the Tata Electronics
-// six-persona rehearsal. Order = the order things happen on site (vendor → work order → worker →
-// gate → attendance → overtime → wages/challans → invoice/registers), then intelligence,
-// integrations, security, an honest status table, proof and how to start.
-// Sources: Jindal Stainless SOW (Aug 2026), BPCL / Reliance / Zepto deployments, knowledge/*.md,
-// knowledge/13-clms-legal-facts.md. Legal framing follows the OSH Code (in force 21 Nov 2025).
-// Real screenshots are cleaned crops in public/assets/product/clms/ (demo org, PII blurred).
-// No prices, uptime figures or numeric SLAs. Mock numbers are illustrative and footers say so.
+// goBetter CLMS · the standard contract-labour deck. v4, 22 Dec 2026.
+// Rewritten after the Syrma leadership call: plain copy, Reliance and BPCL as the only named proof, labour codes and
+// the 100% check up front, midnight shifts, women on nights, a compliance dashboard, a status table that fits.
+// `clmsShortSlides` is the cut for a 20-minute leadership call.
+// Rules: brand/deck-playbook.md, knowledge/13-clms-legal-facts.md, knowledge/14-tech-security-facts.md.
+// No prices, uptime or SLA figures. Never name Zepto, Amazon or Hindalco: no longer customers (7 Dec 2026).
+// Client decks (syrma, skh, dtss-lms, tata-electronics) use the frozen copy in clms-base.ts.
 
-const STEPS = ['Vendors', 'Orders', 'Hire', 'Onboard', 'Verify', 'Gate', 'Attend', 'OT', 'Pay', 'Comply', 'Train']
+const STEPS = ['Contractors', 'Orders', 'Hire', 'Onboard', 'Verify', 'Gate', 'Attend', 'Overtime', 'Pay', 'Comply', 'Train']
 const rail = makeRail(STEPS, [3, 7, 11], false)
-const Q = 'On site today'
 
+// 12 October 2026 is a Monday.
 const PL: PlantCfg = {
-  org: 'Sahyadri Auto', orgInitials: 'SA', site: 'Chakan plant', gate: 'Gate 2',
-  lineA: 'Assembly-3', lineB: 'Assembly-1', lineC: 'Machining', floatPool: 'float pool',
-  zones: [
-    { n: 'Gate 2 · shift change', s: '4 devices · A in, C out · cleared in 22 min', c: '146', d: 'queued', dc: 'in' },
-    { n: 'Assembly lines 1–4', s: 'line kiosks · since 06:00', c: '1,980', d: '97% of plan', dc: 'in' },
-    { n: 'Machining', s: 'line kiosks', c: '1,120', d: '91%', dc: 'out' },
-    { n: 'Paint shop', s: 'line kiosks', c: '640', d: '98%', dc: 'in' },
-    { n: 'Stores and dispatch', s: 'line kiosks', c: '520', d: '99%', dc: 'in' },
-  ],
-  inside: 5280, insideSub: 'A shift in 4,860 · C shift still exiting 362 · visitors 58',
-  workers: [
-    { i: 'RS', n: 'Ravi Sharma', id: 'P1-10417', meta: 'Skilled · Assembly-3' },
-    { i: 'SY', n: 'Sunita Yadav', id: 'P1-10588', meta: 'Semi-skilled · Assembly-3' },
-    { i: 'AK', n: 'Arjun Kale', id: 'P1-09902', meta: 'Skilled · night consent ✓' },
-    { i: 'MP', n: 'Manoj Patil', id: 'P1-10133', meta: 'Skilled · Assembly-3' },
-    { i: 'PD', n: 'Pooja Desai', id: 'P1-10711', meta: 'Semi-skilled · Assembly-3' },
-    { i: 'IK', n: 'Imran Khan', id: 'P1-10056', meta: 'Skilled · Assembly-3' },
-  ],
-  contractors: ['Shree', 'Ganpati', 'Krishna'],
-  ruleSetName: 'Rule set · Maharashtra plants',
-  rules: [
-    { k: 'Maximum hours per day', v: '9', u: 'h', law: 'OSH Code · state' },
-    { k: 'Maximum ordinary hours per week', v: '48', u: 'h', law: 'OSH Code' },
-    { k: 'Weekly rest', v: '1 in 7', u: 'days', law: 'OSH Code' },
-    { k: 'Overtime at 2×, with worker consent', v: 'On', u: '', law: 'OSH Code · Wages' },
-    { k: 'Overtime cap per quarter', v: '75', u: 'h', law: 'State rule' },
-  ],
-  holidays: [
-    { n: 'Gudi Padwa', d: '19 Mar', w: 'Plants 1 and 2 · Maharashtra', c: 'MH' },
-    { n: 'Ganesh Chaturthi', d: '14 Sep', w: 'all Maharashtra plants', c: 'MH' },
-    { n: 'Diwali', d: '8–9 Nov', w: 'all plants', c: 'All' },
-  ],
-  roleTitle: 'Assembly operator · skilled', roleMeta: 'OJT sign-off, forklift licence · per station',
-  persona: { first: 'Sunita', full: 'Sunita Yadav', initials: 'SY', role: 'Assembly Operator (semi-skilled), A shift', city: 'Chakan', phone: '97xxxx3381' },
-  lang: {
-    label: 'हिंदी',
-    greet: 'नमस्ते सुनीता, मैं मिया हूँ। सह्याद्री ऑटो, चाकण प्लांट में आपकी जॉइनिंग मैं संभालूँगी। आपको असेंबली ऑपरेटर, A शिफ्ट का ऑफर मिला है।',
-    accept: 'ऑफर स्वीकार है', consent: 'जॉइनिंग पूरी करने के लिए कुछ जानकारी लेने हेतु आपकी सहमति चाहिए।', agree: 'मैं सहमत हूँ',
-    upload: 'कृपया अपना आधार अपलोड करें।', verified: 'आधार सत्यापित',
-  },
-  joinMsg: 'You\u2019re all set. Report to the <b>Training Centre, Chakan, tomorrow, 07:00</b> for medical, PPE kit and induction.',
-  reel3: 'Safe on the shop floor', quiz: ['Which PPE is mandatory on the line?', 'Safety shoes and gloves'],
-  access: [['Training centre', 'Active from 06:30 day 1'], ['Canteen', 'Active from day 1'], ['Assembly-3 line', 'After checks clear and OJT sign-off', '#FF9518']],
-  week: 'Oct 13 – Oct 19, 2026', days: [['Mon', 'Oct 13'], ['Tue', 'Oct 14'], ['Wed', 'Oct 15'], ['Thu', 'Oct 16'], ['Fri', 'Oct 17'], ['Sat', 'Oct 18'], ['Sun', 'Oct 19']], todayIdx: 3,
+  ...BASE_PL, lineA: 'Packing-3', lineB: 'Packing-1', lineC: 'Stores',
+  workers: BASE_PL.workers.map((w) => ({ ...w, meta: w.meta.replace('Assembly-3', 'Packing-3') })),
+  zones: BASE_PL.zones.map((z) => ({ ...z, n: z.n.replace('Assembly lines 1–4', 'Packing and loading').replace('Machining', 'Canteen and housekeeping').replace('Paint shop', 'Maintenance') })),
+  week: 'Oct 12 – Oct 18, 2026',
+  days: [['Mon', 'Oct 12'], ['Tue', 'Oct 13'], ['Wed', 'Oct 14'], ['Thu', 'Oct 15'], ['Fri', 'Oct 16'], ['Sat', 'Oct 17'], ['Sun', 'Oct 18']],
 }
 
-/* ---------------- mocks ---------------- */
+const tidy = (h: string) => h
+  .replaceAll('IC approval', 'HR approval').replaceAll('WO-your-', 'WO-')
+  .replaceAll('HR TL', 'HR lead').replaceAll('HR DH', 'HR head').replaceAll('User and DH informed', 'Plant informed')
+  .replaceAll('DH approval', 'plant approval').replaceAll('Attendance vs TO', 'Attendance vs plan')
+  // overtime register: a full quarter, so 75 hours is possible (26 Sep 2026 is a Saturday)
+  .replaceAll('Q3 · cap 75 h per worker (your rule)', 'July to September · cap 75 h').replaceAll('Sat 11 Oct', 'Sat 26 Sep').replaceAll('on mobile 10 Oct', 'on mobile 25 Sep')
+  // contractor numbers agree across slides: Shree has 186 workers on a licence of 230
+  .replaceAll('--w:87%;--d:.3s', '--w:81%;--d:.3s').replaceAll('174 / 200', '186 / 230').replaceAll('174 workers', '186 workers')
+  .replaceAll('Opening · from work order WO-2026-P1-114', 'Opening · from work order WO-2026-P1-152')
+  .replaceAll('Assembly operator · semi-skilled · 120 by 20 Oct', 'Material handler · semi-skilled · 100 by 20 Oct').replaceAll('60/60', '40/40')
+  .replaceAll('--w:24%;--d:.6s"></i></span><span class="v">99<', '--w:8%;--d:.6s"></i></span><span class="v">31<')
+  .replaceAll('--w:24%;--d:.7s"></i></span><span class="v">99<', '--w:8%;--d:.7s"></i></span><span class="v">31<')
+  .replaceAll('Bulk onboarding · Shree Manpower · WO-2026-P1-114', 'Bulk onboarding · Vijay Staffing · WO-2026-P1-160')
+  .replaceAll('Assembly operator pack', 'Material handler pack')
+  .replaceAll('3 · Wage checks', '3 · Attendance gaps').replaceAll('2 records below the minimum wage returned to the contractor', '2 workers with missing days sent back to the contractor')
+  .replaceAll('<b>ESI gaps</b><span class="n">2</span><small>wrong IP number</small>', '<b>ESI gaps</b><span class="n">6</span><small>4 missing · 2 wrong number</small>')
+  .replaceAll('Vendor notified · scorecard updated · bill held until cleared.', 'Contractor notified. You decide whether to hold the bill.')
+  .replaceAll('Licence lapsed in period · flagged on the register', '10 workers over the licence')
+  .replaceAll('>Gated<', '>On hold<').replaceAll('Above sanction', 'Over the agreed headcount').replaceAll('beyond the 180 sanctioned', 'beyond the 180 agreed')
+  // roster: predicting absence is a pilot, and 48 hours is a limit for ordinary time, not a hard stop
+  .replaceAll('150 Associates', '190 workers').replaceAll('Expected −46 on Tue. Stagger 132 leave requests, pre-book standby.', '132 leave requests for Tuesday. Book standby now.')
+  .replaceAll('Refused · 48 h rule', 'Over 48 h this week').replaceAll('This shift takes Arjun to 49 h.', '4 more hours would take Arjun to 52 h.')
+  .replaceAll('Monday 16 November', 'Monday 12 October').replaceAll('full attendance this month', 'full attendance in September')
+  .replaceAll('2 h after shift end · approved by supervisor · paid as overtime', 'Arjun agreed, the supervisor approved · paid at twice the rate')
+  // one word for one thing
+  .replaceAll('Vendor master', 'Contractor register').replaceAll('CLMS / <b>Vendors</b>', 'CLMS / <b>Contractors</b>').replaceAll('64 vendors', '64 contractors')
+  .replaceAll('+ Add vendor', '+ Add contractor').replaceAll('<div class="h">Vendor</div>', '<div class="h">Contractor</div>').replaceAll('uploaded by vendor', 'uploaded by contractor')
+  .replaceAll('PF and ESI applicability on the component', 'PF and ESI worked out for each item')
 
-export const licenceMock = `
-<div class="tm">
-  ${bar('goBetter CLMS · Contractor licence ledger · Plant 1', 'Live')}
-  <div class="tm-body">
-    <div class="tm-gauges" style="margin-top:0">
-      <div class="gg"><b>Shree Manpower</b><span class="tr"><i style="--w:87%;--d:.3s"></i><em style="--cap:100%"></em></span><span class="v">174 / 200</span></div>
-      <div class="gg"><b>Ganpati Services</b><span class="tr"><i style="--w:71%;--d:.4s"></i><em style="--cap:100%"></em></span><span class="v">106 / 150</span></div>
-      <div class="gg"><b>Bhoomi Facility</b><span class="tr"><i style="--w:100%;--bc:var(--red);--d:.5s"></i><em style="--cap:84%"></em></span><span class="v r">63 / 53 · over</span></div>
-      <div class="gg"><b>Krishna Logistics</b><span class="tr"><i style="--w:46%;--d:.6s"></i><em style="--cap:100%"></em></span><span class="v">37 / 80</span></div>
+// An empty proof number drops the box: use a client number once, not on slide after slide.
+const NONE = { n: '', p: '' }
+const ps = (p: ProblemSlide, notes: string): SlideDef => {
+  const s = problemSlide({ rail, qLabel: 'The problem', ...p, vis: tidy(p.vis) })
+  return { ...s, notes, html: s.html.replace('<div class="proof"><div class="n"></div><p></p></div>', '') }
+}
+const note = (s: SlideDef, notes: string): SlideDef => ({ ...s, notes })
+
+/* ---------- opening ---------- */
+
+const cover: SlideDef = {
+  id: 'cl-cover', theme: 'darker', title: 'Cover', notes: 'Ask how many contract workers, contractors and plants they have before you move on.',
+  html: `
+  <style>[id^="cl-"] .tel:not(.norail) > .tel-body{grid-template-rows:minmax(0,auto) auto;align-content:start}[id^="cl-"] .tel .foot{opacity:1}[id^="cl-"] .tm-hc .split i{animation:none;transform:none;flex:none;margin:0}[id^="cl-"] .ui-tip::after{left:auto;right:26px}</style>
+  <div class="glow"></div>
+  <div class="tel center" style="padding-top:0">
+    <div class="tel-coverwrap">
+      <div class="tel-covertext">
+        <span class="kick">goBetter CLMS · contract labour management</span>
+        <h1>One system for your contract workers, <em>from work order to wage slip.</em></h1>
+        <p>Contractor licences, joining, gate passes, attendance, overtime, wages, PF and audits. Your HR, plant and finance teams all see the same numbers.</p>
+        <div class="tel-nums" style="margin-top:24px">
+          <div><div class="n">5 lakh</div><div class="l">Contract workers a month at Reliance</div></div>
+          <div><div class="n">3,000<em>+</em></div><div class="l">Contractors managed for Reliance</div></div>
+          <div><div class="n">20,000<em>+</em></div><div class="l">Contract workers at Bharat Petroleum</div></div>
+        </div>
+      </div>
+      ${coverRing(['Vendors', 'Hire', 'Onboard', 'Verify', 'Attend', 'Pay', 'Comply', 'Train'], ['one', 'worker record'], false)}
     </div>
+  </div>`,
+}
+
+const cred = baseSlides.find((s) => s.id === 'cmA')!
+const who: SlideDef = {
+  ...cred, id: 'cl-who', notes: 'Skip this if they already know BetterPlace.',
+  html: cred.html
+    .replace('Credentials · 1 of 2', 'Who we are')
+    .replace(/<h2>[\s\S]*?<\/h2>/, '<h2>We have worked with frontline workers <em>since 2015.</em></h2>')
+    .replace('Verified worker profiles', 'Worker profiles').replace('<div class="n">500K</div>', '<div class="n">5 lakh</div>').replace('500K contract workers', '5 lakh contract workers').replace('3,000+ vendors', '3,000+ contractors')
+    .replace('ISO 27001 · SOC 2 · DPDPA-aligned: data processing agreement, India residency, consent in 35 languages, retention schedule', 'ISO 27001 · SOC 2 Type II · Data for India hosted in Mumbai')
+    .replace('Agents that onboard, induct, roster and reconcile, inside the same record.', 'AI agents that help with onboarding, induction, rosters and reminders.'),
+}
+
+const problem = note(plainSlide('cl-problem', 'light', 'The problem',
+  'The problem',
+  'You are liable for workers your contractors hire. <em>The records are in five different places.</em>',
+  `<div>
+    <div class="tel-eq">
+      ${([[icons.doc, 'Contractor licence', 'Often checked only when an inspector asks.', 'A folder in admin'],
+        [icons.lock, 'Gate register', 'Paper entries, or badges that never expire.', 'At security'],
+        [icons.users, 'Wage sheet', 'Days and wages as the contractor reports them.', 'At the contractor'],
+        [icons.shield, 'PF challan', 'A PDF. Hard to match to hundreds of workers.', 'In email'],
+        [icons.card, 'Invoice', 'Checked against the contractor’s own timesheet.', 'In finance']] as const)
+        .map(([ic, h, p, w], i) => `<div class="rec" style="--d:${(0.1 + i * 0.1).toFixed(1)}s"><span class="ic">${svg(ic)}</span><h4>${h}</h4><p>${p}</p><div class="where">${w}</div></div>`).join('')}
+      <span class="eqs">=</span>
+      <div class="res"><b>What it costs you</b><span>Paying for shifts nobody worked. Overtime over the limit. A PF notice for money your contractor did not pay. Weeks of work before an audit.</span></div>
+    </div>
+    <div class="tel-band light" style="margin-top:14px"><span class="bl">Ask yourself</span><p>How many contract workers are inside your plant right now? Was last month’s PF paid for all of them?</p></div>
+  </div>`), 'Ask the two questions at the bottom and wait for an answer.')
+
+const CODES: [string, string, string, string][] = [
+  ['OSH Code · contract labour', 'Licence limit and core work', 'A contractor can deploy only up to its licence, and contract labour is not allowed in core work, with some exceptions.', 'A gate pass over the licence is blocked. You mark which roles are open to contract workers.'],
+  ['OSH Code · working hours', 'Daily and weekly limits', 'There is a daily limit, a weekly limit and a weekly rest day. Daily hours differ by state.', 'Past the limit, a shift can run only as overtime. You get an alert if punches cross it.'],
+  ['OSH Code and Code on Wages', 'Overtime at twice the rate', 'It needs the worker’s consent and stays within a quarterly cap.', 'We take hours from punches and work out the 2× pay. Consent and caps are set up for you.'],
+  ['Code on Wages', 'Minimum wage, paid on time', 'It changes by state and by skill, and gets revised.', 'We check the rate against your state’s minimum when it is entered.'],
+  ['Code on Social Security', 'PF and ESI', 'If the contractor does not pay, the principal employer has to.', 'We match the challan to each worker, so you see a gap before you pay the bill.'],
+  ['OSH Code · registers', 'Registers and one annual return', 'Muster roll, wages, overtime, wage slips and workers for each contractor.', 'All of them come from the same attendance and wage data.'],
+]
+const codes = note(plainSlide('cl-codes', 'light', 'Labour codes',
+  'Labour codes · in force since 21 November 2025',
+  'The new labour codes, <em>and how goBetter handles each one.</em>',
+  `<div><div class="tel-codes">${CODES.map(([l, h, p, w], i) => `<div class="cd" style="--d:${(0.1 + i * 0.07).toFixed(2)}s"><span class="law">${l}</span><h4>${h}</h4><p>${p}</p><div class="we">${w}</div></div>`).join('')}</div>
+  <div class="foot" style="margin-top:10px">Central rules were notified in May 2026. Until your state issues new rules, its old rules continue. We set up the rules you confirm; legal interpretation stays with you and your advisors.</div></div>`),
+  'Pick two cards that matter to them. Most buyers care about PF liability and overtime.')
+
+const c100 = complianceSlide('cl-100', 'you')
+const compliance = note({ ...c100, html: c100.html
+  .replace('100% compliance check · all workers, all contractors, each month', 'Compliance check · all workers, all contractors, each month')
+  .replace('The roster refuses a shift that breaks the daily or weekly limit, or puts a woman on nights without consent.', 'Past the limit, a shift can run only as overtime. Women go on nights only with written consent.')
+  .replace('A rate below the minimum cannot be saved.', 'Rates are checked against your state’s minimum when they are entered.')
+  .replace('Before the vendor bill', 'Before you pay the contractor')
+  .replace('Limits and consent rules are set for each state with your team.', 'Limits, caps and consent checks are set up for each state with your team.') }, 'Say “we check 100% of workers”. Do not say “we guarantee 100% compliance”.')
+
+const MODULES: [string, string, string, string][] = [
+  ['Before they join', 'Contractors and work orders', 'Licences, insurance, rates and headcount for each contractor.', 'A gate pass is blocked when a contractor is over its licence.'],
+  ['Joining', 'Hiring and onboarding', 'Bulk upload or WhatsApp, with Aadhaar, bank and UAN checks.', 'Duplicates across contractors are caught.'],
+  ['Joining', 'Verification and gate pass', 'Background checks by role, induction with a test, then the pass.', 'It stops working when a document expires.'],
+  ['On shift', 'Attendance and roster', 'Face, phone or gate devices, with your shifts and weekly offs.', 'You see tomorrow’s gaps today.'],
+  ['On shift', 'Overtime', 'Taken from punches and approved by the supervisor.', 'You see who is close to the cap.'],
+  ['On shift', 'Worker app', 'Attendance, leave, payslips and corrections on the phone.', 'Fewer queues at the time office.'],
+  ['Month end', 'Wages', 'Payroll from approved attendance, with each state’s minimum wage.', 'Rates below the state minimum are caught early.'],
+  ['Month end', 'PF, ESI and contractor bills', 'Challans matched to workers, and bills to attendance.', 'You see a short payment before you pay the bill.'],
+  ['All year', 'Registers and training', 'Statutory registers, safety courses and certificates.', 'You can pull the records when an auditor asks.'],
+]
+const modules = note(plainSlide('cl-modules', 'light', 'What it covers',
+  'The nine modules', 'What goBetter CLMS does, <em>from hiring to month end.</em>',
+  `<div><div class="tel-codes">${MODULES.map(([k, h, p, w], i) => `<div class="cd" style="--d:${(0.08 + i * 0.05).toFixed(2)}s"><span class="law">${k}</span><h4>${h}</h4><p>${p}</p><div class="we">${w}</div></div>`).join('')}</div>
+  <div class="foot" style="margin-top:10px">Rules and approvals are set up for each plant. The “what is ready” slide near the end shows the status of each part.</div></div>`),
+  'Ask which two hurt most, and spend your time there.')
+
+/* ---------- modules ---------- */
+
+const contractors = ps({
+  id: 'cl-contractors', theme: 'light', title: 'Contractors', step: 1, demo: 'Live · contractor register',
+  kick: 'Contractors', h2: 'Contractor licences and papers, <em>with a warning before they expire.</em>',
+  quote: 'Licences and insurance sit in a folder. Someone finds the expiry date when an inspector asks for it.',
+  changes: [
+    { ic: icons.building, b: 'One list of contractors.', t: 'PAN, GST, PF and ESIC codes, licence, insurance and rates. The contractor uploads them and your team approves.' },
+    { ic: icons.clock, b: 'Alerts before expiry.', t: 'Reminders go out at 60 and 30 days. If a licence lapses, new gate passes stop until it is renewed.' },
+    { ic: icons.check, b: 'A second person approves.', t: 'A document counts only after your team checks it. The approval is logged.' },
+  ],
+  proof: { n: '3,000+', p: 'contractors at <b>Reliance</b> are managed this way.' },
+  vis: vendorUI, wide: true, foot: 'Contractor register, expiry alerts and the gate-pass hold are live. Names and numbers are samples.',
+}, 'Ask how many contractors they have and who tracks licence expiry today.')
+
+const orders = ps({
+  id: 'cl-orders', theme: 'light', title: 'Work orders', step: 2, demo: 'Live · work order',
+  kick: 'Work orders', h2: 'Agree the headcount and rates first, <em>then let people in.</em>',
+  quote: 'Contractors send whoever they have. The plant learns the real headcount when the invoice arrives.',
+  changes: [
+    { ic: icons.doc, b: 'Start from the work order.', t: 'Department, headcount by skill, rates and dates. It can come from your SAP purchase order.' },
+    { ic: icons.shield, b: 'Stop extra headcount.', t: 'If a contractor sends more people than agreed, you can block them or only flag it, plant by plant.' },
+    { ic: icons.card, b: 'Check rates as they are entered.', t: 'A rate below the state’s minimum wage is refused.' },
+  ],
+  proof: { n: '5 lakh', p: 'contract workers at <b>Reliance</b> are deployed against position codes and budgets.' },
+  vis: woUI, wide: true, foot: 'Work orders, headcount limits and position codes are live. Names and numbers are samples.',
+}, 'Ask whether work orders sit in SAP. That decides the integration.')
+
+const scorecard = ps({
+  id: 'cl-score', theme: 'dark', title: 'Contractor scorecard', step: 10, demo: 'Live · scorecard',
+  kick: 'Contractor scorecard', h2: 'See which contractors to renew <em>and which ones to question.</em>',
+  quote: 'Contractor reviews happen once a year, mostly from memory.',
+  changes: [
+    { ic: icons.chart, b: 'Scored each month.', t: 'Attendance against plan, attrition, time to fill and PF and ESI record.' },
+    { ic: icons.users, b: 'Your plant teams rate them too.', t: 'Supervisors give a score and the plant head approves it.' },
+    { ic: icons.doc, b: 'Use it at renewal.', t: 'You have a year of numbers in front of you when the contract comes up.' },
+  ],
+  proof: NONE,
+  vis: scoreUI, wide: true, foot: 'Scorecard and monthly report are live. Plant ratings are set up for you. The suggested split on this screen is a pilot feature. Scores are samples.',
+}, 'The suggested split at the bottom is a pilot. Say so if asked.')
+
+const hire = ps({
+  id: 'cl-hire', theme: 'light', title: 'Hiring', step: 3, demo: 'Contractor hiring',
+  kick: 'Hiring', h2: 'Contractors hire on the same system, <em>so you see who is coming.</em>',
+  quote: 'Contractors find people on paper and WhatsApp. HR gets a list of names the day before and types it all in again.',
+  changes: [
+    { ic: icons.doc, b: 'Openings from the work order.', t: 'Roles and numbers are shared with contractors.' },
+    { ic: icons.search, b: 'QR codes for walk-ins.', t: 'People scan at an ITI or a gate and apply on WhatsApp in their language.' },
+    { ic: icons.zap, b: 'No typing it again.', t: 'Selected people move to onboarding with their details filled in.' },
+  ],
+  proof: NONE,
+  vis: hireMock.replace('>Live<', '>Sample data<'), flip: true, foot: 'goBetter Hire is live for store hiring. The contractor portal is set up for each client. Numbers are samples.',
+}, 'Skip this if their contractors do all the hiring and they do not want to see it.')
+
+const bulk = ps({
+  id: 'cl-bulk', theme: 'light', title: 'Bulk onboarding', step: 4, demo: 'Live · bulk upload',
+  kick: 'Onboarding · bulk upload', h2: 'Onboard a batch of 200 people <em>from one upload.</em>',
+  quote: 'Contractors send a spreadsheet and a folder of scans. The time office types it in, and mistakes show up at payroll.',
+  changes: [
+    { ic: icons.layers, b: 'One file for the batch.', t: 'Identity, UAN, bank, skill, shift and documents, linked to the work order.' },
+    { ic: icons.shield, b: 'Checks run on the file.', t: 'Aadhaar, PAN, UAN, bank code and age. It also catches someone who already works for another contractor.' },
+    { ic: icons.zap, b: 'Only the errors go back.', t: 'The contractor fixes those rows. The rest move on to background checks and gate passes.' },
+  ],
+  proof: { n: '5 lakh', p: 'contract workers at <b>Reliance</b> are on this system.' },
+  vis: bulkUI, wide: true, foot: 'Bulk onboarding with row checks is live. Names and numbers are samples.',
+}, 'Ask how many people join on their busiest day.')
+
+const phoneSlide = (id: string, title: string, step: number, demo: string, kick: string, h2: string, quote: string,
+  changes: { ic: string; b: string; t: string }[], n: string, p: string, vis: string, foot: string, notes: string, cols = ''): SlideDef => ({
+  id, theme: 'dark', title, notes,
+  html: `<div class="tel">${rail(step, demo)}
+    <div class="tel-head"><div><span class="kick">${kick}</span><h2>${h2}</h2></div></div>
+    <div class="tel-body"${cols ? ` style="grid-template-columns:${cols}"` : ''}>
+      <div class="tel-say">
+        <div class="blk"><div class="lbl">The problem</div><div class="tq">${quote}</div></div>
+        <div class="blk"><div class="lbl">What changes</div><ul>${changes.map((c) => `<li><span class="ic">${svg(c.ic)}</span><span><b>${c.b}</b> ${c.t}</span></li>`).join('')}</ul></div>
+        ${n ? `<div class="proof"><div class="n">${n}</div><p>${p}</p></div>` : ''}
+      </div>
+      <div class="tel-vis">${vis}</div>
+      <div class="foot">${foot}</div>
+    </div></div>`,
+})
+
+const whatsapp = phoneSlide('cl-wa', 'WhatsApp onboarding', 4, 'Live · WhatsApp onboarding', 'Onboarding · WhatsApp',
+  'A worker can join on WhatsApp, <em>in their own language.</em>',
+  'New joiners queue at the time office with photocopies. Many forms come back incomplete.',
+  [{ ic: icons.zap, b: 'It starts with a message.', t: 'The worker scans a QR code or gets a link, and gives consent.' },
+    { ic: icons.lang, b: 'In their language.', t: 'Hindi, Marathi, Tamil and more. They can switch at any step.' },
+    { ic: icons.mic, b: 'We call if they get stuck.', t: 'An AI voice agent calls and helps them finish.' }],
+  '', '',
+  phoneShots([
+    { src: 'assets/product/mobile/gb-wa-apply-1-en.webp', swap: 'assets/product/mobile/gb-wa-apply-1-hi.webp', badge: 'EN · हिन्दी', cap: '1 · Scan the QR, pick the role' },
+    { src: 'assets/product/mobile/gb-wa-apply-2.webp', cap: '2 · Upload Aadhaar' },
+    { src: 'assets/product/mobile/gb-wa-apply-3.webp', cap: '3 · Interview, then gate pass' },
+  ], 184),
+  'WhatsApp onboarding, Aadhaar reading, UAN fetch and the calling agent are live. Sample screens and a specimen document.',
+  'The first phone switches between English and Hindi.', 'minmax(0,.3fr) minmax(0,.7fr)')
+
+const verify = ps({
+  id: 'cl-verify', theme: 'light', title: 'Background checks', step: 5, demo: 'Live · verification',
+  kick: 'Background checks', h2: 'See which workers have passed <em>their background checks.</em>',
+  quote: 'Checks run on a spreadsheet with an agency. It takes a few calls to find out who is cleared.',
+  changes: [
+    { ic: icons.shield, b: 'Checks chosen by role.', t: 'Identity, address, past jobs, court and police records, and health. A crane operator needs more than a helper.' },
+    { ic: icons.chart, b: 'Green, amber or red.', t: 'You see the status for the whole batch and can download the report.' },
+    { ic: icons.repeat, b: 'Rehires are quicker.', t: 'If someone comes back, their earlier checks are on file.' },
+  ],
+  proof: { n: '20M+', p: 'candidates verified on the platform.' },
+  vis: verifyUI, wide: true, foot: 'Identity, employment, address, legal and health checks are live. Names are samples.',
+}, 'Identity checks come back in minutes. Do not commit to a time for police or address checks.')
+
+const gate = ps({
+  id: 'cl-gate', theme: 'dark', title: 'Gate pass', step: 6, demo: 'Live · gate pass',
+  kick: 'Gate pass and induction', h2: 'No gate pass <em>until the checks you choose are done.</em>',
+  quote: 'Induction is a signature on a register, and old badges keep working.',
+  changes: [
+    { ic: icons.check, b: 'Five checks before a pass.', t: 'Work order, contractor licence, identity and background, insurance, and induction. We add up a contractor’s headcount across all its work orders.' },
+    { ic: icons.lang, b: 'Induction with a test.', t: 'A safety video in the worker’s language, a short test and a photo in PPE.' },
+    { ic: icons.clock, b: 'Passes expire on their own.', t: 'When a document behind the pass expires, the pass stops working.' },
+  ],
+  proof: { n: '30 days', p: 'without a punch and a pass stops working at <b>BPCL</b>.' },
+  vis: gateMock, foot: 'The gate pass and the induction agent are live. You choose whether a pass can open while a background check is running. Names are samples.',
+}, 'The blocked row is a contractor 10 people over its licence. Ask who adds this up today.')
+
+const attend = ps({
+  id: 'cl-attend', theme: 'light', title: 'Attendance', step: 7, demo: 'Live · headcount',
+  kick: 'Attendance', h2: 'Attendance by face, phone or gate device, <em>with a live headcount.</em>',
+  quote: 'The plant knows who crossed the gate. It is harder to say who reached the line, or how many are inside right now.',
+  changes: [
+    { ic: icons.cam, b: 'Use the devices you have.', t: 'We already work with Virdi, Gentec and Mantra, and can build for others. Field staff mark attendance on a phone, with location.' },
+    { ic: icons.map, b: 'See each area.', t: 'Gate, line and canteen punches show how many people are where.' },
+    { ic: icons.users, b: 'Works when the network is down.', t: 'Devices store the punches and send them later.' },
+  ],
+  proof: { n: 'BPCL', p: 'knows how many people are inside its refineries from these gate punches.' },
+  vis: headcountMock(PL), foot: 'Face and location attendance, device integration and live headcount are live. Devices on the line are set up for each plant. Numbers are samples.',
+}, 'Ask which gate devices they use. We already work with Virdi, Gentec and Mantra.')
+
+const midnight = ps({
+  id: 'cl-midnight', theme: 'light', title: 'Midnight shifts', step: 7, demo: 'Attendance rules',
+  kick: 'Attendance rules', h2: 'We set up night shifts so a punch after midnight <em>counts for the right day.</em>',
+  quote: 'A worker starts at 10 pm and leaves at 6 am. Many systems split that into two days and get both wrong.',
+  changes: [
+    { ic: icons.clock, b: 'The shift decides the date.', t: 'Late marks and hours are worked out from the shift start time.' },
+    { ic: icons.check, b: 'Actual and effective hours.', t: 'You see both. You set the first-punch rule, the grace time and the breaks.' },
+    { ic: icons.card, b: 'Overtime and incentive stay apart.', t: 'Each has its own rule and its own line on the payslip.' },
+  ],
+  proof: NONE,
+  vis: midnightUI, foot: 'Shift, late-mark and overtime rules are set up for your plants. Names and times are samples.',
+}, 'Walk through Meena’s row. Test it on their own shift timings before you promise it.')
+
+const roster = ps({
+  id: 'cl-roster', theme: 'dark', title: 'Roster', step: 7, demo: 'Live · roster',
+  kick: 'Roster', h2: 'Find the gaps in tomorrow’s roster <em>before the shift starts.</em>',
+  quote: 'Contractors make the roster in Excel. The plant sees the names after the shift starts, and fills absences over the phone.',
+  changes: [
+    { ic: icons.clock, b: 'Use the shifts you run today.', t: '8-hour shifts, 12-hour shifts where the state allows them with consent, and rotating weekly offs.' },
+    { ic: icons.repeat, b: 'Change it on the day.', t: 'If someone is absent, it suggests a certified person who is free.' },
+    { ic: icons.map, b: 'Leave and holidays are included.', t: 'State holidays, approved leave and expired certificates show up as you plan.' },
+  ],
+  proof: NONE,
+  vis: rosterUI(PL), wide: true, foot: 'Roster, leave and holidays are live. Predicting absence and planning from your production plan are pilots. Names are samples.',
+}, 'The red box shows someone who would cross 48 hours. It can still run as overtime, with consent.')
+
+const women = ps({
+  id: 'cl-women', theme: 'light', title: 'Women on night shift', step: 7, demo: 'Night shift rules',
+  kick: 'Women on night shift', h2: 'A woman goes on night shift <em>only with her written consent.</em>',
+  quote: 'Consent is a signed sheet at the time office. It is hard to check it against tonight’s roster.',
+  changes: [
+    { ic: icons.check, b: 'No consent, no night shift.', t: 'The roster will not place her without it. If she withdraws it, she is moved the same day.' },
+    { ic: icons.map, b: 'Your state’s conditions.', t: 'Group size, transport and safety rules differ by state, so we set them up for each plant.' },
+    { ic: icons.shield, b: 'POSH training.', t: 'See who has finished it and who is due.' },
+  ],
+  proof: NONE,
+  vis: `<div class="tm">${bar('goBetter · Night shift · tonight, 22:00–06:00', 'Sample data')}<div class="tm-body">
+    <div class="tm-stats" style="--n:3;margin:0"><div><div class="n">112</div><div class="l">Women on the roster</div></div><div><div class="n g">112</div><div class="l">Consents on file</div></div><div><div class="n r">3</div><div class="l">Moved to day shift</div></div></div>
+    <div class="tm-rows" style="margin-top:10px">
+      ${row('Consent check', 'Runs before the roster is published', 'Done', 'g')}
+      ${row('Priya S. · consent withdrawn today', 'Moved to the A shift. Her place went to a certified standby.', 'Moved', 'y', 'warn')}
+      ${row('Group size on C shift', 'Checked against the minimum you set for this state', 'Done', 'g')}
+      ${row('POSH refresher', '486 of 501 complete · 15 due this week', '97%', 'g')}
+    </div></div></div>`,
+  foot: 'Consent, group size and roster rules are set up for each plant and state. Numbers are samples.',
+}, 'Use this where women work nights. Skip it if they do not.')
+
+const app = phoneSlide('cl-app', 'Worker app', 7, 'Live · worker app', 'Worker app',
+  'Workers check attendance, leave and pay <em>on their own phone.</em>',
+  'Workers queue at the time office each month to ask about days and deductions.',
+  [{ ic: icons.clock, b: 'Their hours.', t: 'In and out times, half days, leave, overtime and weekly offs.' },
+    { ic: icons.card, b: 'Their pay.', t: 'Earnings for the month, and payslips.' },
+    { ic: icons.check, b: 'Corrections.', t: 'If a punch is missing, they ask on the phone and the manager approves.' }],
+  '12', 'languages in the app. Workers can also raise a grievance and track it.',
+  `<div class="tm">${bar('goBetter worker app · Ravi S. · September', 'Sample data')}<div class="tm-body">
+    <div class="tm-stats" style="--n:4;margin:0"><div><div class="n">22</div><div class="l">Days present</div></div><div><div class="n">1</div><div class="l">Leave taken</div></div><div><div class="n">6 h</div><div class="l">Overtime</div></div><div><div class="n g">₹21,855</div><div class="l">Earned before deductions</div></div></div>
     <div class="tm-rows" style="margin-top:12px">
-      ${row('Gate pass request · Suresh Y. · Bhoomi Facility', '10 over the licensed strength · request blocked at issue', 'Blocked', 'r', 'hot')}
-      ${row('Ganpati Services licence', 'Valid to 30 Nov · renewal reminder sent at 60 and 30 days', '52 days', 'y', 'warn')}
-      ${row('Register of contractors', 'Generated from this ledger · no second copy kept', 'View', 'b')}
+      ${row('Wed 30 Sep · in 05:56 · out 14:03', 'A shift · Packing-3', 'Present', 'g')}
+      ${row('Tue 29 Sep · in 05:58 · no out punch', 'Ravi asked for a correction · with his supervisor', 'Waiting', 'y', 'warn')}
+      ${row('Mon 28 Sep · overtime 2 h', 'Ravi agreed, the supervisor approved', 'Approved', 'b')}
+      ${row('August payslip', 'Open or download it on the phone', 'Ready', 'g')}
+    </div></div></div>`,
+  'The worker app is live. This is a sample view: 22 days at ₹930, plus 6 hours of overtime at twice the rate.',
+  'For grievances, say raise and track. We do not have an escalation matrix.')
+
+const overtime = ps({
+  id: 'cl-ot', theme: 'light', title: 'Overtime', step: 8, demo: 'Live · overtime register',
+  kick: 'Overtime', h2: 'Overtime comes from punches <em>and needs approval.</em>',
+  quote: 'Overtime is claimed on a slip and approved after it is worked. Finance has no way to check it.',
+  changes: [
+    { ic: icons.clock, b: 'Taken from punches.', t: 'If there is no punch, there is no overtime.' },
+    { ic: icons.check, b: 'Approved on the phone.', t: 'The worker agrees and the supervisor approves, then the hours count.' },
+    { ic: icons.shield, b: 'A warning near the cap.', t: 'You set the cap and what happens when someone reaches it.' },
+  ],
+  proof: { n: '₹465', p: 'for 2 hours of overtime, for a worker paid ₹930 for an 8-hour day. That is half a day’s pay, at twice the rate.' },
+  vis: otMock, foot: 'The overtime register is live. Caps and worker consent are set up for you. Overtime hours are converted to days for payroll; hourly payroll is not supported. The 75-hour cap is an example.',
+}, 'If they pay by the hour, tell them early that we do not support hourly payroll.')
+
+const wages = ps({
+  id: 'cl-wages', theme: 'light', title: 'Wages', step: 9, demo: 'Live · payroll',
+  kick: 'Wages', h2: 'Payroll runs from approved attendance, <em>with the right minimum wage.</em>',
+  quote: 'The contractor’s wage sheet is often the only record of what workers were paid.',
+  changes: [
+    { ic: icons.clock, b: 'No typing in days.', t: 'Present days, overtime and leave come from attendance.' },
+    { ic: icons.shield, b: 'Minimum wage is checked early.', t: 'A rate below the minimum for that state and skill is refused when it is entered.' },
+    { ic: icons.layers, b: 'PF, ESI and PT are worked out.', t: 'You set which pay items they apply to, and from which date.' },
+  ],
+  proof: { n: '−90%', p: 'wrong or extra wage payments at <b>Reliance</b>, as reported by them.' },
+  vis: `<div class="tm">${bar('goBetter · Payroll · day rates · Plant 1', 'Sample data')}<div class="tm-body"><div class="tm-rows" style="margin-top:0">
+      ${row('Semi-skilled · ₹930 a day', 'Above the state minimum in your rule set', 'Saved', 'g')}
+      ${row('Forklift · ₹980 a day', 'Below the minimum in your rule set for this skill', 'Refused', 'r', 'hot')}
+    </div></div></div>${payrunMock}`,
+  foot: 'Payroll and the minimum-wage check are live. Numbers are samples.',
+}, 'Ask who runs contractor payroll today: the contractor, or them.')
+
+const challan = ps({
+  id: 'cl-pf', theme: 'darker', title: 'PF and ESI', step: 9, demo: 'Live · challan check',
+  kick: 'PF and ESI challans', h2: 'Check each worker’s PF and ESI <em>before you pay the contractor.</em>',
+  quote: 'PF challans arrive as PDFs in email. Matching them to hundreds of workers by hand takes days, so it often gets skipped.',
+  changes: [
+    { ic: icons.doc, b: 'The system reads the challan.', t: 'The contractor uploads it. We compare what was paid for each worker with what was due.' },
+    { ic: icons.warn, b: 'You see what is missing.', t: 'Short payments, missed workers, wrong UANs and late deposits show up while the bill is still with you.' },
+    { ic: icons.shield, b: 'You decide on the bill.', t: 'You can hold it until the PF is right. If a contractor does not pay, the liability comes back to you.' },
+  ],
+  proof: { n: '−80%', p: 'contractor non-compliance at <b>Reliance</b>, as reported by them.' },
+  vis: challanUI, wide: true, foot: 'Reading and matching challans is live. An AI agent that follows up on the gaps is in beta. Numbers are samples.',
+}, 'The most important module slide. Ask who checks challans today, and for how many workers.')
+
+const bills = ps({
+  id: 'cl-bills', theme: 'light', title: 'Contractor bills', step: 9, demo: 'Live · bill check',
+  kick: 'Contractor bills', h2: 'Pay the contractor for shifts <em>that were actually worked.</em>',
+  quote: 'Bills are checked by hand once a month, against the contractor’s own timesheet.',
+  changes: [
+    { ic: icons.card, b: 'Bills checked against punches.', t: 'If a shift was billed and nobody punched in, it is held.' },
+    { ic: icons.doc, b: 'Rates checked against the order.', t: 'You see a semi-skilled worker billed at the skilled rate.' },
+    { ic: icons.plug, b: 'Finance still pays from SAP.', t: 'We send the checked numbers. Your payment process stays the same.' },
+  ],
+  proof: { n: 'BPCL', p: 'keeps contractors, contracts and work orders in SAP, and we read them from there.' },
+  vis: invoiceMock, flip: true, foot: 'Bill checking is live. Service charges by vendor code are set up for you. Numbers are samples.',
+}, 'In this sample, 171 of 4,872 shifts are held.')
+
+const registers = ps({
+  id: 'cl-registers', theme: 'light', title: 'Registers', step: 10, demo: 'Live · registers',
+  kick: 'Registers and audits', h2: 'Pull a register when the auditor asks, <em>without calling the contractor.</em>',
+  quote: 'Before an audit, teams spend weeks collecting registers from contractors, and the numbers do not match.',
+  changes: [
+    { ic: icons.doc, b: 'They come from the same data.', t: 'Workers for each contractor, muster roll, wages, overtime, wage slips and the annual return.' },
+    { ic: icons.check, b: 'The contractor signs off.', t: 'They approve in the portal, and we remind those who have not.' },
+    { ic: icons.eye, b: 'Changes are logged.', t: 'You can see who changed what, when, and the old value.' },
+  ],
+  proof: NONE,
+  vis: regMock, foot: 'Registers and the change log are live. Formats follow your state’s rules, which you and your advisors confirm.',
+}, 'Ask when their last audit was and how long it took to prepare.')
+
+const PLANTS: [string, string[]][] = [
+  ['Plant 1', ['g', 'g', 'g', 'y', 'g', 'g']], ['Plant 2', ['g', 'y', 'g', 'g', 'g', 'g']], ['Plant 3', ['g', 'g', 'r', 'g', 'g', 'y']],
+  ['Plant 4', ['g', 'g', 'g', 'g', 'y', 'g']], ['Plant 5', ['r', 'g', 'g', 'r', 'g', 'g']], ['Plant 6', ['g', 'r', 'g', 'g', 'g', 'y']],
+]
+const dash = ps({
+  id: 'cl-dash', theme: 'light', title: 'Compliance dashboard', step: 10, demo: 'Compliance dashboard',
+  kick: 'Compliance dashboard', h2: 'See the compliance gaps at all your plants <em>on one screen.</em>',
+  quote: 'Plants send a compliance sheet each month. Head office finds the gap weeks later, after the bill has been paid.',
+  changes: [
+    { ic: icons.chart, b: 'See which plant needs attention.', t: 'Licences, PF and ESI, minimum wage, overtime, registers and night shifts, marked done, due or gap.' },
+    { ic: icons.eye, b: 'Open the detail.', t: 'Click a red cell to see the worker, the challan and the register.' },
+    { ic: icons.doc, b: 'Send it to the auditor.', t: 'Export the records for a plant and a month.' },
+  ],
+  proof: NONE,
+  vis: `<style>.cl-hm{display:grid;grid-template-columns:1.1fr repeat(6,1fr);gap:4px;margin-top:12px;font-size:12px}
+    .cl-hm .h{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#6b7280;padding:3px 4px}
+    .cl-hm .n{color:#111827;font-weight:600;padding:7px 4px}.cl-hm .c{border-radius:6px;text-align:center;padding:7px 2px;font-weight:700}
+    .cl-hm .g{background:#dcf3e5;color:#146c3e}.cl-hm .y{background:#fdf0d2;color:#8a5a00}.cl-hm .r{background:#fbe0dc;color:#a12b1f}</style>
+    <div class="tm">${bar('goBetter · Compliance dashboard · all plants · September', 'Sample data')}<div class="tm-body">
+    <div class="tm-stats" style="--n:4;margin:0"><div><div class="n">64</div><div class="l">Contractors</div></div><div><div class="n g">61</div><div class="l">Licences valid</div></div><div><div class="n r">38</div><div class="l">Workers short on PF or ESI</div></div><div><div class="n r">7</div><div class="l">Bills on hold</div></div></div>
+    <div class="cl-hm">${['Plant', 'Licence', 'PF/ESI', 'Min wage', 'Overtime', 'Registers', 'Nights'].map((x) => `<div class="h">${x}</div>`).join('')}${PLANTS.map(([n, c]) => `<div class="n">${n}</div>${c.map((x) => `<div class="c ${x}">${x === 'g' ? '✓' : x === 'y' ? 'Due' : 'Gap'}</div>`).join('')}`).join('')}</div>
+    </div></div>`, wide: true,
+  foot: 'Challan matching, registers and alerts are live. We set up this all-plants view for you. Numbers are samples.',
+}, 'Say that this all-plants view is set up during the project.')
+
+const training = ps({
+  id: 'cl-train', theme: 'dark', title: 'Training', step: 11, demo: 'Live · training',
+  kick: 'Safety training', h2: 'Safety training on the phone, <em>with a record of who passed.</em>',
+  quote: 'Refresher training is a scanned attendance sheet. It is hard to tell who is due.',
+  changes: [
+    { ic: icons.play, b: 'Short lessons.', t: 'Induction, safety, working at height and forklift, in the worker’s language.' },
+    { ic: icons.check, b: 'A test and a certificate.', t: 'Scores and dates are saved for each worker.' },
+    { ic: icons.lock, b: 'Link it to the gate pass.', t: 'If a mandatory course has lapsed, you can hold the pass.' },
+  ],
+  proof: { n: '35+', p: 'languages that courses can be translated into.' },
+  vis: `<div class="tm-fan">
+    <div class="ph"><img src="assets/product/mobile/gb-learn-1-home.webp" alt="Learner home"/><em>Courses to finish</em></div>
+    <div class="ph"><img src="assets/product/mobile/gb-learn-2-lesson.webp" alt="Safety lesson with picture quiz"/><em>Lesson and quiz</em></div>
+    <div class="ph"><img src="assets/product/mobile/gb-learn-3-cert.webp" alt="Certificate"/><em>Certificate</em></div>
+  </div>`,
+  foot: 'The learning app is live. Linking a course to the gate pass is set up for each client. Sample screens; lesson photos are AI-generated.',
+}, 'If training matters to them, offer the separate learning deck.')
+
+const analytics = ps({
+  id: 'cl-bi', theme: 'dark', title: 'Dashboards', demo: 'Live · dashboards', rail: undefined,
+  kick: 'Dashboards', h2: 'See headcount and absence <em>by plant, contractor and worker.</em>',
+  quote: 'A simple question about headcount turns into a week of emails between plants and contractors.',
+  changes: [
+    { ic: icons.chart, b: 'What plant heads look at.', t: 'People deployed against plan, absence, who is near the overtime cap, and which site is short.' },
+    { ic: icons.layers, b: 'Compare contractors.', t: 'Fill rate, no-shows and compliance for each one.' },
+    { ic: icons.plug, b: 'Use your own BI tool.', t: 'We can send the same data to it each day.' },
+  ],
+  proof: NONE,
+  vis: biMock.replace('(4)', '(6)').replace('(41)', '(64)').replace('of 41', 'of 64'), wide: true, foot: 'Dashboards are live and refresh through the day. Other views, such as attrition, are built for you during the project. Numbers are samples.',
+}, 'Say “near real time”. For a live count, show the headcount screen.')
+
+/* ---------- IT and close ---------- */
+
+const connect = note(plainSlide('cl-connect', 'dark', 'Integrations and AI',
+  'Integrations and AI agents',
+  'We connect to your SAP, gate devices and payroll. <em>AI agents send reminders and answer workers.</em>',
+  `<div class="tel-body" style="grid-template-columns:minmax(0,.55fr) minmax(0,.45fr);align-items:center">
+    <div class="tel-vis">${archMock.replace('One record, six connections', 'What we connect to').replace('INDIA · ISO 27001 · SOC 2', 'HOSTED IN INDIA').replace('VERIFIED DAYS · OT OUT', 'DAYS · OVERTIME').replace('FACE · FINGER · PASS', 'FACE · FINGER')}</div>
+    <div><div class="tel-agents" style="grid-template-columns:1fr 1fr">
+      ${([['Rosters', 'Suggests who can fill a short shift.', 'Live'], ['Induction', 'Takes the worker through your safety steps and a test.', 'Live'],
+        ['Worker support', 'Answers questions on pay, leave and attendance.', 'Live'], ['Reminders and calls', 'Calls no-shows and chases expiring documents.', 'Live'],
+        ['PF and ESI gaps', 'Follows up on gaps in the challan.', 'Beta'], ['Verification', 'Chases missing documents.', 'Beta']] as const)
+        .map(([h, p, st], i) => `<div class="ag2" style="--d:${(0.2 + i * 0.08).toFixed(2)}s"><h4>${h} <span class="st2 ${st === 'Live' ? 'live' : 'beta'}">${st}</span></h4><p>${p}</p></div>`).join('')}
+    </div><div class="foot" style="margin-top:12px">We use APIs, webhooks, file exchange and SFTP. We already work with SAP, Oracle, SuccessFactors and Darwinbox, and with Virdi, Gentec and Mantra devices.</div></div>
+  </div>`), 'Ask for the ERP, HRMS and device names. Anything not on the list gets scoped with their IT team.')
+
+const security = note(plainSlide('cl-security', 'light', 'Security',
+  'Security and data',
+  'Your workers’ data stays in India, <em>and outside auditors test our security.</em>',
+  `<style>.cl-cert{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+  .cl-cert>div{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px}.cl-cert b{display:block;font-family:var(--disp);font-size:17px}
+  .cl-cert span{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.8)}</style>
+  <div><div class="cl-cert"><div><b>ISO 27001:2022</b><span>Certified. No non-conformities in the 2026 audit.</span></div><div><b>SOC 2 Type II</b><span>Audited, May 2025 to April 2026. No exceptions.</span></div><div><b>Security test</b><span>Once a year, by a CERT-In empanelled auditor.</span></div><div><b>DPDP Act</b><span>Assessed by Aegisra in May 2026. Rated satisfactory.</span></div></div>
+  <div class="tel-sec">
+    <div class="col"><div class="lbl">How we protect the data</div>
+      <div class="row"><b>Hosted in Mumbai</b><span>On AWS, across more than one data centre zone.</span></div>
+      <div class="row"><b>Encrypted</b><span>When stored and when sent. Personal fields are encrypted again and masked on screen.</span></div>
+      <div class="row"><b>Limited access</b><span>A contractor sees only its own workers. Plant HR sees its plant. SSO is supported.</span></div>
+      <div class="row"><b>Backed up</b><span>At least every 6 hours, with a recovery drill once a year.</span></div>
     </div>
+    <div class="col pack"><div class="lbl">What your IT and legal teams will ask</div>
+      <div class="row"><b>Who owns the data?</b><span>You do. You are the data fiduciary and we are the processor, under a signed agreement.</span></div>
+      <div class="row"><b>What about fingerprints?</b><span>Gate devices send us attendance events. We do not store their biometric templates.</span></div>
+      <div class="row"><b>What do workers agree to?</b><span>A consent notice in their language. They can withdraw it.</span></div>
+      <div class="row"><b>What if there is a breach?</b><span>We tell you within 48 hours of a personal data breach.</span></div>
+    </div>
+  </div></div>`), 'Send the security pack after the call. Do not quote an uptime figure: check the contract first.')
+
+const STATUS: [string, string, string][] = [
+  ['Contractors, work orders and licence limits', 'Used by Reliance and BPCL', 'Live'],
+  ['Onboarding and background checks', 'Bulk upload, WhatsApp, checks by role', 'Live'],
+  ['Hiring by contractors', 'Live for store hiring. The contractor portal is set up for you', 'Set up for you'],
+  ['Gate pass and induction', 'Used by BPCL and Reliance', 'Live'],
+  ['Attendance, rosters and worker app', 'Face, phone and gate devices', 'Live'],
+  ['Overtime', 'The register is live. Caps and consent are set up for you', 'Live · part set up'],
+  ['Night shift and midnight rules', 'Set up for each state and plant', 'Set up for you'],
+  ['Payroll and minimum wage', 'From approved attendance', 'Live'],
+  ['PF and ESI matching', 'Reading and matching is live. The follow-up agent is in beta', 'Live · agent in beta'],
+  ['Contractor bills and registers', 'Bills checked against punches and rates', 'Live'],
+  ['Compliance dashboard and custom views', 'All-plants view, attrition and others', 'Set up for you'],
+  ['Demand forecast and absence prediction', 'Built for pilots', 'Pilot'],
+  ['Hourly payroll', 'Overtime hours are converted to days', 'Not supported'],
+]
+const statusSlide = note(plainSlide('cl-status', 'light', 'What is live',
+  'What is ready', 'What is live today, what we set up for you, <em>and what we do not do.</em>',
+  `<style>.cl-st{display:grid;grid-template-columns:1.2fr 1.4fr 190px;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  .cl-st>div{padding:6.5px 16px;border-top:1px solid var(--border);font-size:13.5px;line-height:1.35;color:var(--text);display:flex;align-items:center}
+  .cl-st>div:nth-child(-n+3){border-top:0}.cl-st b{color:var(--ink)}
+  .cl-st em{font-style:normal;font-weight:600;font-size:12px;padding:4px 11px;border-radius:99px;background:#dcf3e5;color:#146c3e}
+  .cl-st em.s{background:#e6ebfb;color:#1b2d93}.cl-st em.p{background:#fdf0d2;color:#8a5a00}.cl-st em.n{background:#fbe0dc;color:#a12b1f}</style>
+  <div class="cl-st">${STATUS.map(([a, b, st]) => `<div><b>${a}</b></div><div>${b}</div><div><em class="${st.startsWith('Live') ? '' : st === 'Pilot' ? 'p' : st === 'Not supported' ? 'n' : 's'}">${st}</em></div>`).join('')}</div>`),
+  'Buyers trust this slide. Do not skip the last two rows.')
+
+const start = note(plainSlide('cl-start', 'darker', 'How to start',
+  'How to start', 'Which plant should go first, <em>and who will own it on your side?</em>',
+  `<div><div class="tel-phase4">
+    ${([['3 to 4 weeks', 'Agree the rules', 'Your contractors, work orders, shifts, approvals and state rules.', 'You and us'],
+      ['4 to 6 weeks', 'Connect and set up', 'SAP or ERP, gate devices and sign-in. We load your data.', 'Us, with your IT team'],
+      ['6 to 8 weeks', 'Run one plant', 'Gate passes, attendance, overtime and PF checks for a full pay cycle.', 'You and us'],
+      ['Your pace', 'Add the other plants', 'Same set-up, with each state’s wages, holidays and language.', 'Us']] as const)
+      .map(([w, h, p, o], i) => `<div class="ph4" style="--d:${(0.15 * (i + 1)).toFixed(2)}s"><div class="w">${w}</div><h4>${h}</h4><p>${p}</p><div class="who">${o}</div></div>`).join('')}
   </div>
-</div>`
+  <div class="tel-close" style="margin-top:16px;grid-template-columns:1.2fr .8fr">
+    <div class="tel-band ghost" style="margin:0;grid-template-columns:auto 1fr"><span class="bl">What we measure</span><p>PF and ESI gaps found, billed shifts held, days to close the month, and days from joining to gate pass. If you stop after the pilot, you get your data back.</p></div>
+    <div class="tel-contact"><div class="nm">Anuj Saxena</div><div class="rl">Director, Product · BetterPlace</div><a href="mailto:anuj.saxena@betterplace.co.in?subject=${encodeURIComponent('goBetter CLMS')}">anuj.saxena@betterplace.co.in</a></div>
+  </div><div class="foot" style="margin-top:12px">Allow 3 to 4 months to finish the first plant. Timings are typical and we confirm yours at the start. You pay for each active worker, each month. Devices are separate.</div></div>`, { glow: true }), 'Leave with the name of the first plant and its owner.')
 
-export const gateMock = `
-<div class="tm">
-  ${bar('goBetter CLMS · Gate pass · Suresh Yadav · Bhoomi Facility · WO-2026-P1-131', 'Checking')}
-  <div class="tm-body">
-    <div class="tm-rows">
-      ${row('Work order live, inside sanctioned strength', 'WO-2026-P1-131 · 48 of 60 deployed', 'Clear', 'g')}
-      ${row('Contractor licence valid, inside licensed strength', 'Bhoomi Facility · 63 deployed against 53 licensed', 'Blocked', 'r', 'hot')}
-      ${row('Identity and background check', 'Aadhaar eKYC and face match clear · address and court checks returned green', 'Clear', 'g')}
-      ${row('Employee compensation cover current', 'WC policy · valid to 12 Jan 2027', 'Clear', 'g')}
-      ${row('Safety induction certificate', 'Passed 9/10 in Hindi · photo PPE check · valid to 12 Mar 2027', 'Clear', 'g')}
-    </div>
-    <div class="note"><b>Pass not issued.</b> Bhoomi Facility is 10 over its licence. The contractor sees why in the portal; you see it on the vendor dashboard.</div>
-  </div>
-</div>`
-
-const otMock = `
-<div class="tm">
-  ${bar('goBetter · Overtime register · Plant 1 · Q3 · cap 75 h per worker (your rule)', 'Live')}
-  <div class="tm-body">
-    <div class="tm-gauges" style="margin-top:0">
-      <div class="gg"><b>Ravi K. · fitter</b><span class="tr"><i style="--w:41%;--d:.3s"></i><em style="--cap:100%"></em></span><span class="v">31 / 75 h</span></div>
-      <div class="gg"><b>Sunita D. · housekeeping</b><span class="tr"><i style="--w:91%;--bc:#FF9518;--d:.4s"></i><em style="--cap:100%"></em></span><span class="v">68 / 75 h</span></div>
-      <div class="gg"><b>Mohan L. · loader</b><span class="tr"><i style="--w:100%;--bc:var(--red);--d:.5s"></i><em style="--cap:100%"></em></span><span class="v r">75 / 75 h</span></div>
-    </div>
-    <div class="tm-rows" style="margin-top:12px">
-      ${row('Ravi K. · Sat 11 Oct · 4 h', 'Raised by supervisor · worker consent recorded in app · approved on mobile 10 Oct', '2× rate', 'g')}
-      ${row('Sunita D. · approaching cap', 'Alert sent to supervisor and contractor at 90%', 'Alert', 'y', 'warn')}
-      ${row('Mohan L. · further OT', 'Quarterly cap reached · roster refuses new OT shifts', 'Blocked', 'r', 'hot')}
-      ${row('Unpunched OT claim · 3 h · Tue', 'No punch record for the claimed hours', 'Rejected', 'r')}
-    </div>
-  </div>
-</div>`
-
-const payrunMock = `
-<div class="tm" style="margin-top:12px">
-  ${bar('goBetter · Pay run · September · Shree Manpower · 174 workers', 'Running')}
-  <div class="tm-body">
-    <div class="tm-rows">
-      ${row('1 · Attendance details', 'From verified punches · no manual entry', 'Done', 'g')}
-      ${row('2 · Variables', 'Festival bonus · PF and ESI applicability on the component', 'Done', 'g')}
-      ${row('3 · Wage checks', '2 records below the minimum wage returned to the contractor', 'Checking', 'y', 'warn')}
-    </div>
-  </div>
-</div>`
-
-const invoiceMock = `
-<div class="tm">
-  ${bar('goBetter CLMS · Invoice check · INV-0919 · WO-2026-P1-114 · September', 'Live')}
-  <div class="tm-body">
-    <div class="tm-stats"><div><div class="n">4,872</div><div class="l">Shifts invoiced</div></div><div><div class="n g">4,701</div><div class="l">Shifts gate-verified</div></div><div><div class="n r">171</div><div class="l">Shifts held</div></div></div>
-    <div class="tm-rows">
-      ${row('Billed but not present', '16 workers · 148 shifts with no gate punch on the billed days', 'Held', 'r', 'hot')}
-      ${row('Rate mismatch', '3 workers billed as skilled, deployed semi-skilled on the order', '₹8,400', 'y', 'warn')}
-      ${row('Above sanction', '23 shifts beyond the 180 sanctioned on 4 days', 'Review', 'y')}
-      ${row('PF challan for the period', '6 workers unmatched · your release condition not met', 'Gated', 'b')}
-    </div>
-  </div>
-</div>`
-
-const rep = (b: string, s: string) => `<div class="rp cyc"><div><b>${b}</b><small>${s}</small></div><span class="chip">Generated</span></div>`
-const regMock = `
-<div class="tm">
-  ${bar('goBetter CLMS · Registers · Plant 1 · September', 'Month closed 2 Oct')}
-  <div class="tm-body">
-    <div class="tm-comp">
-      <div class="tm-reps" data-cycle="1300">
-        ${rep('Register of contractors', 'From the licence ledger')}
-        ${rep('Register of workers per contractor', 'Per work order')}
-        ${rep('Muster roll and wage register', 'From punches · contractor signs off')}
-        ${rep('Overtime register', 'Hours, consent, approver')}
-        ${rep('Wage slips', 'To the worker app')}
-        ${rep('Challan reconciliation', 'PF and ESI per worker')}
-        ${rep('Annual return', 'OSH Code · pre-filled')}
-        ${rep('Audit trail export', 'Every edit, old and new')}
-      </div>
-      <div class="tm-side">
-        <div class="tm-stats" style="--n:2;margin:0"><div><div class="n">8</div><div class="l">Registers and reports</div></div><div><div class="n g">39</div><div class="l">Contractors signed off</div></div></div>
-        <div class="tm-rows">
-          ${row('Ganpati Services', 'Wage register sign-off pending · reminder sent', 'Pending', 'y', 'warn')}
-          ${row('Bhoomi Facility', 'Licence lapsed in period · flagged on the register', 'Flagged', 'r', 'hot')}
-        </div>
-        <div class="note"><b>Formats follow your state rules.</b> Saved state rules apply until each state notifies its OSH Code rules.</div>
-      </div>
-    </div>
-  </div>
-</div>`
-
-const biMock = `
-<div class="tm">
-  ${bar('goBetter · Analytics · contract workforce · all plants · October', 'Near real time')}
-  <div class="tm-body">
-    <div class="tm-filters"><span>State <b>All</b></span><span>Plant <b>All (4)</b></span><span>Contractor <b>All (41)</b></span><span>Shift <b>All</b></span><span>Period <b>Oct 2026</b></span></div>
-    <div class="tm-bi">
-      <div class="w"><div class="l">Deployed vs sanctioned</div><div class="n"><span data-t="6214">0</span><small>98.6%</small></div></div>
-      <div class="w"><div class="l">Absenteeism · month</div><div class="n">7.2%<small>−0.9 pt</small></div></div>
-      <div class="w"><div class="l">Workers near OT cap</div><div class="n"><span data-t="37">0</span><small class="bad">+6</small></div></div>
-      <div class="w"><div class="l">Contractors with gaps</div><div class="n">3<small>of 41</small></div></div>
-      <div class="w s2"><div class="l">Shortfall by site · current shift</div>
-        <div class="tree"><div class="a" style="--d:.2s">Plant 2 · maint.<b>−35</b></div><div class="b" style="--d:.3s">Plant 1 · HK<b>−8</b></div><div class="c" style="--d:.4s">Plant 3<b>−5</b></div><div class="e" style="--d:.5s">Plant 4<b>−2</b></div><div class="e" style="--d:.6s">Yard<b>−1</b></div></div></div>
-      <div class="w s2"><div class="l">Contractor scorecard · fill · no-shows · compliance</div>
-        <div class="tm-util" style="margin-top:8px">
-          <div class="u"><span>Shree</span><span class="b"><i style="--w:98%;--d:.3s"></i></span><span class="v">98%</span></div>
-          <div class="u"><span>Ganpati</span><span class="b"><i style="--w:94%;--d:.4s"></i></span><span class="v">94%</span></div>
-          <div class="u"><span>Krishna</span><span class="b"><i style="--w:91%;--d:.5s"></i></span><span class="v">91%</span></div>
-          <div class="u"><span>Bhoomi</span><span class="b"><i style="--w:72%;--bc:var(--red);--d:.6s"></i></span><span class="v">72%</span></div>
-        </div></div>
-      <div class="w s4"><div class="l">Attendance trend · 90 days · % of sanctioned present</div>
-        <svg viewBox="0 14 600 40"><path class="sparkfill" d="M0 44 L60 40 L120 42 L180 36 L240 38 L300 30 L360 32 L420 26 L480 28 L540 22 L600 24 L600 54 L0 54Z"/><path class="spark" d="M0 44 L60 40 L120 42 L180 36 L240 38 L300 30 L360 32 L420 26 L480 28 L540 22 L600 24"/></svg></div>
-    </div>
-  </div>
-</div>`
-
-const archMock = `
-<div class="tm">
-  ${bar('One record, six connections', 'Integration map')}
-  <div class="tm-body tm-arch">
-    <svg viewBox="0 0 700 250">
-      <rect class="box soft" x="12" y="18" width="150" height="56" rx="12"/><text class="bt" x="26" y="42">SAP / ERP</text><text class="bs" x="26" y="58">PO · VENDOR · COST</text>
-      <rect class="box soft" x="12" y="96" width="150" height="56" rx="12"/><text class="bt" x="26" y="120">Gate devices</text><text class="bs" x="26" y="136">FACE · FINGER · PASS</text>
-      <rect class="box soft" x="12" y="174" width="150" height="56" rx="12"/><text class="bt" x="26" y="198">Contractors</text><text class="bs" x="26" y="214">PORTAL · CHALLANS</text>
-      <rect class="box hero" x="230" y="52" width="220" height="146" rx="16"/><text class="bt w" x="250" y="82" style="font-size:13px">goBetter CLMS</text><text class="bs w" x="250" y="100">ONE WORKER RECORD</text>
-      <text class="bs w" x="250" y="128">VENDOR · ORDER · GATE</text><text class="bs w" x="250" y="144">ATTEND · OT · WAGES</text><text class="bs w" x="250" y="160">CHALLANS · INVOICE</text><text class="bs w" x="250" y="184" style="fill:var(--yellow)">INDIA · ISO 27001 · SOC 2</text>
-      <rect class="box" x="530" y="18" width="160" height="56" rx="12"/><text class="bt" x="544" y="42">Payroll</text><text class="bs" x="544" y="58">VERIFIED DAYS · OT OUT</text>
-      <rect class="box" x="530" y="96" width="160" height="56" rx="12"/><text class="bt" x="544" y="120">Worker app</text><text class="bs" x="544" y="136">HOURS · PAYSLIPS</text>
-      <rect class="box" x="530" y="174" width="160" height="56" rx="12"/><text class="bt" x="544" y="198">Your BI</text><text class="bs" x="544" y="214">API · DAILY FEED</text>
-      <path class="ln" d="M162 46 C200 46 200 92 230 92" style="--d:.2s"/><path class="ln" d="M162 124 L230 124" style="--d:.35s"/><path class="ln" d="M162 202 C200 202 200 160 230 160" style="--d:.5s"/>
-      <path class="ln y" d="M450 92 C490 92 490 46 530 46" style="--d:.65s"/><path class="ln" d="M450 124 L530 124" style="--d:.8s"/><path class="ln" d="M450 160 C490 160 490 202 530 202" style="--d:.95s"/>
-    </svg>
-  </div>
-</div>`
-
-const side = (on: number) => `<div class="ui-side"><span class="lg"></span>${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i === on ? 'on' : ''}${i === 0 || i === 5 ? ' r' : ''}"></i>`).join('')}</div>`
-const top = (crumb: string, title: string) => `<div class="ui-top"><div><div class="ui-crumb">${crumb}</div><div class="ui-title">${title}</div></div><div class="ui-org"><span>SA</span>Sahyadri Auto</div></div>`
-
-export const vendorUI = `
-<div class="ui">
-  ${side(1)}
-  <div class="ui-main">
-    ${top('Sahyadri Auto / CLMS / <b>Vendors</b>', 'Vendor master · all plants')}
-    <div class="ui-bar"><span class="ui-box">64 vendors</span><span class="ui-box">Type: All 9</span><span class="ui-box">Location: All plants</span><span class="ui-sp"></span><span class="ui-btn">Bulk upload</span><span class="ui-btn pri">+ Add vendor</span></div>
-    <div class="hv-tbl">
-      <div class="h">Vendor</div><div class="h">Contract type</div><div class="h">Documents</div><div class="h">Workers · licence</div><div class="h">Login</div>
-      <div><b>Sri Sakthi Services</b><small>Plant 1 · since 2019</small></div><div><span class="hv-t m">Manpower</span></div><div><span class="hv-d g">PF</span><span class="hv-d g">ESI</span><span class="hv-d g">WC</span><span class="hv-d g">Licence</span></div><div>412 / 500</div><div><span class="hv-s g">Active</span></div>
-      <div><b>Ganesh Logistics</b><small>Plant 1 · logistics</small></div><div><span class="hv-t j">Job · attendance</span></div><div><span class="hv-d g">PF</span><span class="hv-d g">ESI</span><span class="hv-d y">WC 19 d</span><span class="hv-d g">Licence</span></div><div>186 / 200</div><div><span class="hv-s g">Active</span></div>
-      <div><b>Velan Engineering</b><small>Plant 2 · AMC</small></div><div><span class="hv-t a">AMC</span></div><div><span class="hv-d g">PF</span><span class="hv-d g">ESI</span><span class="hv-d g">WC</span><span class="hv-d n">n/a</span></div><div>24 · 3-month passes</div><div><span class="hv-s g">Active</span></div>
-      <div><b>Kumaran Builders</b><small>Plant 2 · new block</small></div><div><span class="hv-t c">Construction</span></div><div><span class="hv-d g">PF</span><span class="hv-d r">ESI missing</span><span class="hv-d g">WC</span><span class="hv-d g">BOCW</span></div><div>58 · held</div><div><span class="hv-s y">IC approval</span></div>
-      <div><b>Royal Caterers</b><small>Plant 1 · canteen</small></div><div><span class="hv-t s">Service</span></div><div><span class="hv-d g">PF</span><span class="hv-d g">ESI</span><span class="hv-d g">FSSAI</span><span class="hv-d g">WC</span></div><div>96</div><div><span class="hv-s g">Active</span></div>
-    </div>
-    <div class="hv-foot">Contract type sets the pass validity, the modules that apply and the approval chain · login created on IC approval</div>
-  </div>
-</div>`
-
-export const woUI = `
-<div class="ui">
-  ${side(2)}
-  <div class="ui-main">
-    ${top('Sahyadri Auto / CLMS / Work orders / <b>WO-your-2026-0312</b>', 'Work order · Material handling, Plant 1')}
-    <div class="hv-wo">
-      <div class="hv-kv"><span>Contractor</span><b>Ganesh Logistics</b><span>Type</span><b>Job contract · attendance based</b><span>Domain head</span><b>R. Srinivasan · Logistics</b><span>Validity</span><b>01 Apr 2026 – 31 Mar 2027</b></div>
-      <div class="hv-chain"><span class="ok">HR created</span><i>→</i><span class="ok">HR TL</span><i>→</i><span class="ok">HR DH</span><i>→</i><span class="ok">Contractor assigned</span><i>→</i><span class="ok">User and DH informed</span></div>
-    </div>
-    <div class="hv-price">
-      <div class="h">Skill code</div><div class="h">Headcount</div><div class="h">Rate / day</div><div class="h">Min wage · state</div><div class="h">Statutory</div>
-      <div><b>MH-SK</b> Skilled</div><div>60 / 60</div><div>₹1,040</div><div><span class="hv-d g">₹ OK</span></div><div>PF · ESI · bonus auto</div>
-      <div><b>MH-SS</b> Semi-skilled</div><div>94 / 100</div><div>₹930</div><div><span class="hv-d g">₹ OK</span></div><div>PF · ESI · bonus auto</div>
-      <div><b>MH-FL</b> Forklift</div><div>32 / 40</div><div>₹980</div><div><span class="hv-d r">Below floor</span></div><div>Upload refused</div>
-    </div>
-    <div class="hv-foot">Price master by Excel upload · minimum wage checked per skill code · a revision notifies only the contractors on that skill code</div>
-  </div>
-</div>`
-
-const scoreUI = `
-<div class="ui">
-  ${side(4)}
-  <div class="ui-main">
-    ${top('Sahyadri Auto / CLMS / <b>Contractor performance · September</b>', 'Contractor scorecard')}
-    <div class="ui-bar"><span class="ui-box">Manpower and job contracts · 41</span><span class="hv-rag"><i class="g"></i>29 green<i class="o"></i>9 orange<i class="r"></i>3 red</span><span class="ui-sp"></span><span class="ui-btn">Monthly report</span><span class="ui-btn pri">Send for DH approval</span></div>
-    <div class="hv-score">
-      <div class="h">Contractor</div><div class="h">Attendance vs TO</div><div class="h">Attrition</div><div class="h">Statutory</div><div class="h">User score</div><div class="h">Overall</div>
-      <div><b>Sri Sakthi Services</b></div><div class="bar"><i style="--w:98%"></i>98%</div><div>3.1%</div><div><span class="hv-d g">On time</span></div><div>4.6 / 5</div><div><span class="hv-g g">92</span></div>
-      <div><b>Velan Engineering</b></div><div class="bar"><i style="--w:96%"></i>96%</div><div>2.4%</div><div><span class="hv-d g">On time</span></div><div>4.4 / 5</div><div><span class="hv-g g">89</span></div>
-      <div><b>Ganesh Logistics</b></div><div class="bar"><i style="--w:91%;--bc:#f59e0b"></i>91%</div><div>6.8%</div><div><span class="hv-d y">ESI late</span></div><div>3.7 / 5</div><div><span class="hv-g o">71</span></div>
-      <div><b>Kumaran Builders</b></div><div class="bar"><i style="--w:78%;--bc:#ef4444"></i>78%</div><div>14.2%</div><div><span class="hv-d r">PF short</span></div><div>2.9 / 5</div><div><span class="hv-g r">48</span></div>
-    </div>
-    <div class="hv-ai"><b>✦ Next work order · 120 material handlers</b> Suggested split: Sri Sakthi 70, Velan 50. Hold Kumaran until the PF gap is cleared.</div>
-  </div>
-</div>`
-
-const hireMock = `
-<div class="tm">
-  ${bar('goBetter Hire · contractor portal · Plant 1', 'Live')}
-  <div class="tm-body">
-    <div class="tm-hire">
-      <div class="card">
-        <div class="l">Opening · from work order WO-2026-P1-114</div>
-        <h5>Assembly operator · semi-skilled · 120 by 20 Oct</h5>
-        <div class="sub">Split across contractors by scorecard grade</div>
-        <div class="tm-funnel">
-          <div class="f"><span>Krishna</span><span class="b"><i style="--w:100%;--d:.3s"></i></span><span class="v">60/60</span></div>
-          <div class="f"><span>Shree</span><span class="b"><i style="--w:78%;--d:.4s"></i></span><span class="v">31/40</span></div>
-          <div class="f"><span>Ganpati</span><span class="b"><i style="--w:55%;--d:.5s"></i></span><span class="v">11/20</span></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="l">Walk-in drive · QR link · Shree Manpower</div>
-        <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><span class="qr"></span><div><h5 style="margin:0">Chakan ITI · 9 Oct</h5><div class="sub">Scan to apply on WhatsApp · Hindi, Marathi, Odia</div></div></div>
-        <div class="tm-funnel">
-          <div class="f"><span>Scanned</span><span class="b"><i style="--w:100%;--d:.3s"></i></span><span class="v">412</span></div>
-          <div class="f"><span>Applied</span><span class="b"><i style="--w:49%;--d:.4s"></i></span><span class="v">203</span></div>
-          <div class="f"><span>Screened</span><span class="b"><i style="--w:34%;--d:.5s"></i></span><span class="v">141</span></div>
-          <div class="f"><span>Selected</span><span class="b"><i style="--w:24%;--d:.6s"></i></span><span class="v">99</span></div>
-          <div class="f"><span>Onboarding</span><span class="b"><i style="--w:24%;--d:.7s"></i></span><span class="v">99</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="note"><b>No re-keying.</b> A selected candidate starts onboarding on WhatsApp with the contractor, role, line and shift already filled in.</div>
-  </div>
-</div>`
-
-export const verifyUI = `
-<div class="ui">
-  ${side(3)}
-  <div class="ui-main">
-    ${top('Sahyadri Auto / verifyBetter / Cases / <b>Sunita Yadav</b>', 'Background verification · Assembly operator pack')}
-    <div class="ui-bar"><span class="ui-box">Batch: 48 joiners · Shree Manpower</span><span class="hv-rag"><i class="g"></i>41 green<i class="o"></i>5 amber<i class="r"></i>2 red</span><span class="ui-sp"></span><span class="ui-btn">Case report PDF</span><span class="ui-btn pri">Initiate batch</span></div>
-    <div class="hv-steps">
-      <div class="hv-st done"><span class="n">✓</span><div><b>Identity · Aadhaar, PAN, face match, liveness</b><small>Returned in 2 minutes</small></div><em>Green</em></div>
-      <div class="hv-st done"><span class="n">✓</span><div><b>Employment · UAN and EPF history</b><small>2 previous employers · no gaps flagged</small></div><em>Green</em></div>
-      <div class="hv-st done"><span class="n">✓</span><div><b>Address · digital and physical</b><small>Chakan, Pune · verified 6 Oct</small></div><em>Green</em></div>
-      <div class="hv-st on"><span class="n">4</span><div><b>Legal · court records, police verification</b><small>Court clear · police report awaited</small></div><em>Running</em></div>
-      <div class="hv-st"><span class="n">5</span><div><b>Health · fitness for the role</b><small>Medical at the plant on day 1</small></div><em>Day 1</em></div>
-    </div>
-    <div class="hv-ai" style="background:#f0fdf4;border-color:#bbf7d0"><b style="color:#166534">Pass rule:</b> identity and employment green → provisional pass · full pass when legal checks return · red stops the pass and alerts HR.</div>
-  </div>
-</div>`
-
-const bulkUI = `
-<div class="ui">
-  ${side(2)}
-  <div class="ui-main">
-    ${top('Sahyadri Auto / Onboard / <b>Bulk upload · Batch B-1042</b>', 'Bulk onboarding · Shree Manpower · WO-2026-P1-114')}
-    <div class="hv-up"><span class="doc"></span><div><b>Joiners_Oct_Week3.xlsx · 212 rows · uploaded by contractor 14 Oct, 10:42</b><small>Template by contract type · Aadhaar, PAN, UAN, bank, skill code, line, shift, documents as links or a zip</small></div><span class="hv-s g">Validated in 38 s</span></div>
-    <div class="hv-comp" style="margin-bottom:0">
-      <div class="c"><b>Ready</b><span class="n">196</span><small>all checks passed</small><em class="g">Onboarded</em></div>
-      <div class="c"><b>Fix and resend</b><span class="n">12</span><small>errors in one file</small><em class="y">Returned</em></div>
-      <div class="c"><b>Blocked</b><span class="n">4</span><small>duplicate · under 18</small><em class="r">Held</em></div>
-      <div class="c"><b>Next, in bulk</b><span class="n">196</span><small>BGV · face · passes</small><em class="g">Started</em></div>
-    </div>
-    <div class="hv-price" style="grid-template-columns:.5fr 1.2fr 1.6fr .8fr">
-      <div class="h">Row</div><div class="h">Worker</div><div class="h">Check</div><div class="h">Result</div>
-      <div>14</div><div><b>Rahul Pawar</b></div><div>Aadhaar · UAN · bank IFSC · skill MH-SS</div><div><span class="hv-d g">Ready</span></div>
-      <div>57</div><div><b>Amit Shinde</b></div><div>UAN belongs to another name</div><div><span class="hv-d y">Fix</span></div>
-      <div>88</div><div><b>Sagar Jadhav</b></div><div>Already active with Ganpati Services</div><div><span class="hv-d r">Duplicate</span></div>
-      <div>131</div><div><b>Kiran More</b></div><div>Date of birth: age 17</div><div><span class="hv-d r">Under 18</span></div>
-    </div>
-    <div class="hv-ai" style="background:#f0fdf4;border-color:#bbf7d0"><b style="color:#166534">196 workers onboarded in one go.</b> Background checks initiated, face enrolment slots booked, provisional passes queued for approval.</div>
-  </div>
-</div>`
-
-/* ---------------- slides ---------------- */
-
-export const challanUI = `<div class="ui">
-      ${side(5)}
-      <div class="ui-main">
-        ${top('Sahyadri Auto / Payroll / Compliances / <b>PF and ESI · September</b>', 'Challan reconciliation · Shree Manpower')}
-        <div class="hv-up"><span class="doc"></span><div><b>PF ECR challan · TRRN 2610…4418 · uploaded by vendor 05 Oct</b><small>OCR read 182 UANs, amounts and wage month · ESI challan read: 182 IP numbers</small></div><span class="hv-s g">OCR read</span></div>
-        <div class="hv-comp" style="margin-bottom:0">
-          <div class="c"><b>Workers billed</b><span class="n">186</span><small>from verified attendance</small></div>
-          <div class="c"><b>PF matched</b><span class="n">180</span><small>dues = deposit</small><em class="g">On time</em></div>
-          <div class="c"><b>PF gaps</b><span class="n">6</span><small>4 not paid · 2 short</small><em class="r">₹8,600</em></div>
-          <div class="c"><b>ESI gaps</b><span class="n">2</span><small>wrong IP number</small><em class="y">Review</em></div>
-        </div>
-        <div class="hv-price" style="grid-template-columns:1.1fr 1fr .8fr .8fr 1fr">
-          <div class="h">Worker</div><div class="h">UAN</div><div class="h">PF due</div><div class="h">PF paid</div><div class="h">Status</div>
-          <div><b>Suresh R.</b></div><div>1009…2231</div><div>₹1,800</div><div>₹1,800</div><div><span class="hv-d g">Match</span></div>
-          <div><b>Vignesh G.</b></div><div>1014…0912</div><div>₹1,800</div><div>₹0</div><div><span class="hv-d r">Not paid</span></div>
-          <div><b>Dinesh S.</b></div><div>1012…3305</div><div>₹1,800</div><div>₹1,100</div><div><span class="hv-d r">Short ₹700</span></div>
-        </div>
-        <div class="hv-ai" style="background:#fef2f2;border-color:#fecaca"><b style="color:#b91c1c">Flag raised to your HR.</b> Vendor notified · scorecard updated · bill held until cleared.</div>
-      </div>
-    </div>`
+const fix = (s: SlideDef): SlideDef => ({ ...s, html: s.html
+  .replace('vendors, with licences, work orders and challans', 'contractors, with licences, work orders and challans')
+  .replace('<b>90% less payroll leakage, 80% less vendor non-compliance</b>, and rule changes that take a seventh of the time.', '<b>90% fewer wrong or extra wage payments, 80% less contractor non-compliance</b>, and rule changes 7 times faster.')
+  .replace('Vendors, contracts and work orders come from SAP.', 'Contractors, contracts and work orders come from SAP.')
+  .replace('*BPCL’s own published footprint, BRSR FY2024-25.', '*Refineries BPCL runs, from its BRSR FY2024-25. This is not a count of goBetter sites.') })
+const reliance = note(fix(relianceSlide('cl-ril')), 'Reliance is the scale proof. Point to the row that matches their problem.')
+const bpcl = note(fix(bpclSlide('cl-bpcl')), 'BPCL is the closest match for a plant with gates, devices and SAP.')
 
 export const clmsSlides: SlideDef[] = [
-  {
-    id: 'cm1', theme: 'darker', title: 'Cover',
-    html: `
-    <div class="glow"></div>
-    <div class="tel center" style="padding-top:0">
-      <div class="tel-coverwrap">
-        <div class="tel-covertext">
-          <span class="kick">goBetter CLMS · for principal employers</span>
-          <h1>Every contract worker on your site, <em>from work order to wage slip,</em> on one record.</h1>
-          <p>The contractor's licence, the work order, the gate pass, the induction certificate, the attendance, the overtime, the PF challan and the invoice. Held together, checked against each other, and visible to you before the inspector or the auditor asks.</p>
-          <div class="tel-nums" style="margin-top:24px">
-            <div><div class="n">500K</div><div class="l">Contract workers a month at Reliance · Retail, Jio, O2C</div></div>
-            <div><div class="n">3,000<em>+</em></div><div class="l">Vendors on one rule engine</div></div>
-            <div><div class="n">967</div><div class="l">Sites on the attendance engine at Zepto</div></div>
-          </div>
-        </div>
-        ${coverRing(['Vendors', 'Hire', 'Onboard', 'Verify', 'Attend', 'Pay', 'Comply', 'Train'], ['one', 'worker record'], false)}
-      </div>
-    </div>`,
-  },
+  cover, reliance, bpcl, problem, codes, compliance, modules,
+  contractors, orders, hire, bulk, whatsapp, verify, gate,
+  attend, midnight, roster, women, app, overtime, wages, challan, bills, registers, dash, scorecard, training, analytics,
+  connect, security, statusSlide, who, start,
+]
 
-  {
-    id: 'cmA', theme: 'dark', title: 'Who we are',
-    html: `
-    <div class="tel norail">
-      <div class="tel-head"><div><span class="kick">Credentials · 1 of 2</span><h2>Ten years on the frontline, 25 million worker profiles, <em>built for your scale.</em></h2></div></div>
-      <div class="tel-cred">
-        <div>
-          <div class="tel-nums">
-            <div><div class="n">25M<em>+</em></div><div class="l">Verified worker profiles</div></div>
-            <div><div class="n">1,000<em>+</em></div><div class="l">Enterprises on the platform</div></div>
-            <div><div class="n">8</div><div class="l">Markets · India, SEA, GCC</div></div>
-            <div><div class="n">500K</div><div class="l">Contract workers a month at Reliance</div></div>
-            <div><div class="n">₹1,000 Cr<em>+</em></div><div class="l">Group revenue · FY25 · incl. staffing</div></div>
-            <div><div class="n">$95M</div><div class="l">Raised · Series A to D</div></div>
-          </div>
-          <div class="tel-backers"><span>Jungle Ventures</span><span>British International Investment</span><span>Macquarie Capital</span><span>Capria</span><span>3one4 Capital</span><span>CX Partners</span><span>SITE Capital</span></div>
-          <div class="tel-badges"><img src="assets/compliance/iso-27001.svg" alt="ISO 27001"/><img src="assets/compliance/soc-2.svg" alt="SOC 2"/><span>ISO 27001 · SOC 2 · DPDPA-aligned: data processing agreement, India residency, consent in 35 languages, retention schedule</span></div>
-        </div>
-        <div class="tel-time">
-          <div class="ev" style="--d:.2s"><b>2015</b><span>Founded. Background verification for frontline hiring. 200 customers in two years.</span></div>
-          <div class="ev" style="--d:.3s"><b>2018</b><span>Onboarding and attendance. Face and geo punches at scale.</span></div>
-          <div class="ev" style="--d:.4s"><b>2019–20</b><span>Learning platform. Acquired OkayGo (gig) and Ezedox.</span></div>
-          <div class="ev" style="--d:.5s"><b>2021–22</b><span>Gig deployment and worker fintech. Extended Series C, $40M.</span></div>
-          <div class="ev" style="--d:.6s"><b>2023–24</b><span>goBetter platform. Reliance live with 500K contract workers a month and 3,000+ vendors across Retail, Jio and O2C. Factory face devices at Reliance O2C.</span></div>
-          <div class="ev" style="--d:.7s"><b>2026</b><span>AI Labs. Agents that onboard, induct, roster and reconcile, inside the same record.</span></div>
-        </div>
-      </div>
-    </div>`,
-  },
-  plainSlide('cmB', 'light', 'Customer impact',
-    'Customer impact · whole contract workforces, run on BetterPlace',
-    'We run the entire contract workforce for India\u2019s largest enterprises, <em>from vendor to gate to wage.</em>',
-    `<div>
-      <div class="tel-clients" style="grid-template-columns:1.15fr 1.15fr .8fr">
-        <div class="tel-case" style="--pc:var(--navy);--d:.15s"><div class="who">Reliance · Retail, Jio, O2C</div><h4>Reliance Industries</h4><div class="big">500K<small>contract workers active every month</small></div><p>Their entire contract workforce on one platform: 3,000+ vendors, work orders and position codes, onboarding and verification, attendance, payroll, PF and ESI challan reconciliation and registers, across 18,000+ stores, Jio sites and O2C plants.</p><div class="mini"><div><b>−90%</b><span>payroll leakage</span></div><div><b>−80%</b><span>vendor non-compliance</span></div><div><b>7×</b><span>faster rule changes</span></div></div></div>
-        <div class="tel-case" style="--pc:#FF9518;--d:.3s"><div class="who">Energy · PSU · refineries and plants</div><h4>Bharat Petroleum</h4><div class="big">Every<small>contract worker at the gate</small></div><p>BPCL\u2019s contract workforce runs on our CLMS: vendors and work orders from SAP, labour licences and insurance per contract, gate pass issue, renewal and auto-termination, visitor management, and a live count of everyone inside the refinery.</p><div class="mini"><div><b>SAP</b><span>integrated master</span></div><div><b>Live</b><span>headcount inside</span></div><div><b>30 days</b><span>no swipe → pass lapses</span></div></div></div>
-        <div class="tel-case" style="--pc:#0d7d85;--d:.45s"><div class="who">Quick commerce · 22 cities</div><h4>Zepto</h4><div class="big">967<small>sites</small></div><p>15,000 workers on face and geo attendance with spoof detection; deployment gated on training.</p><div class="mini"><div><b>−40%</b><span>attendance ops cost</span></div></div></div>
-      </div>
-      <div class="tel-logos"><span class="lbl">Also on the platform</span>
-        <img src="assets/logo/c-basf.png" alt="BASF"/><img src="assets/logo/c-tcs.png" alt="TCS"/><img src="assets/logo/c-accenture.png" alt="Accenture"/><img src="assets/logo/c-amazon.jpg" alt="Amazon"/><img src="assets/logo/c-titan.png" alt="Titan"/><img src="assets/logo/c-jll.png" alt="JLL"/><img src="assets/logo/c-ibm.png" alt="IBM"/>
-      </div>
-    </div>`),
-
-  plainSlide('cmC', 'darker', 'Why now',
-    'Why now · what is at stake on a plant of this size',
-    'Contract labour is no longer an HR file. <em>It decides output, audits and the principal employer\u2019s liability.</em>',
-    `<div class="tel-stakes">
-      <div class="st" style="--d:.15s"><div class="n">21 Nov 2025</div><div class="l">the four Labour Codes in force · central rules May 2026</div><p>Contractor registers, licensed strength, the core-activity bar and one annual electronic return. State rules are still landing, differently in every state you operate in.</p><div class="src">Labour Codes notification</div></div>
-      <div class="st" style="--d:.3s"><div class="n">You pay</div><div class="l">wages, PF and ESI when a contractor defaults</div><p>The principal employer pays and recovers. With dozens of vendors across your plants, one unmatched challan becomes your notice.</p><div class="src">OSH Code · Code on Social Security</div></div>
-      <div class="st" style="--d:.45s"><div class="n">48 h</div><div class="l">ordinary hours a week · overtime at 2×, with consent</div><p>Every hour beyond the limit needs the worker\u2019s consent, is paid at twice the rate and sits inside a quarterly cap. It has to be provable, worker by worker.</p><div class="src">OSH Code · Code on Wages</div></div>
-      <div class="st" style="--d:.6s"><div class="n">Right now</div><div class="l">how many contract workers are inside the gate, and where</div><p>At BPCL\u2019s refineries that count must be known at any moment, and it comes from our gate swipes. Safety and auditors at a manufacturing plant ask for the same.</p><div class="src">BPCL deployment</div></div>
-    </div>`, { glow: true }),
-
-  plainSlide('cmD', 'light', 'The rules',
-    'The rules your records must prove · the new labour codes and state rules',
-    'Every pass, hour and rupee now has to satisfy the labour codes. <em>The software keeps you inside them.</em>',
-    `<div>
-      <div class="tel-codes">
-        <div class="cd" style="--d:.1s"><span class="law">OSH Code · contract labour</span><h4>Licensed strength and the core-activity bar</h4><p>Each contractor deploys only up to its licence, and only in roles open to contract work.</p><div class="we"><b>We enforce:</b> a pass that would cross the licence is blocked at issue.</div></div>
-        <div class="cd" style="--d:.18s"><span class="law">OSH Code · working hours</span><h4>Daily and weekly limits, a weekly rest day</h4><p>Typically 9 hours a day and 48 a week, set state by state for every plant and site. Sunday work needs a permit.</p><div class="we"><b>We enforce:</b> the roster refuses a breach; swipes that cross a limit raise an alert.</div></div>
-        <div class="cd" style="--d:.26s"><span class="law">OSH Code + Code on Wages · overtime</span><h4>Overtime needs consent and pays twice</h4><p>Only with the worker\u2019s consent, at twice the ordinary rate, inside a quarterly cap.</p><div class="we"><b>We enforce:</b> consent per OT shift, 2× computed, approval inside the billing cycle.</div></div>
-        <div class="cd" style="--d:.34s"><span class="law">Code on Wages · pay</span><h4>Minimum wage by skill, paid on time</h4><p>Minimum wage by state and skill, bonus, holiday wages and deductions within limits.</p><div class="we"><b>We enforce:</b> a rate below the floor is refused in the price master.</div></div>
-        <div class="cd" style="--d:.42s"><span class="law">Code on Social Security · PF, ESI, gratuity</span><h4>The principal employer pays if a contractor doesn\u2019t</h4><p>PF, ESI and gratuity for contract workers fall back on you when the contractor defaults.</p><div class="we"><b>We enforce:</b> every challan matched to every worker, every month.</div></div>
-        <div class="cd" style="--d:.5s"><span class="law">OSH Code · registers and returns</span><h4>Registers on demand, one annual return</h4><p>Workers per contractor, muster roll, wages, overtime, wage slips, the annual return.</p><div class="we"><b>We generate:</b> any register, any day, signed off by the contractor.</div></div>
-      </div>
-      <div class="foot" style="margin-top:10px">Central rules were notified in May 2026; until each state notifies its rules, saved state rules apply. We configure the rules you confirm; interpretation stays with you and your advisors.</div>
-    </div>`),
-
-  plainSlide('cm2', 'light', 'The problem',
-    'Why contract labour is a board-level number now',
-    'You answer for people you did not hire, <em>paid by companies you do not control.</em>',
-    `<div>
-      <div class="tel-eq">
-        <div class="rec" style="--d:.1s"><span class="ic">${svg(icons.doc)}</span><h4>Contractor licence</h4><p>Strength, validity, insurance. Found expired when someone looks.</p><div class="where">A folder in admin</div></div>
-        <div class="rec" style="--d:.2s"><span class="ic">${svg(icons.lock)}</span><h4>Gate register</h4><p>Who came in, on paper or a badge that never expires.</p><div class="where">At security</div></div>
-        <div class="rec" style="--d:.3s"><span class="ic">${svg(icons.users)}</span><h4>Wage sheet</h4><p>Days and wages as the contractor says they were.</p><div class="where">At the contractor</div></div>
-        <div class="rec" style="--d:.4s"><span class="ic">${svg(icons.shield)}</span><h4>PF challan</h4><p>A PDF in email. Nobody matches it to the workers.</p><div class="where">In someone's inbox</div></div>
-        <div class="rec" style="--d:.5s"><span class="ic">${svg(icons.card)}</span><h4>Invoice</h4><p>Checked against the contractor's own timesheet.</p><div class="where">In finance</div></div>
-        <span class="eqs">=</span>
-        <div class="res"><b>Five records that never meet until the audit.</b><span>Billed-but-absent shifts paid every month. Overtime past the cap. A contractor's unpaid PF arriving as your notice. Three to four weeks of audit preparation.</span></div>
-      </div>
-      <div class="foot" style="margin-top:12px">The OSH Code 2020 subsumed the Contract Labour Act on 21 Nov 2025; central rules were notified in May 2026. State rules are still landing, and saved state rules apply meanwhile. We supply data, registers and the audit trail; legal interpretation stays with you and your advisors.</div>
-    </div>`),
-
-  plainSlide('cm3', 'light', 'One record',
-    'What CLMS does · one worker record, in the order things happen on site',
-    'From vendor to wage, one record. <em>Each step checks the ones before it.</em>',
-    `<div>
-      <div class="tel-map" style="--cols:8">
-        <div class="mp" data-n="" style="--d:.1s"><div class="ph">Before deployment</div><h4>Vendors &amp; orders</h4><p>Vendor master, work orders, licensed strength, price master, scorecard.</p><span class="ic">${svg(icons.building)}</span></div>
-        <div class="mp" data-n="" style="--d:.17s"><div class="ph">Sourcing</div><h4>Hire</h4><p>Contractors source on the platform: openings, QR drives, screening.</p><span class="ic">${svg(icons.search)}</span></div>
-        <div class="mp" data-n="" style="--d:.24s"><div class="ph">Day 0</div><h4>Onboard &amp; verify</h4><p>WhatsApp onboarding, eKYC, background checks by role.</p><span class="ic">${svg(icons.shield)}</span></div>
-        <div class="mp" data-n="" style="--d:.31s"><div class="ph">Day 0</div><h4>Gate</h4><p>Induction with a test. Pass only if every condition clears.</p><span class="ic">${svg(icons.lock)}</span></div>
-        <div class="mp" data-n="" style="--d:.38s"><div class="ph">Every shift</div><h4>Attend</h4><p>Face, geo or devices. Labour-law roster, live headcount.</p><span class="ic">${svg(icons.clock)}</span></div>
-        <div class="mp" data-n="" style="--d:.45s"><div class="ph">Every shift</div><h4>Overtime</h4><p>From punches, with consent, inside caps, at twice the rate.</p><span class="ic">${svg(icons.zap)}</span></div>
-        <div class="mp" data-n="" style="--d:.52s"><div class="ph">Every month</div><h4>Pay</h4><p>Payroll from attendance. PF and ESI challans matched per worker.</p><span class="ic">${svg(icons.card)}</span></div>
-        <div class="mp" data-n="" style="--d:.59s"><div class="ph">Every month</div><h4>Comply &amp; train</h4><p>Registers from the record. Refreshers on the LMS, tracked.</p><span class="ic">${svg(icons.doc)}</span></div>
-      </div>
-      <div class="tel-phases" style="grid-template-columns:4fr 2fr 2fr"><span>Before the gate opens</span><span>While the shift runs</span><span>When the month closes</span></div>
-      <div class="tel-band light"><span class="bl">How to read the next slides</span><p>One step per slide, in this order. <b>What happens on site today</b> on the left, <b>what changes</b> and the <b>proof</b> below it, the <b>product</b> on the right. Screens marked <b>Real screen</b> are captures from the platform with demo data; the rest are authored views of the same flows.</p></div>
-    </div>`),
-
-  problemSlide({
-    id: 'cm4', theme: 'light', title: 'Vendor master', rail, step: 1, demo: 'Live · vendor register',
-    kick: 'the vendor',
-    h2: 'Every contractor on file, <em>every document with an expiry date</em> and a consequence when it lapses.',
-    qLabel: Q, quote: 'Licences and insurance live in a folder. Someone finds the expiry when an inspector asks for it.',
-    changes: [
-      { ic: icons.building, b: 'One vendor master.', t: 'PAN, GST, PF and ESIC codes, contractor licence, employee compensation policy, allowed sites, roles and rate cards. Uploaded by the vendor in their own login, checked by your team.' },
-      { ic: icons.clock, b: 'Expiry with teeth.', t: 'Alerts at 60 and 30 days. A lapsed licence or policy holds new gate passes for that contractor until it is renewed.' },
-      { ic: icons.check, b: 'Maker-checker on every document.', t: 'Nothing goes live on the vendor’s word. Every approval is on the audit trail.' },
-    ],
-    proof: { n: '3,000+', p: 'vendors on one rule engine at <b>Reliance</b>, each with documents, licences and expiry tracked this way.' },
-    vis: vendorUI, wide: true,
-    foot: 'Vendor master, expiry alerts and the deployment hold are live (SOW §5.1). Names and numbers are illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm5', theme: 'light', title: 'Work orders', rail, step: 2, demo: 'Live · work order',
-    kick: 'the work order and sanctioned headcount',
-    h2: 'Nothing happens on site without a work order behind it, <em>and nobody is deployed above it.</em>',
-    qLabel: Q, quote: 'Contractors send whoever they have. We learn the real headcount when the invoice arrives.',
-    changes: [
-      { ic: icons.doc, b: 'The order is the anchor.', t: 'Scope, plant, department, sanctioned headcount by skill grade, validity, rate card and billing terms. Pulled from your SAP purchase order where you have one.' },
-      { ic: icons.shield, b: 'Sanction enforced at the gate.', t: 'Deployment above the order is flagged or blocked, your choice per site. Shortfalls that risk output show up on the same screen.' },
-      { ic: icons.layers, b: 'Position codes and cost centres.', t: 'Each contract position carries a code, grade and cost centre, so cost lands on the right line in finance.' },
-    ],
-    proof: { n: '500K', p: 'contract workers at <b>Reliance</b> run on position codes and budgets as the governing master.' },
-    vis: woUI, wide: true,
-    foot: 'Work orders, sanctioned strength and position codes are live. A demand forecast from the production plan is pilot-built, not a shipped module. Numbers illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm6', theme: 'dark', title: 'Licensed strength', rail, step: 2, demo: 'Live · licence ledger',
-    kick: 'the contractor licence as a ceiling',
-    h2: 'Deploy past a contractor’s licensed strength and <em>the gate stops it, not the inspector.</em>',
-    qLabel: Q, quote: 'Nobody adds up headcount across work orders against the contractor’s licence until audit week.',
-    changes: [
-      { ic: icons.doc, b: 'The licence as a record.', t: 'Licensed strength, validity, issuing authority and state for every contractor. Deployment is measured against it all the time, across every work order.' },
-      { ic: icons.lock, b: 'Block or flag.', t: 'A gate pass that would breach the licence is blocked at issue. You choose block or flag per site.' },
-      { ic: icons.check, b: 'The register writes itself.', t: 'The register of contractors and the licence ledger are views on this data. Nothing is kept twice.' },
-    ],
-    proof: { n: 'BPCL', p: 'runs labour licence and compensation policy per contract, with gate passes auto-terminated on rules, wired into its SAP.' },
-    vis: licenceMock,
-    foot: 'Licence ledger and block-or-flag are live (SOW §5.3). Applicability thresholds and filing stay with you and your advisors. Numbers illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm6b', theme: 'dark', title: 'Scorecard', rail, step: 1, demo: 'Live · scorecard',
-    kick: 'Vendors · the contractor scorecard',
-    h2: 'Every contractor scored green, orange or red each month, <em>on data, not on who complains loudest.</em>',
-    qLabel: Q, quote: 'Contractor reviews are opinions collected once a year. Renewals go to the familiar name.',
-    changes: [
-      { ic: icons.chart, b: 'Performance from the system.', t: 'Attendance against the TO, attrition, fill time and statutory record, measured every month.' },
-      { ic: icons.users, b: 'User score, DH approval.', t: 'Users rate the contractor; the domain head approves; HR adds the statutory score.' },
-      { ic: icons.zap, b: 'AI picks the split.', t: 'For the next work order, a suggested allocation across the best-scoring contractors.' },
-    ],
-    proof: { n: '−80%', p: 'vendor non-compliance at <b>Reliance</b> once contractors were measured this way every month.' },
-    vis: scoreUI, wide: true,
-    foot: 'Scorecard and monthly report are live; user scoring with DH approval is configured; AI allocation is a pilot. Authored view; scores illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm6c', theme: 'light', title: 'Hire', rail, step: 3, demo: 'Live · contractor hiring',
-    kick: 'Hire · contractors source on the same platform',
-    h2: 'Contractors hire on the same platform, <em>so every candidate arrives with the data already in place.</em>',
-    qLabel: Q, quote: 'Contractors source on paper and WhatsApp. HR sees a name list the day before joining and retypes everything.',
-    changes: [
-      { ic: icons.doc, b: 'Openings from the work order.', t: 'Roles, lines, skill grades and numbers split across contractors by their scorecard grade.' },
-      { ic: icons.search, b: 'Sourcing that measures itself.', t: 'QR links for walk-in drives at ITIs and villages, WhatsApp apply in Hindi, Marathi or Odia, screening questions and skill tests.' },
-      { ic: icons.zap, b: 'Straight into onboarding.', t: 'Selected candidates move to onboarding with contractor, role, line and shift filled. You see each contractor’s funnel and time to fill.' },
-    ],
-    proof: { n: '−60%', p: 'hiring lead time across our enterprise clients when sourcing, verification and onboarding sit on one record.' },
-    vis: hireMock, flip: true,
-    foot: 'goBetter Hire is live (in production for store and sales hiring). The contractor portal is configured per client. Numbers illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm6d', theme: 'light', title: 'Bulk onboarding', rail, step: 4, demo: 'Live · bulk upload',
-    kick: 'Onboard · 1 of 2 · bulk onboarding for a whole batch',
-    h2: 'Two hundred joiners onboarded from one file, <em>with every row checked before anyone reaches the gate.</em>',
-    qLabel: Q, quote: 'Contractors send a spreadsheet and a folder of scans. The time office retypes it, and mistakes surface at payroll.',
-    changes: [
-      { ic: icons.layers, b: 'One template per contract type.', t: 'Contractor or HR uploads the batch: identity, UAN, bank, skill code, line, shift and documents, against the work order.' },
-      { ic: icons.shield, b: 'Every row validated.', t: 'Aadhaar and PAN verified, UAN matched to the name, IFSC checked, age 18+, duplicates across contractors caught, sanctioned strength respected.' },
-      { ic: icons.zap, b: 'Errors back in one file, the rest moves on.', t: 'Fixes go back to the contractor in a single sheet. Clean rows start background checks, face enrolment and passes in bulk.' },
-    ],
-    proof: { n: '500K', p: 'contract workers at <b>Reliance</b>, mobilised through bulk onboarding and sub-vendor capture at this scale.' },
-    vis: bulkUI, wide: true,
-    foot: 'Bulk onboarding with row-level validation and bulk initiation of checks is live. Authored view; names and numbers illustrative.',
-  }),
-
-  {
-    id: 'cm7', theme: 'dark', title: 'Worker onboarding · WhatsApp',
-    html: `
-    <div class="tel">
-      ${rail(4, 'Live · WhatsApp onboarding')}
-      <div class="tel-head"><div><span class="kick">Onboard · 2 of 2 · or self-onboarding on WhatsApp, in their language</span><h2>Hired today, onboarded on WhatsApp by evening, <em>at the training centre the next morning.</em></h2></div></div>
-      <div class="tel-body" style="grid-template-columns:minmax(0,.3fr) minmax(0,.7fr)">
-        <div class="tel-say">
-          <div class="blk"><div class="lbl">${Q}</div><div class="tq">Joiners queue at the time office with photocopies. Half the forms come back incomplete.</div></div>
-          <div class="blk"><div class="lbl">What changes</div><ul>
-            <li><span class="ic">${svg(icons.zap)}</span><span><b>The hire triggers it.</b> Offer, consent and details on WhatsApp, prefilled from hiring or the contractor.</span></li>
-            <li><span class="ic">${svg(icons.lang)}</span><span><b>Their language.</b> Hindi, Marathi, Tamil or any of 35, switched at any step.</span></li>
-            <li><span class="ic">${svg(icons.mic)}</span><span><b>Stuck? Our agent calls.</b> An AI voice agent walks them through the step.</span></li>
-          </ul></div>
-          <div class="proof"><div class="n">45 min</div><p>average onboarding at <b>Zepto</b> on this flow, documents to certificate.</p></div>
-        </div>
-        <div class="tel-vis">${phoneShots([
-          { src: 'assets/product/mobile/gb-wa-apply-1-en.webp', swap: 'assets/product/mobile/gb-wa-apply-1-hi.webp', badge: 'EN · हिन्दी', cap: '1 · Scan the QR at the gate, pick the role' },
-          { src: 'assets/product/mobile/gb-wa-apply-2.webp', cap: '2 · Contractor, Aadhaar read by AI' },
-          { src: 'assets/product/mobile/gb-wa-apply-3.webp', cap: '3 · Interview, gate pass, induction' },
-        ], 184)}</div>
-        <div class="foot">WhatsApp onboarding, Aadhaar OCR, UAN fetch, the calling agent and induction reels are live. Authored screens; company, contractor and worker are illustrative; specimen document.</div>
-      </div>
-    </div>`,
-  },
-
-  problemSlide({
-    id: 'cm8', theme: 'light', title: 'Background verification', rail, step: 5, demo: 'Live · verification',
-    kick: 'the worker · background verification',
-    h2: 'Verified once, by role, <em>and trusted at every site and every rehire.</em>',
-    qLabel: Q, quote: 'Checks run on a spreadsheet with an agency. We cannot say who is cleared on any given day.',
-    changes: [
-      { ic: icons.shield, b: 'Six heads, packed by role.', t: 'Identity with face match and liveness, address, career and UAN history, financial, health, and legal: court, criminal and police. A gate worker and a crane operator carry different packs.' },
-      { ic: icons.chart, b: 'A portfolio, not a pile.', t: 'Bulk initiation per batch, red, amber, green across the workforce, dated per check, a case report you can download.' },
-      { ic: icons.repeat, b: 'Rehire reuses it.', t: 'A returning worker draws on his verified record. No second verification for the same facts.' },
-    ],
-    proof: { n: '<24 h', p: 'turnaround target for a digital case. Identity checks return in minutes. 25M+ verified profiles behind it.' },
-    vis: verifyUI, wide: true,
-    foot: 'Verification is live: identity, employment, address, legal and health checks by role. Authored view; names illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm9', theme: 'dark', title: 'Gate pass and induction', rail, step: 6, demo: 'Live · gate pass',
-    kick: 'gate pass, safety induction and access',
-    h2: 'The gate pass opens <em>only when everything behind it is true,</em> and closes when any of it stops being true.',
-    qLabel: Q, quote: 'Induction is a signature on a register. Badges never expire.',
-    changes: [
-      { ic: icons.check, b: 'Five conditions, checked together.', t: 'Work order inside strength, contractor licence inside strength, identity and background check, compensation cover current, induction certificate valid. Miss one and no pass is issued.' },
-      { ic: icons.lang, b: 'Induction in his language, with a test.', t: 'SOP video, a short test and a photo PPE check on his phone, before he reaches the floor. The certificate is dated and has an expiry.' },
-      { ic: icons.clock, b: 'Expiry is automatic.', t: 'Passes, certificates and cover carry dates. Advance alerts, then access withdrawn. If you allow it, a pass opens provisionally while address and court checks finish, and closes if they fail.' },
-    ],
-    proof: { n: '30 days', p: 'without a punch and a pass lapses at <b>BPCL</b>, where pass issue, renewal and termination run on rules.' },
-    vis: gateMock,
-    foot: 'Conditional gate pass and the induction agent are live. Names and numbers illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm10', theme: 'light', title: 'Attendance · capture', rail, step: 7, demo: 'Live · headcount',
-    kick: 'attendance · 1 of 4 · capture down to the line',
-    h2: 'Know who is inside the plant, on which line, <em>right now, not at the end of the shift.</em>',
-    qLabel: Q, quote: 'We know who crossed the gate. Who reached the line, and how many are inside right now, is a guess.',
-    changes: [
-      { ic: icons.cam, b: 'Face at fixed devices, geo-face elsewhere.', t: 'Your face and biometric terminals integrated at gates and line kiosks. Geotagged face with liveness on a phone for field and outstation staff. A photo held to the camera does not count.' },
-      { ic: icons.map, b: 'Gate, line and canteen punches.', t: 'Each punch point is a zone in the plant hierarchy, so you see how many are active in each area as people go in and out.' },
-      { ic: icons.users, b: 'A live count inside the gate.', t: 'Contract, on-roll and visitors, at any moment, for safety and audit. Devices work offline and sync when the network returns.' },
-    ],
-    proof: { n: 'BPCL', p: 'knows the count of people inside its refinery gates at any moment from these punches. <b>Zepto</b> runs the same engine across 967 sites.' },
-    vis: headcountMock(PL),
-    foot: 'Face and geo capture, device integration and live headcount are live. Line kiosks are configured per plant. Numbers illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm10b', theme: 'light', title: 'Attendance · rules', rail, step: 7, demo: 'Live · policy engine',
-    kick: 'attendance · 2 of 4 · labour-law rules the roster cannot break',
-    h2: 'Set the labour-law rules once. <em>The roster never breaks them, and you hear the moment reality does.</em>',
-    qLabel: Q, quote: 'Hour limits live in a policy document. The roster is built in a spreadsheet that has never read it.',
-    changes: [
-      { ic: icons.layers, b: 'Rules as settings, per state and plant.', t: 'Daily and weekly hour limits, a rest day in seven, overtime consent and the quarterly cap, night-shift conditions, any customer code you answer to.' },
-      { ic: icons.lock, b: 'The roster refuses a breach.', t: 'A shift that would cross a limit cannot be published. The planner sees which rule and which workers.' },
-      { ic: icons.warn, b: 'Reality checked against the rules.', t: 'When punches cross 48 hours, overtime runs without consent or a rest day is missed, the supervisor gets an alert the same hour. Overrides need a named role, a reason and an expiry.' },
-    ],
-    proof: { n: '7×', p: 'faster rule changes at <b>Reliance</b> than the systems it replaced, across 500K workers on this rules engine.' },
-    vis: rulesUI(PL),
-    foot: 'Policy engine, roster validation and alerts are live. Authored view of the rule-set screen; values follow your state rules.',
-  }),
-
-  problemSlide({
-    id: 'cm11', theme: 'dark', title: 'Attendance · auto roster', rail, step: 7, demo: 'Live · auto roster',
-    kick: 'attendance · 3 of 4 · intelligent rostering',
-    h2: 'Give us demand and the rules. <em>We build the roster, and rebuild it when a line stops or a festival hits.</em>',
-    qLabel: Q, quote: 'Contractors roster in Excel. We see the names after the shift has started, and absences are fixed by phone.',
-    changes: [
-      { ic: icons.clock, b: 'Any pattern the law allows.', t: 'Three 8-hour shifts, 12-hour patterns where the state allows them with consent, 5- or 6-day weeks, a weekly off that rotates per person.' },
-      { ic: icons.repeat, b: 'Rebuilt on the day.', t: 'Absences filled only with operators certified on those stations. Shutdowns move crews or send them to paid training. Festivals planned two weeks out.' },
-      { ic: icons.layers, b: 'No scheduling tool in between.', t: 'Roster, attendance, overtime and pay on one record. Contractors fill against the work order in the portal or by Excel upload.' },
-    ],
-    proof: { n: 'Minutes', p: 'for shortfall management at <b>Reliance Retail</b> on this roster engine, down from hours. Rostering and backfill agents are live.' },
-    vis: rosterUI(PL), wide: true,
-    foot: 'Roster, patterns and the rostering agent are live; plan-driven building is configured in the pilot. Authored view, names illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm11b', theme: 'light', title: 'Attendance · leave, holidays, roles', rail, step: 7, demo: 'Live · leave and holidays',
-    kick: 'attendance · 4 of 4 · leave, holidays, roles and certifications',
-    h2: 'Every rule knows who it applies to, <em>because leave, holidays, roles and certifications live on one record.</em>',
-    qLabel: Q, quote: 'Leave sits in one system, holidays in a circular, roles in a spreadsheet. The roster and payroll see none of them.',
-    changes: [
-      { ic: icons.check, b: 'Leave for the contract workforce.', t: 'Policies and balances per contractor and role, applied and approved on the phone. On-roll leave can stay in your HR system and sync.' },
-      { ic: icons.map, b: 'Holidays by state and site.', t: 'National, state and optional holidays, each applied to the right plants, with the right pay rate for anyone who works one.' },
-      { ic: icons.user, b: 'Roles and station certifications.', t: 'Designation, skill grade, default line and station, OJT sign-off and licences with expiry. The roster will not place an uncertified or expired operator.' },
-    ],
-    proof: { n: '18,026', p: 'face-registered workers in a single client organisation on this attendance record, with roles, sites and leave attached.' },
-    vis: leaveMock(PL),
-    foot: 'Leave, holiday, shift and role configuration are live. Names illustrative.',
-  }),
-
-  {
-    id: 'cm12', theme: 'dark', title: 'The worker app',
-    html: `
-    <div class="tel">
-      ${rail(7, 'Live · worker app')}
-      <div class="tel-head"><div><span class="kick">what the worker sees</span><h2>He sees his own hours, pay and corrections, <em>so disputes end on his phone, not at your gate.</em></h2></div></div>
-      <div class="tel-body">
-        <div class="tel-say">
-          <div class="blk"><div class="lbl">${Q}</div><div class="tq">Workers queue at the time office every month to ask about days and deductions.</div></div>
-          <div class="blk"><div class="lbl">What changes</div><ul>
-            <li><span class="ic">${svg(icons.clock)}</span><span><b>A calendar of his own hours.</b> In and out times, half days, leave, overtime and week offs, in his language.</span></li>
-            <li><span class="ic">${svg(icons.card)}</span><span><b>Pay he can read.</b> Monthly summary with earnings, present days and overtime, and the payslip by month.</span></li>
-            <li><span class="ic">${svg(icons.check)}</span><span><b>Corrections with a reason.</b> Regularisation from the phone, with a reason from a fixed list, sent to his manager and kept on the trail.</span></li>
-          </ul></div>
-          <div class="proof"><div class="n">35</div><p>languages out of the box. Induction, training and grievance status live in the same app.</p></div>
-        </div>
-        <div class="tel-vis"><div class="tm-fan">
-          <div class="ph"><img src="assets/product/clms/app-daily-attendance-log-pending-approval.png" alt="Attendance log"/><em>Attendance log</em></div>
-          <div class="ph"><img src="assets/product/clms/app-monthly-attendance-summary.png" alt="Monthly summary with earnings"/><em>Monthly summary</em></div>
-          <div class="ph"><img src="assets/product/clms/app-regularisation-final-review.png" alt="Regularisation review"/><em>Regularisation</em></div>
-          <div class="chipf" style="left:2%;top:18%;animation-delay:0s,.8s"><b>₹24,935</b>earnings this month</div>
-          <div class="chipf" style="right:0;top:34%;animation-delay:1.5s,1s"><b>4 of 8</b>regularisations left</div>
-        </div></div>
-        <div class="foot">Screens from the production app designs. Grievance is raise-and-track today, not full case management.</div>
-      </div>
-    </div>`,
-  },
-
-  problemSlide({
-    id: 'cm13', theme: 'light', title: 'Overtime', rail, step: 8, demo: 'Live · OT register',
-    kick: 'overtime',
-    h2: 'Overtime computed from punches, consented, capped, <em>and paid at twice the rate.</em>',
-    qLabel: Q, quote: 'OT is claimed on a slip, approved after it is worked and paid at the single rate.',
-    changes: [
-      { ic: icons.clock, b: 'Computed, not claimed.', t: 'Hours beyond the shift compute from attendance. No punch record, no overtime.' },
-      { ic: icons.check, b: 'Consent and approval first.', t: 'The worker’s consent and the supervisor’s pre-approval are switches. Approvers clear it on mobile, then the hours count.' },
-      { ic: icons.shield, b: 'Caps that warn, then stop.', t: 'Weekly, monthly and quarterly caps by organisation and site. Alerts near the cap, blocks at it. Paid at the statutory multiple; the register names who, how long and who approved.' },
-    ],
-    proof: { n: '0 h', p: 'of overtime paid without a punch record. That rule runs in the attendance engine today.' },
-    vis: otMock,
-    foot: 'Said early: overtime is measured in hours and normalised to days for computation; true hourly payroll is not supported today. The 75-hour quarterly cap is an example; caps follow your state rules.',
-  }),
-
-  problemSlide({
-    id: 'cm14', theme: 'light', title: 'Wages and minimum wage', rail, step: 9, demo: 'Live · pay run',
-    kick: 'wages',
-    h2: 'Wages computed from verified attendance, <em>with the minimum wage checked before anyone is paid.</em>',
-    qLabel: Q, quote: 'The contractor’s wage sheet is the only record of what the workers were actually paid.',
-    changes: [
-      { ic: icons.clock, b: 'Payroll from attendance.', t: 'Present days, overtime and leave flow in from verified punches. No manual days, no retyped hours.' },
-      { ic: icons.shield, b: 'Minimum wage at entry.', t: 'Validated per state and skill grade when the salary structure is set. A basic below the floor is refused, not corrected after an inspection.' },
-      { ic: icons.layers, b: 'Statutory behaviour on every component.', t: 'One-time bonuses and variables carry PF, ESI, PT and OT applicability on the component itself. Salary structures are effective-dated.' },
-    ],
-    proof: { n: '−90%', p: 'payroll leakage at <b>Reliance</b>, measured across 500K+ workers once pay ran from verified attendance.' },
-    vis: `<div style="position:relative">${shot('assets/product/clms/wage-guardrail.jpg', 'goBetter · Payroll · salary structure · validation', 'Production design', { h: '160px', pos: 'left 78%' })}<div class="tm-callout" style="right:24px;top:64px;--d:.7s;--ax:24px"><b>Below the floor</b>Basic of ₹5,999 is refused. The floor is set per state and skill grade.</div></div>${payrunMock}`,
-    foot: 'Payroll and minimum-wage validation are live. Pay-run screen is an authored view; numbers illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm15', theme: 'darker', title: 'Challan reconciliation', rail, step: 9, demo: 'Live · challan OCR',
-    kick: 'the contractor’s PF and ESI challans',
-    h2: 'A challan upload is not compliance. <em>Matching it to every worker is.</em>',
-    qLabel: Q, quote: 'PF challans arrive as PDFs in email. Nobody checks them against the workers we paid for.',
-    changes: [
-      { ic: icons.doc, b: 'Challans read by OCR.', t: 'The contractor uploads. UANs, amounts and the wage month are extracted and compared with computed dues for each named worker.' },
-      { ic: icons.warn, b: 'Gaps in the same cycle.', t: 'Short payment, non-payment, wrong UAN and late deposit flagged while the bill is still with you, with a dated notice to the contractor.' },
-      { ic: icons.shield, b: 'Your decision, documented.', t: 'Release can wait on reconciliation if you set it so. The wage and PF liability falls back to you if the contractor defaults, so the rule sits in front of whoever decides.' },
-    ],
-    proof: { n: '−80%', p: 'vendor non-compliance risk at <b>Reliance</b>. Clients name challan matching among the features they use most.' },
-    vis: challanUI, wide: true,
-    foot: 'The OCR-and-match flow is live. The statutory reconciliation AI agent is in Beta. Numbers illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm16', theme: 'light', title: 'Invoice check', rail, step: 10, demo: 'Live · invoice check',
-    kick: 'vendor billing',
-    h2: 'You pay for shifts that happened, at the rate on the order, <em>after the challans match.</em>',
-    qLabel: Q, quote: 'Invoices are checked against the contractor’s own timesheet, by hand, once a month.',
-    changes: [
-      { ic: icons.card, b: 'Every line against a punch.', t: 'Invoiced shifts compared with gate-verified shifts. Billed-but-absent days held before they are paid.' },
-      { ic: icons.doc, b: 'Every rate against the order.', t: 'Skill grade billed against grade deployed. Shifts above sanction routed for review.' },
-      { ic: icons.plug, b: 'Payment stays in your SAP.', t: 'CLMS passes the verified quantities and holds; your finance team releases from SAP as today.' },
-    ],
-    proof: { n: 'BPCL', p: 'keeps vendors, contracts and work orders in its SAP, locked on our side, so billing and gate logic share one master.' },
-    vis: invoiceMock, flip: true,
-    foot: 'Invoice reconciliation is live (SOW §13). Numbers illustrative.',
-  }),
-
-  problemSlide({
-    id: 'cm17', theme: 'light', title: 'Registers and returns', rail, step: 10, demo: 'Live · registers',
-    kick: 'registers, returns and the audit trail',
-    h2: 'Registers, returns and audit packs come out of the record. <em>Nobody compiles them.</em>',
-    qLabel: Q, quote: 'Audit preparation is three to four weeks of chasing contractors for registers that never agree.',
-    changes: [
-      { ic: icons.doc, b: 'Views on live data.', t: 'Register of contractors, workers per contractor, muster roll, wage register, overtime register, wage slips and the annual return. Nothing kept twice.' },
-      { ic: icons.check, b: 'Signed by the contractor.', t: 'Registers are generated, then authenticated by each contractor in the portal. Pending sign-offs are chased automatically.' },
-      { ic: icons.eye, b: 'Every edit on the trail.', t: 'Who changed what, when, old and new value, inside a backdating window you set. Exportable for the auditor.' },
-    ],
-    proof: { n: '500K+', p: 'contract workers and 3,000+ vendors at <b>Reliance</b> on the same registers and audit trail.' },
-    vis: regMock,
-    foot: 'Registers and the audit trail are live. Formats follow your state rules; we configure, you and your advisors confirm interpretation.',
-  }),
-
-  problemSlide({
-    id: 'cm8b', theme: 'dark', title: 'Training', rail, step: 11, demo: 'Live · skillBetter',
-    kick: 'Training · induction and safety refreshers on the worker\u2019s phone',
-    h2: 'Induction and refreshers on every worker\u2019s phone, <em>with proof of who passed.</em>',
-    qLabel: Q, quote: 'Induction is a signed self-declaration and refresher attendance is a scanned sheet. Nobody can say who is due.',
-    changes: [
-      { ic: icons.play, b: 'Short courses in their language.', t: 'Induction, safety, height and forklift refreshers as bite-sized videos with a test, in 35 languages, offline too.' },
-      { ic: icons.check, b: 'Proof, not paper.', t: 'Self-declaration signed in the app, test scores and certificates dated per worker. Refreshers pushed before they lapse.' },
-      { ic: icons.lock, b: 'Linked to the pass.', t: 'A lapsed mandatory course can hold the gate pass or the work permit. The dashboard shows who is due, by contractor.' },
-    ],
-    proof: { n: '88%', p: 'course completion across our clients, against about 25% in the industry. <b>Hindalco</b> tripled shop-floor training coverage on skillBetter.' },
-    vis: `<div class="tm-fan">
-      <div class="ph"><img src="assets/product/mobile/gb-learn-1-home.webp" alt="Learner home, mandatory courses first"/><em>Mandatory first, in Hindi</em></div>
-      <div class="ph"><img src="assets/product/mobile/gb-learn-2-lesson.webp" alt="Safety lesson with picture quiz"/><em>Lesson and picture quiz</em></div>
-      <div class="ph"><img src="assets/product/mobile/gb-learn-3-cert.webp" alt="Certificate saved to the worker record"/><em>Certificate on the record</em></div>
-      <div class="chipf" style="left:0;top:16%;animation-delay:0s,.8s"><b>212</b>refreshers due this month</div>
-      <div class="chipf" style="right:0;top:40%;animation-delay:1.5s,1s"><b>9 / 10</b>safety test passed</div>
-    </div>`,
-    foot: 'skillBetter LMS is live. Authored screens in the product design, names illustrative, lesson photos AI-generated. Linking course status to gate passes and permits is configured per client.',
-  }),
-
-  problemSlide({
-    id: 'cm18', theme: 'dark', title: 'Intelligence', demo: 'Live · analytics',
-    kick: 'Above the steps · intelligence',
-    h2: 'Plant, contractor and shift in one view, <em>near real time, drilled to a single worker.</em>',
-    qLabel: Q, quote: 'A simple headcount question takes a week of emails between plants and contractors.',
-    changes: [
-      { ic: icons.chart, b: 'The numbers that run the floor.', t: 'Deployed against sanctioned, absenteeism, workers near the OT cap, shortfall by site, contractor gaps. Filter by state, plant, contractor and shift.' },
-      { ic: icons.layers, b: 'Contractor scorecards.', t: 'Fill rate, no-shows and compliance per contractor. The renewal conversation becomes a ranked list.' },
-      { ic: icons.plug, b: 'Your BI if you prefer.', t: 'Dashboards embedded in the platform, or the same data to your warehouse by API every day.' },
-    ],
-    proof: { n: '7×', p: 'faster customisation of rules and reports at <b>Reliance</b> than the systems it replaced.' },
-    vis: biMock, wide: true,
-    foot: 'Embedded dashboards are live (Amazon QuickSight, hosted in India) and refresh on a processing cycle; metrics that must be strictly live sit on operational screens. Values illustrative.',
-  }),
-
-  plainSlide('cm19', 'dark', 'Integrations and AI',
-    'How it connects · and where AI agents help',
-    'Sits on your SAP, your gates and your payroll. <em>Agents do the checking that never scales by hand.</em>',
-    `<div class="tel-body" style="grid-template-columns:minmax(0,.55fr) minmax(0,.45fr);align-items:center">
-      <div class="tel-vis">${archMock}</div>
-      <div>
-        <div class="tel-agents" style="grid-template-columns:1fr 1fr">
-          <div class="ag2" style="--d:.2s"><h4>Rostering and backfill <span class="st2 live">Live</span></h4><p>Fills short cells from contractors and standby pools.</p></div>
-          <div class="ag2" style="--d:.28s"><h4>Induction <span class="st2 live">Live</span></h4><p>Your SOP as a deterministic flow with a test and photo proof.</p></div>
-          <div class="ag2" style="--d:.36s"><h4>Worker support <span class="st2 live">Live</span></h4><p>Answers pay, leave and attendance questions in his language.</p></div>
-          <div class="ag2" style="--d:.44s"><h4>Notification and calling <span class="st2 live">Live</span></h4><p>Reminders, no-show calls and expiry chases.</p></div>
-          <div class="ag2" style="--d:.52s"><h4>Statutory reconciliation <span class="st2 beta">Beta</span></h4><p>Works the challan exceptions the OCR flow raises.</p></div>
-          <div class="ag2" style="--d:.6s"><h4>Verification <span class="st2 beta">Beta</span></h4><p>Chases missing documents and pre-checks packs.</p></div>
-        </div>
-        <div class="foot" style="margin-top:12px">Agents run on our infrastructure in India on open models, with PII masking and every action on the audit log.</div>
-      </div>
-    </div>`, { demo: 'Live · integrations' }),
-
-  plainSlide('cm20', 'light', 'Where the data lives',
-    'Security · for InfoSec and Legal, before the pilot, not after',
-    'Aadhaar, faces and wages for every contract worker. <em>What we can state today, and what the security pack covers.</em>',
-    `<div class="tel-sec">
-      <div class="col">
-        <div class="lbl">What we can state today</div>
-        <div class="row"><b>ISO 27001 · SOC 2 · DPDPA-aligned</b><span>Certificates, the SOC 2 report and a draft data processing agreement go to your InfoSec and Legal teams with the pack.</span></div>
-        <div class="row"><b>Hosted in India</b><span>Worker data, face data and documents stay in Indian regions.</span></div>
-        <div class="row"><b>Face used for matching, not sharing</b><span>Face data verifies the punch. Liveness stops a photo at the device. Access to images is role-gated and logged.</span></div>
-        <div class="row"><b>Role-based access by plant and contractor</b><span>Each contractor sees only its own workers. Plant HR sees the plant. Every edit is on an audit log you can export.</span></div>
-        <div class="row"><b>Consent in his language, revocable</b><span>Purpose-specific notices for identity, face and attendance data, stored with the record, with a withdrawal path.</span></div>
-      </div>
-      <div class="col pack">
-        <div class="lbl">What the security pack covers · for review before week 1</div>
-        <div class="row"><b>Architecture and tenant isolation</b><span>How your data is separated from other clients, and contractors from each other.</span></div>
-        <div class="row"><b>Encryption and key management</b><span>In transit and at rest, who holds keys, how gate devices talk to the cloud over mobile data.</span></div>
-        <div class="row"><b>Biometric storage, retention, deletion</b><span>What is stored for a face, for how long, and how deletion on exit is evidenced against register-retention duties.</span></div>
-        <div class="row"><b>DPDPA roles and sub-processors</b><span>Fiduciary and processor split between you, each contractor and BetterPlace, in writing.</span></div>
-        <div class="row"><b>Liability, exit and portability</b><span>Who carries what when a computed hour is wrong, export formats, and the deletion certificate if you stop.</span></div>
-      </div>
-    </div>`),
-
-  plainSlide('cm20b', 'light', 'From the live product',
-    'From the live product · goBetter today, demo organisation',
-    'The screens your HR and payroll teams work in, <em>from the live product today.</em>',
-    `<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-      ${shot('assets/product/clms/live-associates.jpg', 'Associates · every worker, one card each', 'Real screen · demo org', { h: '178px' })}
-      ${shot('assets/product/clms/live-leave-approval.jpg', 'Approvals · leave, regularisation, overtime', 'Real screen · demo org', { h: '178px' })}
-      ${shot('assets/product/clms/live-run-payroll.jpg', 'Run payroll · month by month, locked when done', 'Real screen · demo org', { h: '178px' })}
-      ${shot('assets/product/clms/live-salary-templates.jpg', 'Salary structures · templates assigned in bulk', 'Real screen · demo org', { h: '178px' })}
-    </div>
-    <div class="foot" style="margin-top:8px">Captured from goBetter in a demo organisation, December 2026. Names are demo data.</div>`),
-
-  plainSlide('cm21', 'dark', 'What is live',
-    'The honest table · what runs today, what we configure, what we do not do',
-    'Most of the lifecycle runs at clients today. <em>Here is exactly what runs, and what does not.</em>',
-    `<div class="tel-status tight">
-      <div class="h"></div><div class="h">Capability</div><div class="h">Where it runs today</div><div class="h">Status</div>
-      <div class="r" style="--d:.05s"><i>·</i><b>Vendor master and expiry</b><span>Documents, maker-checker, alerts, deployment hold. Reliance, BPCL.</span><em class="live">Live</em></div>
-      <div class="r" style="--d:.1s"><i>·</i><b>Work orders and licensed strength</b><span>Sanctioned headcount, position codes, block or flag. Reliance, BPCL.</span><em class="live">Live</em></div>
-      <div class="r" style="--d:.12s"><i>·</i><b>Contractor hiring</b><span>Openings from the work order, QR and WhatsApp sourcing, screening, pipeline.</span><em class="live">Live</em></div>
-      <div class="r" style="--d:.15s"><i>·</i><b>Onboarding and verification</b><span>WhatsApp onboarding, eKYC, background checks by role, rehire reuse.</span><em class="live">Live</em></div>
-      <div class="r" style="--d:.18s"><i>·</i><b>Training on the LMS</b><span>skillBetter: induction and refreshers in 35 languages, tests, certificates.</span><em class="live">Live</em></div>
-      <div class="r" style="--d:.2s"><i>·</i><b>Gate pass and induction</b><span>Five-condition pass, expiry, induction agent with test and photo.</span><em class="live">Live</em></div>
-      <div class="r" style="--d:.25s"><i>·</i><b>Attendance, roster, worker app</b><span>Face, geo, gate terminals, approvals queue, policy engine. Zepto 967 sites.</span><em class="live">Live</em></div>
-      <div class="r" style="--d:.3s"><i>·</i><b>Overtime</b><span>Computed from punches, caps, approvals, register. Worker-consent field configured per client.</span><em class="live">Live · consent configured</em></div>
-      <div class="r" style="--d:.35s"><i>·</i><b>Wages and challan reconciliation</b><span>Payroll from attendance, minimum wage at entry, challan OCR and match. Reconciliation agent in Beta.</span><em class="mix">Live · agent Beta</em></div>
-      <div class="r" style="--d:.4s"><i>·</i><b>Invoice check and registers</b><span>Invoice against verified shifts and rate card, registers, audit trail.</span><em class="live">Live</em></div>
-      <div class="r" style="--d:.45s"><i>·</i><b>Demand forecast from the production plan</b><span>Built and measured in a pilot at a PSU oil major. Not a shipped module.</span><em class="pilot">Pilot-built</em></div>
-      <div class="r" style="--d:.55s"><i>·</i><b>True hourly payroll</b><span>Overtime is measured in hours and normalised to days. Hourly pay models are scoped in design.</span><em class="no">Not supported</em></div>
-    </div>`),
-
-  plainSlide('cm23', 'darker', 'How this starts',
-    'How this starts · one plant, then your schedule',
-    'One plant in four to five months, <em>and a number you can take to your board.</em>',
-    `<div>
-      <div class="tel-phase4">
-        <div class="ph4" style="--d:.15s"><div class="w">01 · 3 to 4 weeks</div><h4>Design</h4><p>Your org model, sites, vendors, work orders and state rule sets, configured to your interpretation of the rules.</p><div class="who">Joint</div></div>
-        <div class="ph4" style="--d:.3s"><div class="w">02 · 4 to 6 weeks</div><h4>Build</h4><p>SAP or ERP master and posting integration, devices at the gates you choose, SSO, API and webhooks.</p><div class="who">BetterPlace</div></div>
-        <div class="ph4" style="--d:.45s"><div class="w">03 · 6 to 8 weeks</div><h4>Pilot one plant</h4><p>Five-condition gate pass, attendance and overtime live, contractor challans reconciled worker by worker for a full cycle.</p><div class="who">Measured</div></div>
-        <div class="ph4" style="--d:.6s"><div class="w">04 · your schedule</div><h4>Roll out</h4><p>Payroll, billing, leave and training in phase 2. AI agents in phase 3, on our infrastructure in India.</p><div class="who">Staged</div></div>
-      </div>
-      <div class="tel-close" style="margin-top:16px;grid-template-columns:1.2fr .8fr">
-        <div class="tel-band ghost" style="margin:0;grid-template-columns:auto 1fr"><span class="bl">Commercials and exit</span><p>Software priced per active worker per month. Devices itemised separately, with ownership agreed before build. Pilot scope fixed in writing. If you stop after the pilot: full export in open formats and a deletion certificate. Durations are indicative and confirmed at initiation.</p></div>
-        <div class="tel-contact"><div class="nm">Anuj Saxena</div><div class="rl">Director, Product · BetterPlace</div><a href="mailto:anuj.saxena@betterplace.co.in?subject=${encodeURIComponent('goBetter CLMS · one-plant pilot')}">anuj.saxena@betterplace.co.in</a></div>
-      </div>
-    </div>`, { glow: true }),
+/** For a 20-minute leadership call. */
+export const clmsShortSlides: SlideDef[] = [
+  cover, reliance, bpcl, codes, compliance, modules,
+  bulk, gate, midnight, roster, challan, bills, dash,
+  connect, security, statusSlide, start,
 ]

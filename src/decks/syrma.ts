@@ -1,7 +1,7 @@
 import type { SlideDef } from '../lib/types'
 import { icons } from './html'
 import { makeRail, bar, row, problemSlide, plainSlide, coverRing } from './story-kit'
-import { clmsSlides } from './clms'
+import { clmsSlides } from './clms-base'
 import { skhCss } from './skh'
 import techHtml from './syrma-tech.html?raw'
 

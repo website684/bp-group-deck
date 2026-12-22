@@ -21,7 +21,7 @@ import { saelSlides } from './sael'
 import { pwcClmsSlides } from './pwc-clms'
 import { clmsV2Slides } from './clms-v2'
 import { skillbetterV2Slides } from './skillbetter-v2'
-import { clmsSlides } from './clms'
+import { clmsSlides, clmsShortSlides } from './clms'
 import { jllSlides } from './jll'
 import { jllCapgeminiSlides } from './jll-capgemini'
 import { rilContentSlides } from './ril-content'
@@ -212,8 +212,13 @@ export const decks: DeckDef[] = [
   },
   {
     id: 'clms', next: 'attendance', title: 'goBetter CLMS · Contract Labour', group: 'product',
-    tagline: 'The full contract-labour story for a principal employer: vendor, work order, licence, worker, gate, attendance, overtime, wages and challans, invoice and registers, with real screens, security and an honest status table.',
+    tagline: 'For companies with contract workers: Reliance and BPCL, the labour codes, the 100% compliance check, all nine modules, security, what is live and how to start.',
     slides: clmsSlides,
+  },
+  {
+    id: 'clms-short', next: 'clms', title: 'goBetter CLMS · 20-minute version', group: 'product',
+    tagline: 'For a leadership call: 17 slides from the full CLMS deck. Press N for presenter cues.',
+    slides: clmsShortSlides,
   },
   {
     id: 'attendance', next: 'payroll', title: 'Attendance · manageBetter', group: 'product',

@@ -2,7 +2,7 @@ import type { SlideDef } from '../lib/types'
 import { icons } from './html'
 import { svg, makeRail, bar, row, problemSlide, plainSlide, coverRing } from './story-kit'
 import { type PlantCfg, rosterUI, rulesUI, headcountMock, leaveMock, waPhones, accessMock } from './attend-kit'
-import { vendorUI, challanUI, woUI, licenceMock, verifyUI, gateMock } from './clms'
+import { vendorUI, challanUI, woUI, licenceMock, verifyUI, gateMock } from './clms-base'
 
 // CLMS product screens, relabelled for Tata Electronics and its contractors.
 const te = (h: string) => h

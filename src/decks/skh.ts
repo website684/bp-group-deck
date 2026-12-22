@@ -1,7 +1,7 @@
 import type { SlideDef } from '../lib/types'
 import { icons } from './html'
 import { svg, makeRail, bar, row, problemSlide, plainSlide, coverRing } from './story-kit'
-import { clmsSlides } from './clms'
+import { clmsSlides } from './clms-base'
 
 // SKH (Krishna Group) · goBetter CLMS, second meeting with the CHRO (Oct 2026).
 // The general CLMS deck, re-cut after the first demo: SKH's own numbers up front (15,000 workers,
